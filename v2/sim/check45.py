@@ -55,7 +55,7 @@ def load(path):
     claims = {c["id"]: c for c in d["claims"]}
     appr = {a["id"]: a for a in d.get("appraisals", [])}
     for c in d["claims"]:
-        if c["evidence"] not in ev:
+        if c["evidence"] is not None and c["evidence"] not in ev:
             errs.append(f"claim {c['id']}: unknown evidence {c['evidence']}")
         if c["issue"] not in issues:
             errs.append(f"claim {c['id']}: unknown issue {c['issue']}")
@@ -167,7 +167,7 @@ def check(path, all_sizes=False, override=None, notes="all"):
                     for e in carry:
                         known |= set(ev[e].get("grants", []))
                     avail = [c for c in claims.values()
-                             if c["evidence"] in cset and all(u in known for u in c.get("unlock", []))]
+                             if (c["evidence"] is None or c["evidence"] in cset) and all(u in known for u in c.get("unlock", []))]
                     proper = [c["id"] for c in avail if not c.get("psych_card")
                               and not any(x in known for x in c.get("conflicts", []) if not x.startswith("said:"))]
                     safe = [i for i in proper if not any(v in held for v in refute_vias(claims[i]))]

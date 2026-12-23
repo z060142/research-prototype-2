@@ -1,6 +1,6 @@
 """逐幕檢查：每種帶滿的帶法，前兩幕（與決勝幕）有沒有不靠詭辯的贏法；以及謹慎玩家的最差帶法。
 
-usage:  uv run python acts_check.py ../demo/debate_data.json --lastcard 15 --tendency 0.5
+usage:  uv run python acts_check.py ../demo/debate_data_acts.json --lastcard 15 --tendency 0.5
 贏法：有安全的正論能打掉幕主張，或有兩個不互斥的切題正論（不看對手怎麼出）。
 """
 import argparse
@@ -21,7 +21,7 @@ def wr(j):
     P.LASTCARD_PER_CRACK = lc
     rows, _, ov = setup(path, tend)
     rng = random.Random(seed)
-    return [(sum(Acts(POLICIES["careful"], rng, ov(rows[i], "careful"), cost=5, need=(1, 3), claim_at=(2, 3)).run().win
+    return [(sum(Acts(POLICIES["careful"], rng, ov(rows[i], "careful"), cost=5, need=(1, 3), claim_at=None, cap=16).run().win
                  for _ in range(n)) / n, i) for i in idx]
 
 
@@ -35,7 +35,7 @@ def main():
     _, _, cards, claims, _, brk, _ = load(a.path)
     ex = {c: set(claims[c].get("exclusive") or []) for c in claims}
     ex[W1A] = {"01B"}
-    for extra in (False, True):
+    for extra in (False,) if "acts" in d else (False, True):
         for iss in d["issues"]:
             i = iss["id"]
             main_claim = next(c["id"] for c in d["opponent"]["cards"] if c["kind"] == "lie" and c["issue"] == i)
@@ -46,7 +46,7 @@ def main():
                 two = any(y not in ex[x] and x not in ex[y] for x, y in itertools.combinations(on, 2))
                 no_cut += not cut; no_two += not two; neither += not cut and not two
             n = len(rows)
-            print(f"{'補 W1A' if extra else '不補牌'} {iss['name']}（{main_claim}）：打不掉主張 {no_cut / n:.1%}，湊不到兩節 {no_two / n:.1%}，都不行 {neither / n:.1%}（{neither}/{n}）")
+            print(f"{'補 W1A' if extra else '資料檔原樣'} {iss['name']}（{main_claim}）：打不掉主張 {no_cut / n:.1%}，湊不到兩節 {no_two / n:.1%}，都不行 {neither / n:.1%}（{neither}/{n}）")
     J = 6
     order = list(range(len(rows)))
     with ProcessPoolExecutor(J) as pool:

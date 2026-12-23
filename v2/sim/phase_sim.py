@@ -20,7 +20,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 import params as P
 from check45 import check, load
-from engine import ATTACK, Debate
+from engine import ATTACK, FORCE, Debate
 from policies import POLICIES
 from sim_data import NOTICE, base_overrides, loadout_overrides, score
 
@@ -54,10 +54,10 @@ class PhasePolicy:
 
 
 class Acts(Debate):
-    def __init__(self, policy, rng, o, win="nodes", cost=0, wander=False, steady=False, need=(1, 2), extra=True, claim_at=(1, 2)):
+    def __init__(self, policy, rng, o, win="nodes", cost=0, wander=False, steady=False, need=(1, 2), extra=True, claim_at=(1, 2), cap=None):
         self.act, self.old = 0, []
         o = dict(o)
-        if extra:                    # B 提的兩張補牌：手法一個不用證物的正論、動機一張有利的事實（另有一張謊言 L5，見 setup）
+        if extra and not o.get("_acts"):      # 分幕資料檔已經有補牌                    # B 提的兩張補牌：手法一個不用證物的正論、動機一張有利的事實（另有一張謊言 L5，見 setup）
             o["hand_cards"] = o["hand_cards"] + [("fav", 2, False, False), ("lie", 2, False, o.get("_l5", False))]
             o["stmts"] = o["stmts"] + [(1, False, False, None)]
         super().__init__(None, PhasePolicy(policy, steady), rng, o)
@@ -66,7 +66,8 @@ class Acts(Debate):
         self.keys = [c for c in self.hand if c.key]      # 抓漏洞的直接論破也只在決勝幕
         for c in self.keys:
             c.key = False
-        self.claim_rounds = claim_at
+        self.claim_rounds = claim_at             # None ＝照 play_order_by_act 出牌
+        self.max_rounds = cap or self.max_rounds
         self.wins, self.how, self.lens = 0, [], []
         self.off = self.argued = 0
         self.new_act()
@@ -92,7 +93,8 @@ class Acts(Debate):
 
     def new_act(self):
         self.t, self.said_claim = 0, False
-        self.claim_at = self.rng.choice(self.claim_rounds) - 1
+        self.claim_at = self.rng.choice(self.claim_rounds) - 1 if self.claim_rounds else ACT_ROUNDS - 1
+        self.spoke = 0
         self.old = list(self.player.chain)
         if self.act == 2:
             for c in self.keys:
@@ -108,7 +110,14 @@ class Acts(Debate):
             act, card = super().opp_choose()
         finally:
             self.hand = full
-        if cl in full and not self.said_claim and self.t >= self.claim_at:
+        if not self.claim_rounds and act in (ATTACK, FORCE):     # play_order_by_act：先事實，再幕主張
+            fav = [c for c in full if c.kind == "fav" and c.issue == self.act]
+            if self.spoke == 0 and fav:
+                card = fav[0]
+            elif cl in full and not self.said_claim:
+                card = cl
+            self.spoke += 1
+        if cl in full and not self.said_claim and self.t >= self.claim_at and card is not cl:
             act, card = ATTACK, cl
             self.act_hist[-1] = act
         if card is cl:
@@ -122,6 +131,12 @@ class Acts(Debate):
         on = sorted((s for s in c if s.issue == self.act), key=lambda s: s.said)
         s = (on or c or [None])[0]
         return (s, (P.RERAISE if s.said else 1.0)) if s else (None, 0.0)
+
+    def run(self):
+        r = super().run()
+        if r.kind == "timeout" and self.player.hp / self.player.max_hp > self.opp.hp / self.opp.max_hp:
+            r.win, r.grade = True, 4                 # 7.6：回合用完比可信度百分比
+        return r
 
     def round(self):
         if self.act == 2:
@@ -162,6 +177,7 @@ def setup(path, tendency):
         o = loadout_overrides(d, row, base, cards, claims, brk)
         cut = o.pop("_cut")
         o["counter_p"] = (cut[0] * NOTICE[pol], cut[1] * NOTICE[pol])
+        o["_acts"] = "acts" in d
         o["_l5"] = bool({"10A", "10B", "08A"} & set(row["safe_ids"]))
         return o
     return rows, pools, ov
@@ -197,7 +213,10 @@ def job(j):
     if kw is None:
         return line + "— | — | — | — | — |"
     acts = "；".join("／".join(p(h[k] / max(1, sum(h.values()))) for k in ("claim", "nodes", "lost")) for h in how)
+    tm = sum(r.kind == "timeout" for r in res) / n
     wr = "／".join(f"{p(b[1] / b[0])}（{p(b[0] / n)}）" if b[0] >= 20 else "—" for b in (by[2], by[1], by[0]))
+    if kw.get("cap"):
+        line = line.replace(f"| {pol} |", f"| {pol}（{p(tm)} 打到上限） |", 1)
     return line + f"{acts} | {sum(k * v for k, v in lens.items()) / max(1, sum(lens.values())):.1f} | {p(lens[1] / max(1, sum(lens.values())))} | {p(off / max(1, arg))} | {wr} |"
 
 
@@ -208,12 +227,17 @@ def main():
     ap.add_argument("--lastcard", type=float, default=None)
     ap.add_argument("--tendency", type=float, default=None)
     ap.add_argument("--md", default=None)
+    ap.add_argument("--acts", action="store_true", help="分幕資料檔：比較整場回合上限")
     a = ap.parse_args()
     V = [("現行", None)]
-    for win in ("claim", "nodes"):
+    if a.acts:
+        base = dict(cost=5, need=(1, 3), claim_at=None)
+        V = [(f"分幕資料 回合上限{m} 門檻{n[0]}/{n[1]}", dict(base, need=n, cap=m)) for m in (12, 14, 16, 20) for n in ((1, 2), (1, 3))]
+    for win in () if a.acts else ("claim", "nodes"):
         for at in ((1, 2), (2, 3)):
             V.append((f"{win} 主張第{at[0]}～{at[1]}回合 切題", dict(win=win, claim_at=at)))
     late = dict(claim_at=(2, 3))
+    acts_v = list(V)
     V.append(("claim 主張第2～3回合 只接節", dict(late, win="claim", steady=True)))
     V.append(("nodes 主張第2～3回合 只接節", dict(late, steady=True)))
     for cost in (0, 5, 10):
@@ -221,6 +245,8 @@ def main():
     for need in ((1, 3), (2, 3), (2, 4), (3, 4)):
         V.append((f"nodes 主張第2～3回合 切題 門檻{need[0]}/{need[1]}", dict(late, need=need)))
     V.append(("nodes 主張第2～3回合 切題 不補牌", dict(late, extra=False)))
+    if a.acts:
+        V = acts_v
     jobs = [(a.path, a.tendency, a.lastcard, a.n, name, kw, pol) for name, kw in V for pol in ("careful", "careless", "sophist", "psych")]
     out = ["| 規則 | 策略 | 勝率 | 回合 | 論破率 | 第一幕；第二幕（打掉主張／站住兩節／輸） | 每幕回合 | 1 回合就結束 | 離題的議論 | 前兩幕贏 2／1／0 幕的勝率（占比） |",
            "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
