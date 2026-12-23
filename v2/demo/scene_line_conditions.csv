@@ -3,6 +3,3 @@ method_win,1,stage_claim_broken
 method_win,2,!stage_claim_broken
 act1_win_cut,1,played:act1_cut_11
 act1_win_cut,2,played:act1_cut_11
-act1_land_11,1,claim=11A; claim=11B uses CLM_D01_11B_LINE
-act1_cut_11,3,claim=11A; claim=11B uses CLM_D01_11B_LINE
-act3_dismantle_L2,2,claim=01A; claim=06A uses CLM_D01_06A_LINE
