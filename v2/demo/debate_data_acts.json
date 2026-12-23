@@ -9,12 +9,12 @@
  "max_pickup": 2,
  "issues": [
   {
-   "id": "機",
-   "name": "機會"
-  },
-  {
    "id": "法",
    "name": "手法"
+  },
+  {
+   "id": "機",
+   "name": "機會"
   },
   {
    "id": "動",
@@ -1030,13 +1030,13 @@
    ],
    "tendency": 0.5,
    "play_order": [
-    "L1",
     "F1",
     "L2",
     "F2",
+    "L1",
+    "L5",
     "F3",
     "L3",
-    "L5",
     "L4",
     "pickups except the one kept as last card",
     "re-raised cards"
@@ -1047,22 +1047,30 @@
     "disguised": 0.0
    },
    "play_order_by_act": {
-    "機": [
-     "F2",
-     "L1"
-    ],
     "法": [
      "F1",
      "L2"
     ],
-    "動": [
-     "F3",
-     "L3",
-     "L5",
-     "L4",
-     "pickups except the one kept as last card",
-     "re-raised cards"
-    ]
+    "機": [
+     "F2",
+     "L1"
+    ],
+    "動": {
+     "act_法_won": [
+      "L5",
+      "L4",
+      "pickups except the one kept as last card",
+      "re-raised cards"
+     ],
+     "act_法_lost": [
+      "L5",
+      "F3",
+      "L3",
+      "L4",
+      "pickups except the one kept as last card",
+      "re-raised cards"
+     ]
+    }
    }
   }
  },
@@ -1103,14 +1111,14 @@
  ],
  "acts": {
   "order": [
-   "機",
    "法",
+   "機",
    "動"
   ],
   "act_claims": {
-   "機": "L1",
    "法": "L2",
-   "動": "L3"
+   "機": "L1",
+   "動": "L5"
   },
   "act_round_limit": [
    3,
@@ -1142,6 +1150,74 @@
    "scene": "act3_dismantle_L2",
    "requires": "at least one of acts 1-2 won, and opponent credibility <= 50% or off guard; otherwise L2 is only removed",
    "min_acts_won": 1
+  },
+  "names": {
+   "法": "翻案",
+   "機": "指認",
+   "動": "定罪"
+  },
+  "dropped_if_act_won": {
+   "法": [
+    "F3",
+    "L3"
+   ]
+  },
+  "table": {
+   "by_act": {
+    "法": [
+     "E01",
+     "E05",
+     "E06",
+     "E07"
+    ],
+    "機": [
+     "E02",
+     "E03",
+     "E04",
+     "E11",
+     "E12"
+    ],
+    "動": [
+     "E08",
+     "E09",
+     "E10",
+     "P1"
+    ]
+   },
+   "claims_without_evidence": {
+    "法": [
+     "W1A"
+    ]
+   },
+   "final_act_all_open": true,
+   "note": "default, waiting for the off-topic simulation: the system lays out what the player carried; on topic = evidence on the table; anything else is noted by the host (one per act) and lands for free when its act opens"
+  },
+  "entry": {
+   "scenes": "entry_scenes.csv",
+   "place": "start of the main debate, after the investigation",
+   "reasons": [
+    {
+     "id": 1,
+     "answer": "ENT1"
+    },
+    {
+     "id": 2,
+     "answer": "ENT2"
+    },
+    {
+     "id": 3,
+     "answer": "ENT3"
+    }
+   ],
+   "cards": {
+    "ENT1": "附錄還沒找到，搜身也沒有",
+    "ENT2": "是海德太太親自請她來的",
+    "ENT3": "囚車還沒到"
+   },
+   "fail_at_wrong": 3,
+   "on_fail": {
+    "act_round_limit_first": 2
+   }
   }
  },
  "drama": {
@@ -1202,7 +1278,7 @@
   },
   "host": {
    "who": "巴斯克維爾",
-   "opening": "act0_enter",
+   "opening": "entry_open",
    "blocks_off_topic": true,
    "announces_act_result": true,
    "changes_result": false
