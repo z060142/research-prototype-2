@@ -2,7 +2,7 @@
  "format": "sherefox-debate/1",
  "id": "d01_cedric_acts",
  "source": "v2/11_demo_chapter.md",
- "note": "Demo chapter 《守靈夜消失的遺囑》 main debate vs 塞德里克. Short IDs in this file map to full IDs: 01A = CLM_D01_01A, L1 = CRD_D01_L1, E05 = E_D01_05, A01 = APR_D01_01, PN1 = PN_D01_1, OBS01 = OBS_D01_01. optional_known: notes/observations a player may miss; the checker should test loadouts with and without them (always_known is left empty on purpose). Localization IDs: claims[].loc and opponent.cards[].loc point into localization/d01/strings_d01.json. | acts v0.1 variant: adds W1A, F3, L5 and `acts`; no loc for the new entries yet",
+ "note": "Demo chapter 《守靈夜消失的遺囑》 main debate vs 塞德里克. Short IDs in this file map to full IDs: 01A = CLM_D01_01A, L1 = CRD_D01_L1, E05 = E_D01_05, A01 = APR_D01_01, PN1 = PN_D01_1, OBS01 = OBS_D01_01. optional_known: notes/observations a player may miss; the checker should test loadouts with and without them (always_known is left empty on purpose). Localization IDs: claims[].loc and opponent.cards[].loc point into localization/d01/strings_d01.json. | acts v0.1 variant: adds W1A, F3, L5 and `acts`; no loc for the new entries yet | L1/L2 retract cards have their own breakable_by",
  "stage": "mid",
  "carry_limit": 9,
  "appraisal_limit": 2,
@@ -743,6 +743,16 @@
      "cut_reactions": [
       "CUT_D01_03A_L1"
      ]
+    },
+    "retract": {
+     "id": "L1'",
+     "gist": "只是起身添過一次蠟燭，人始終在靈柩旁",
+     "breakable_by": [
+      "03A",
+      "11B",
+      "12A"
+     ],
+     "note": "11A no longer works: he already admits leaving the seat"
     }
    },
    {
@@ -761,6 +771,16 @@
      "push": "CARD_D01_L2_PUSH",
      "retract": "CARD_D01_L2_RETRACT",
      "down": "CARD_D01_L2_DOWN"
+    },
+    "retract": {
+     "id": "L2'",
+     "gist": "只是合理推測，鎖匠「可能」動了手腳",
+     "breakable_by": [
+      "01A",
+      "06A",
+      "W1A"
+     ],
+     "note": "W1A is always in hand; it breaks only the retracted card, never L2"
     }
    },
    {
@@ -1168,5 +1188,42 @@
    "rest": "dropped",
    "version": "land"
   }
- }
+ },
+ "links": [
+  {
+   "from": "05A",
+   "to": "01C",
+   "both_ways": false
+  },
+  {
+   "from": "02A",
+   "to": "03A",
+   "both_ways": true
+  },
+  {
+   "from": "02A",
+   "to": "04B",
+   "both_ways": true
+  },
+  {
+   "from": "02C",
+   "to": "08B",
+   "both_ways": false
+  },
+  {
+   "from": "10A",
+   "to": "08A",
+   "both_ways": true
+  },
+  {
+   "from": "09A",
+   "to": "10A",
+   "both_ways": true
+  },
+  {
+   "from": "11A",
+   "to": "11B",
+   "both_ways": false
+  }
+ ]
 }
