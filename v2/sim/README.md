@@ -151,3 +151,9 @@ uv run python carry_sweep.py ../demo/debate_data.json --limits 11 10 9 8 7 --app
 | `behavior` | 否 | 行為表：`{weights:{attack,force,rebut,parry}, rules:[...], play_order:[...], tell_clarity:{clear,vague,disguise}}` |
 
 `personality`、`behavior`、`hp`、`base_damage`：`check45.py` 不讀；`sim_data.py` 會讀。`sim_data.py` 認得的欄位：`personality.archetype`（可加「（改）」）、`start`、`threshold`、`decay`（每回合回落量 `{P,G,A}`）、`mult`（數值倍率）、`event_mult`（倍率）、`exceptions`（該事件的實際增量，例 `options_low`、`fooled`）、`rage_force_share`／`rage_strong_ratio`；`behavior.weights`（`attack`／`force`／`rebut`／`parry` 或 `立論`／`強辯`／`反駁`／`周旋`）、`behavior.tell_clarity`（`clear`／`vague`／`disguise` 或 `explicit`／`vague`／`disguised`）、`behavior.tendency`（傾向規則照做的機率，0～1，省略為 0.8）；`behavior.rules` 的文字含「50%」時啟用「第一次 ≤ 50% → 強辯」、含「twice」或「連續兩次」時啟用「不連續三次」。說法自己的 `psych` 每場只生效一次（8.1）；頂層 `max_rounds`。其他欄位照樣保留給人讀。未列出的欄位一律忽略，可以自由加註解欄位（例 `note`）。
+
+## 分幕制原型（提案，規則未定）
+
+* `phase_sim.py`：比較現行規則與分幕制的各種變體，結果在 `results_demo_acts.md`。
+* `acts_check.py`：逐幕檢查每種帶法有沒有贏法，並找謹慎玩家的最差帶法。
+* 示範關卡都要加 `--lastcard 15 --tendency 0.5`。

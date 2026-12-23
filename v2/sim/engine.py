@@ -117,6 +117,7 @@ class Debate:
         self.stage = o["stage"]
         self.skill = P.SKILL[policy.name]
         self.ronpa_len = st["ronpa_len"]
+        self.opp_ronpa_len = self.ronpa_len        # 逆論破門檻；phase_sim.py 會分開設定
         self.max_rounds = o.get("max_rounds", P.MAX_ROUNDS)
         self.opp_base = o.get("opp_base", st["opp_base"])
         clar = o.get("clarity", st["clarity"])
@@ -768,7 +769,7 @@ class Debate:
                 ronpa = True
         rev = False
         if self.shisshu and o_attached and card is not None:          # 0.6: an unfav node counts too
-            if len(op.chain) >= self.ronpa_len and len({n.issue for n in op.chain}) >= 2:
+            if len(op.chain) >= self.opp_ronpa_len and len({n.issue for n in op.chain}) >= 2:
                 rev = True
         if ronpa and rev:
             if p_dmg >= o_dmg:
