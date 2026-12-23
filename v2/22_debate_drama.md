@@ -72,6 +72,20 @@
 | 瑪莎 | 躲在最後面 | 家規不准 | 07A、07B |
 | 警督 | 認定是鎖匠 | 他話很多，只是都說錯 | 開幕、04A、每次幕間 |
 
+### 播放條件用固定的詞
+
+程式讀 `v2/demo/scene_index.csv`（每段一列）和 `scene_line_conditions.csv`（少數逐行的條件）。各稿的 `condition` 欄只給人看，兩者不一致時以索引為準。
+
+| 欄 | 可用的詞 |
+| --- | --- |
+| `stage` | `entry`、`法`、`機`、`final`、`any` |
+| `event` | `entry_start`、`entry_reason`、`entry_correct`、`entry_wrong`、`entry_end`、`stage_open`、`stage_end`、`claim_land`（切題接上）、`claim_cut`（截斷成功）、`claim_dismantle`（拆台成功）、`claim_noted`（警督記下）、`round_limit` |
+| `requires` | `entry_won`、`stage_won`、`stage_claim_broken`、`noted_claim`、`stages_won`、`opp_hp`、`opp_off_guard`、`player_pct`、`opp_pct`、`flag:<藉口旗標>`、`flag_set_this_round`、`played:<戲段>`。`&` 且、`|` 或、`!` 非 |
+| `next` | 接著播的戲段或字串 ID；`recall` 沒有記下的說法時跳過 |
+| `once` | 1 表示一場只播一次 |
+
+同一個 `event` 有多列符合時，`requires` 較具體的優先（`act1_03A_callback` 先於 03A 的一般戲段）。
+
 ## 3. 整場的戲段
 
 | 說法 | 誰開口 | 翻出哪一塊案情 | 塞德里克怎麼變 |
