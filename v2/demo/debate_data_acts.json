@@ -1095,5 +1095,47 @@
   "round_limit": 12,
   "win_by_standing_links": 2,
   "off_topic_counts": false
+ },
+ "drama": {
+  "scene_trigger": "the claim lands or cuts for the first time; if blocked this round, the scene is kept for the next time; each scene plays once per debate; at most one scene per round",
+  "excuse_flags": [
+   {
+    "flag": "excuse_candle",
+    "excuse": "起身添過一次蠟燭",
+    "set_when": [
+     "L1' (CARD_D01_L1_RETRACT) spoken",
+     "act1_win_cut played",
+     "act1_win_links played",
+     "CUT_D01_03A_L1 played"
+    ],
+    "read_by": [
+     "03A"
+    ],
+    "note": "set by 03A itself: the callback does not play in the same round"
+   },
+   {
+    "flag": "excuse_only_uncle",
+    "excuse": "能打開它的就只有叔叔",
+    "set_when": [
+     "CARD_D01_L2_DOWN played"
+    ],
+    "read_by": [
+     "01A",
+     "act3_open"
+    ],
+    "note": "whichever comes first; Mrs Hyde says the spare key is kept in the study desk drawer. Never before this flag is set"
+   },
+   {
+    "flag": "excuse_unknown_codicil",
+    "excuse": "附錄寫什麼他不知道，也和他無關",
+    "set_when": [
+     "L5 spoken (assert or push)"
+    ],
+    "read_by": [
+     "10B"
+    ],
+    "note": ""
+   }
+  ]
  }
 }
