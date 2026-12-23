@@ -133,6 +133,7 @@ def check(path, all_sizes=False, override=None, notes="all"):
         d.update(override)
     need = d.get("ronpa_len", RONPA_LEN[d.get("stage", "mid")])
     carriable = [e["id"] for e in d["evidence"] if e.get("carriable", True)]
+    on_table = [e["id"] for e in d["evidence"] if e.get("on_table")]     # 主持人擺上桌的物證：不佔名額，一律在手上、可鑑定
     limit = min(d["carry_limit"], len(carriable)) if d.get("carry_limit") is not None else len(carriable)
     alim = d.get("appraisal_limit", len(appr))
     maxp = d.get("max_pickup", 2)
@@ -155,8 +156,8 @@ def check(path, all_sizes=False, override=None, notes="all"):
     rows = []
     for n in sizes:
         for carry in itertools.combinations(carriable, n):
-            cset = set(carry)
-            appraisable = [ev[e]["appraisal"] for e in carry if ev[e].get("appraisal")]
+            cset = set(carry) | set(on_table)
+            appraisable = [ev[e]["appraisal"] for e in on_table + list(carry) if ev[e].get("appraisal")]
             left = [e for e in carriable if e not in cset]
             picked = [e for e in prio if e in left and ev[e].get("opponent_use")][:maxp]
             held_cards = [ev[e]["opponent_use"] for e in picked]
@@ -164,7 +165,7 @@ def check(path, all_sizes=False, override=None, notes="all"):
             for k in range(0, min(alim, len(appraisable)) + 1):
                 for done, nset in itertools.product(itertools.combinations(appraisable, k), note_sets):
                     known = always | cset | set(done) | set(nset)
-                    for e in carry:
+                    for e in cset:
                         known |= set(ev[e].get("grants", []))
                     avail = [c for c in claims.values()
                              if (c["evidence"] is None or c["evidence"] in cset) and all(u in known for u in c.get("unlock", []))]

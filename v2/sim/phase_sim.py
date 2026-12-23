@@ -48,20 +48,21 @@ class PhasePolicy:
         if d.act == 2 and d.keystone_open() and d.rng.random() < (0.5 if self.name in ("careless", "staller") else 0.95):
             return {"kind": "dismantle", "node": d.keystone_node(), "soph": False}     # PH-7
         if d.invest and d.act < 2 and d.t == 0 and not d.noted:      # 丁：故意先用一回合記一節給下一幕
-            c = [s for s in d.stmts if s.issue == d.act + 1 and not s.standing and not s.voided and d.usable(s)]
+            c = [s for s in d.stmts if d.tab(s) == d.act + 1 and not s.standing and not s.voided and d.usable(s)]
             best = d.kills.get(d.o_claims[d.act + 1], ()) if d.invest == "best" else ()
             st = max(c, key=lambda s: d.sid[id(s)] in best) if c else None
             if st is not None:
                 ch = {"kind": "argue", "soph": False, "stmt": st, "issue": st.issue, "mult": 1.0}
+        d.chosen = ch.get("stmt")
         if ch["kind"] == "argue" and d.act < 2:
             if ch["soph"] and not d.roams():
                 ch = dict(ch, issue=d.act)
             d.argued += 1
-            if ch["issue"] != d.act:
+            if (d.tab(ch["stmt"]) if ch.get("stmt") else ch["issue"]) != d.act:
                 d.off += 1
                 d.player.hp -= d.cost
-                if d.off_rule == "note" and ch.get("stmt") and ch["issue"] > d.act and not d.noted:
-                    d.noted[ch["issue"]] = ch["stmt"]          # 丁：主持人記下來，輪到那一幕自動接上
+                if d.off_rule == "note" and ch.get("stmt") and d.tab(ch["stmt"]) > d.act and not d.noted:
+                    d.noted[d.tab(ch["stmt"])] = ch["stmt"]          # 丁：主持人記下來，輪到那一幕自動接上
                     ch["stmt"].standing = True
                     d.blocked_acts.add(d.act)
                     return {"kind": "pass"}
@@ -107,6 +108,8 @@ class Acts(Debate):
         self.sid = dict(zip(map(id, self.stmts), o.get("_sid") or []))
         self.kills = o.get("_kill") or {}
         self.src = dict(zip(map(id, self.stmts), o.get("_ev") or []))       # 說法 → 證物
+        self.tables = o.get("_table") or {}
+        self.tabbed, self.chosen = [], None
         self.breakers = o.get("_brk") or {}                                 # 牌 ID → 能打掉它的證物
         self.by_id = dict(zip(o.get("_all") or [], self.hand))
         self.carry = o.get("_carry") or []
@@ -136,6 +139,10 @@ class Acts(Debate):
     @opp_ronpa_len.setter
     def opp_ronpa_len(self, v):
         pass
+
+    def tab(self, s):
+        """這個說法屬於哪一幕：有 acts.table 就看證物擺在哪一段的桌上，否則看爭點。"""
+        return self.tables.get(self.src.get(id(s)), s.issue)
 
     def usable(self, s):
         return not self.pick or self.src[id(s)] is None or self.src[id(s)] in self.table
@@ -180,6 +187,9 @@ class Acts(Debate):
     def new_act(self):
         if self.pick:
             self.choose_table()
+        elif self.tables:                    # 前兩幕只能用桌上的證物截斷、拆台；決勝幕全開
+            for k, c in self.by_id.items():
+                c.covered = any(e is None or self.act == 2 or self.tables.get(e) == self.act for e in self.breakers.get(k, []))
         self.t, self.said_claim = 0, False
         self.claim_at = self.rng.choice(self.claim_rounds) - 1 if self.claim_rounds else (self.limits + [99])[self.act] - 1
         self.spoke = 0
@@ -189,6 +199,7 @@ class Acts(Debate):
             st.said = True
             n = Node(st.issue, false=st.false)
             self.player.chain.append(n)
+            self.tabbed.append(n)
             if self.note_as == "free":
                 self.old.append(n)
             if self.note_as == "kill" and self.act < 2 and self.sid[id(st)] in self.kills.get(self.o_claims[self.act], ()):
@@ -247,7 +258,7 @@ class Acts(Debate):
             finally:
                 self.stmts = full
         c = [s for s in self.stmts if not s.standing and not s.voided and self.usable(s)]
-        on = sorted((s for s in c if s.issue == self.act), key=lambda s: s.said)
+        on = sorted((s for s in c if self.tab(s) == self.act), key=lambda s: s.said)
         s = (on or ([] if self.block else c) or [None])[0]
         return (s, (P.RERAISE if s.said else 1.0)) if s else (None, 0.0)
 
@@ -269,15 +280,18 @@ class Acts(Debate):
                 return self.enter_endgame("ronpa")
             return res
         self.turns += 1
-        self.optn.append(sum(s.issue == self.act and not s.standing and not s.voided and self.usable(s) for s in self.stmts))
-        self.dry += not any(s.issue == self.act and not s.standing and not s.voided and self.usable(s) for s in self.stmts)
+        self.optn.append(sum(self.tab(s) == self.act and not s.standing and not s.voided and self.usable(s) for s in self.stmts))
+        self.dry += not any(self.tab(s) == self.act and not s.standing and not s.voided and self.usable(s) for s in self.stmts)
         cl = self.claims[self.act]
+        before, self.chosen = len(self.player.chain), None
         res = super().round()
         if res is not None or self.endgame or self.player_locked:
             return res
         self.t += 1
+        if self.chosen is not None and self.chosen.standing and self.tab(self.chosen) == self.act and len(self.player.chain) >= before:
+            self.tabbed.append(self.player.chain[-1])
         fell = self.lost_card_last and self.last_refuted is cl     # 同回合周旋會把它收回手上，仍算打掉
-        nodes = sum(n.issue == self.act and n not in self.old for n in self.player.chain)
+        nodes = sum((n.issue == self.act or n in self.tabbed) and n not in self.old for n in self.player.chain)
         if fell or self.t >= self.limits[self.act]:
             by_nodes = not fell and self.win_rule == "nodes" and nodes >= 2
             fb = self.retract.get(self.act) if self.fallback == "data" else self.fallback
@@ -327,6 +341,8 @@ def setup(path, tendency):
         o["_all"] = o["_ids"] + held
         o["_ev"] = [claims[c]["evidence"] for c in row["proper_ids"]]
         o["_brk"] = {k: [claims[c]["evidence"] for c in row["safe_ids"] if k in brk[c]] for k in o["_all"]}
+        tb = ((d.get("acts") or {}).get("table") or {}).get("by_act") or {}
+        o["_table"] = {e: order.index(k) for k, v in tb.items() if k in order for e in v} if order else {}
         o["_sid"] = list(row["proper_ids"])
         o["_kill"] = {k: {c for c in row["safe_ids"] if k in brk[c]} for k in o["_all"]}
         o["_carry"] = list(row["carry"])

@@ -158,3 +158,5 @@ uv run python carry_sweep.py ../demo/debate_data.json --limits 11 10 9 8 7 --app
 * `acts_check.py`：逐幕檢查每種帶法有沒有贏法，並找謹慎玩家的最差帶法。
 * 示範關卡都要加 `--lastcard 15 --tendency 0.5`；分幕資料檔 `debate_data_acts.json` 另加 `--acts`（跑企劃裁定的版本）。
 * 說法的 `evidence` 可以是 `null`：不用證物，任何帶法都有。
+* 證物的 `on_table: true`：主持人擺上桌的物證，不佔攜帶名額，一律在手上，也可以鑑定（通常同時寫 `carriable: false`）。
+* `acts.order` 是幕順序，`acts.table.by_act` 是每件證物在哪一段上桌；沒有 `table` 時照說法的爭點分。
