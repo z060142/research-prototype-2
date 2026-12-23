@@ -8,7 +8,9 @@ usage:  uv run python phase_sim.py ../demo/debate_data.json --lastcard 15 --tend
   PH-3 贏一幕：claim 只有打掉幕主張（截斷或拆台）；nodes 再加「3 回合到了有兩節切題的節站著」
   PH-4 打掉的幕主張不能再重提；輸掉的幕主張留在他的鏈上
   PH-5 決勝幕：破防中接上一節，且這一幕接上的節數 ≥ 門檻（依前兩幕贏幾幕）就論破；贏 0 幕不能論破
-  PH-6 心理牌只在決勝幕打；借題與改口牌資料檔還沒有，只模擬上下限；逆論破只在決勝幕，門檻同現行
+  PH-6 心理牌只在決勝幕打；借題已從規則拿掉；逆論破只在決勝幕，門檻同現行
+  PH-7 抓漏洞的時機成立時，讀招準的玩家 95%、粗心的 50% 會去拆
+  PH-8 離題被擋回去：他的立論照常打中、周旋照常回復，反駁沒有東西可打、不算落空
 玩家：on 盡量切題，切題的說法用完才離題；steady 前兩幕只接節、從不反駁；wander 完全不管這一幕在吵什麼（使用者抱怨的「隨時能丟」）
 """
 from __future__ import annotations
@@ -43,18 +45,23 @@ class PhasePolicy:
             ch = (POLICIES["careful"] if self.name == "psych" else self.inner).decide(d, seen, card)
         if self.steady and d.act < 2 and ch["kind"] in ("intercept", "dismantle"):
             ch = self.argue_proper(d) or {"kind": "stall"}
+        if d.act == 2 and d.keystone_open() and d.rng.random() < (0.5 if self.name in ("careless", "staller") else 0.95):
+            return {"kind": "dismantle", "node": d.keystone_node(), "soph": False}     # PH-7
         if ch["kind"] == "argue" and d.act < 2:
-            if ch["soph"] and not d.wander:
+            if ch["soph"] and not d.roams():
                 ch = dict(ch, issue=d.act)
             d.argued += 1
             if ch["issue"] != d.act:
                 d.off += 1
                 d.player.hp -= d.cost
+                if d.block:
+                    d.blocked_acts.add(d.act)
+                    return {"kind": "pass"}
         return ch
 
 
 class Acts(Debate):
-    def __init__(self, policy, rng, o, win="nodes", cost=0, wander=False, steady=False, need=(1, 2), extra=True, claim_at=(1, 2), cap=None, dmg=1.0, borrow=False, fallback=None):
+    def __init__(self, policy, rng, o, win="nodes", cost=0, wander=False, steady=False, need=(1, 2), extra=True, claim_at=(1, 2), cap=None, dmg=1.0, fallback=None, keystone=False, block=False, learns=False):
         self.act, self.old = 0, []
         o = dict(o)
         if extra and not o.get("_acts"):      # 分幕資料檔已經有補牌                    # B 提的兩張補牌：手法一個不用證物的正論、動機一張有利的事實（另有一張謊言 L5，見 setup）
@@ -69,7 +76,10 @@ class Acts(Debate):
         self.claim_rounds = claim_at             # None ＝照 play_order_by_act 出牌
         self.max_rounds = cap or self.max_rounds
         self.opp_base *= dmg
-        self.borrow, self.fallback = borrow, fallback
+        self.fallback, self.keystone, self.block, self.learns = fallback, keystone, block, learns
+        self.blocked_acts, self.key_fired = set(), False
+        self.turns = self.dry = 0
+        self.retract = o.get("_retract", {})     # 爭點 → 這種帶法打不打得掉改口牌
         self.wins, self.how, self.lens = 0, [], []
         self.off = self.argued = 0
         self.new_act()
@@ -126,12 +136,29 @@ class Acts(Debate):
             self.said_claim = True
         return act, card
 
+    def roams(self):
+        """這回合會不會亂丟；learns：這一幕被擋過一次之後就改切題。"""
+        return self.wander and not (self.learns and self.act in self.blocked_acts)
+
+    # 抓漏洞（規則 0.2）：決勝幕拆台打掉仍站著的要害，且他可信度 ≤ 50% 或破防中 → 直接論破
+    def keystone_node(self):
+        return next((n for n in self.opp.chain if n.card in self.keys), None)
+
+    def keystone_open(self):
+        n = self.keystone_node()
+        if not self.keystone or n is None or not n.card.covered:
+            return False
+        if self.keystone == "win1" and self.wins == 0:
+            return False
+        low = self.opp.hp <= 0.5 * self.opp.max_hp
+        return low if self.keystone == "hp" else (low or self.broken > 0)
+
     def free_stmt(self, need_new_issue=False, prefer_issue=None):
-        if self.act == 2 or self.wander:
+        if self.act == 2 or self.roams():
             return super().free_stmt(need_new_issue, prefer_issue)
         c = [s for s in self.stmts if not s.standing and not s.voided]
         on = sorted((s for s in c if s.issue == self.act), key=lambda s: s.said)
-        s = (on or c or [None])[0]
+        s = (on or ([] if self.block else c) or [None])[0]
         return (s, (P.RERAISE if s.said else 1.0)) if s else (None, 0.0)
 
     def run(self):
@@ -142,21 +169,27 @@ class Acts(Debate):
 
     def round(self):
         if self.act == 2:
-            return super().round()
+            node, open_ = self.keystone_node(), self.keystone_open()
+            res = super().round()
+            if (open_ and res is None and not self.endgame and not self.player_locked
+                    and node not in self.opp.chain and self.lost_card_last and self.last_refuted is node.card):
+                self.key_fired = True
+                return self.enter_endgame("ronpa")
+            return res
+        self.turns += 1
+        self.dry += not any(s.issue == self.act and not s.standing and not s.voided for s in self.stmts)
         cl = self.claims[self.act]
         res = super().round()
         if res is not None or self.endgame or self.player_locked:
             return res
         self.t += 1
         fell = self.lost_card_last and self.last_refuted is cl     # 同回合周旋會把它收回手上，仍算打掉
-        new = [n for n in self.player.chain if n not in self.old]
-        nodes = sum(n.issue == self.act for n in new)
-        if self.borrow and nodes < len(new):       # 借題上限：每幕第一個離題節一律當切題
-            nodes += 1
+        nodes = sum(n.issue == self.act and n not in self.old for n in self.player.chain)
         if fell or self.t >= ACT_ROUNDS:
             by_nodes = not fell and self.win_rule == "nodes" and nodes >= 2
-            if fell and self.fallback is not None:     # 改口牌 L1′／L2′：回到他手上，決勝幕可打
-                self.hand.append(Card("lie", self.act, covered=self.fallback))
+            fb = self.retract.get(self.act) if self.fallback == "data" else self.fallback
+            if fell and fb is not None:                # 改口牌 L1′／L2′：回到他手上，決勝幕可打
+                self.hand.append(Card("lie", self.act, covered=fb))
             self.how.append("claim" if fell else "nodes" if by_nodes else "lost")
             for pile in (self.refuted, self.hand):
                 if fell and cl in pile:
@@ -186,6 +219,9 @@ def setup(path, tendency):
         cut = o.pop("_cut")
         o["counter_p"] = (cut[0] * NOTICE[pol], cut[1] * NOTICE[pol])
         o["_acts"] = "acts" in d
+        ix = {x["id"]: n for n, x in enumerate(d["issues"])}
+        o["_retract"] = {ix[c["issue"]]: bool(set(c["retract"]["breakable_by"]) & set(row["safe_ids"]))
+                         for c in d["opponent"]["cards"] if c.get("retract")}
         o["_l5"] = bool({"10A", "10B", "08A"} & set(row["safe_ids"]))
         return o
     return rows, pools, ov
@@ -202,6 +238,8 @@ def job(j):
         _S[path] = setup(path, tend)
     rows, pools, ov = _S[path]
     rng = random.Random(name + pol)
+    turns = dry = 0
+    key = [0, 0, 0, 0]             # 場次、第二幕輸的場次、其中抓漏洞論破、其中再獲勝
     res, how, lens, by, off, arg = [], [Counter(), Counter()], Counter(), {k: [0, 0, 0] for k in range(3)}, 0, 0
     for _ in range(n):
         o = ov(rng.choice(pools[pol]), pol)
@@ -210,6 +248,9 @@ def job(j):
         res.append(r)
         if kw is not None:
             off += g.off; arg += g.argued
+            turns += g.turns; dry += g.dry
+            if g.act == 2 and g.how[1] == "lost":
+                key[1] += 1; key[2] += g.key_fired; key[3] += g.key_fired and r.win
             lens.update(g.lens)
             for i, h in enumerate(g.how):
                 how[i][h] += 1
@@ -219,13 +260,13 @@ def job(j):
     p = lambda x: f"{100 * x:.0f}%"
     line = f"| {name} | {pol} | {p(sum(r.win for r in res) / n)} | {sum(r.rounds for r in res) / n:.1f} | {p(sum(r.ronpa for r in res) / n)} | "
     if kw is None:
-        return line + "— | — | — | — | — |"
+        return line + "— | — | — | — | — | — | — |"
     acts = "；".join("／".join(p(h[k] / max(1, sum(h.values()))) for k in ("claim", "nodes", "lost")) for h in how)
     tm = sum(r.kind == "timeout" for r in res) / n
     wr = "／".join(f"{p(b[1] / b[0])}（{p(b[0] / n)}）" if b[0] >= 20 else "—" for b in (by[2], by[1], by[0]))
     if kw.get("cap"):
         line = line.replace(f"| {pol} |", f"| {pol}（{p(tm)} 打到上限） |", 1)
-    return line + f"{acts} | {sum(k * v for k, v in lens.items()) / max(1, sum(lens.values())):.1f} | {p(lens[1] / max(1, sum(lens.values())))} | {p(off / max(1, arg))} | {wr} |"
+    return line + f"{acts} | {sum(k * v for k, v in lens.items()) / max(1, sum(lens.values())):.1f} | {p(lens[1] / max(1, sum(lens.values())))} | {p(off / max(1, arg))} | {wr} | {100 * dry / max(1, turns):.1f}% | {p(key[1] / n)}／{p(key[2] / max(1, key[1]))}／{p(key[3] / max(1, key[1]))} |"
 
 
 def main():
@@ -239,12 +280,15 @@ def main():
     a = ap.parse_args()
     V = [("現行", None)]
     if a.acts:
-        base = dict(cost=0, need=(1, 3), claim_at=None, cap=16)          # 企劃裁定的版本
+        base = dict(cost=0, need=(1, 3), claim_at=None, cap=16, fallback="data", keystone=True)      # 規則 0.3
         V = [(name, dict(base, **kw)) for name, kw in (
-            ("裁定版 切題", {}), ("裁定版 亂丟", dict(wander=True)), ("裁定版 只接節", dict(steady=True)),
-            ("裁定版 亂丟 離題−5", dict(cost=5, wander=True)), ("切題 借題上限", dict(borrow=True)), ("亂丟 借題上限", dict(borrow=True, wander=True)),
-            ("切題 改口牌（玩家打得掉）", dict(fallback=True)), ("切題 改口牌（玩家打不掉）", dict(fallback=False)),
-            ("裁定版 切題 傷害×0.9", dict(dmg=0.9)), ("裁定版 亂丟 傷害×0.9", dict(dmg=0.9, wander=True)))]
+            ("0.3 切題", {}), ("0.3 亂丟", dict(wander=True)),
+            ("擋回去 切題", dict(block=True)),
+            ("擋回去 亂丟，被擋一次就改", dict(block=True, wander=True, learns=True)),
+            ("擋回去 亂丟，一直不改", dict(block=True, wander=True)),
+            ("0.3 切題，沒有抓漏洞", dict(keystone=False)),
+            ("0.3 切題，抓漏洞只看可信度 ≤ 50%", dict(keystone="hp")),
+            ("0.3 切題，抓漏洞要先贏一幕", dict(keystone="win1")))]
     for win in () if a.acts else ("claim", "nodes"):
         for at in ((1, 2), (2, 3)):
             V.append((f"{win} 主張第{at[0]}～{at[1]}回合 切題", dict(win=win, claim_at=at)))
@@ -260,8 +304,8 @@ def main():
     if a.acts:
         V = acts_v
     jobs = [(a.path, a.tendency, a.lastcard, a.n, name, kw, pol) for name, kw in V for pol in ("careful", "careless", "sophist", "psych")]
-    out = ["| 規則 | 策略 | 勝率 | 回合 | 論破率 | 第一幕；第二幕（打掉主張／站住兩節／輸） | 每幕回合 | 1 回合就結束 | 離題的議論 | 前兩幕贏 2／1／0 幕的勝率（占比） |",
-           "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    out = ["| 規則 | 策略 | 勝率 | 回合 | 論破率 | 第一幕；第二幕（打掉主張／站住兩節／輸） | 每幕回合 | 1 回合就結束 | 離題的議論 | 前兩幕贏 2／1／0 幕的勝率（占比） | 前兩幕沒有切題正論可出的回合 | 第二幕輸的場次／其中靠抓漏洞論破／且獲勝 |",
+           "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     with ProcessPoolExecutor(max_workers=6) as ex:
         out += list(ex.map(job, jobs, chunksize=2))
     print("\n".join(out))

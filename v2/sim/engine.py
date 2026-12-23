@@ -705,6 +705,13 @@ class Debate:
             else:
                 self.heal_opp()
                 self.parry_reraise()
+        elif kind == "pass":                    # phase_sim.py：離題被擋回去，這回合空過
+            if act in (ATTACK, FORCE):
+                opp_attach()
+                read_bad = True
+            elif act == PARRY:
+                self.heal_opp()
+                self.parry_reraise()
         elif kind == "stall":
             repeat = self.stall_streak >= 2
             if act in (ATTACK, FORCE):
