@@ -1094,10 +1094,11 @@
   ],
   "round_limit": 12,
   "win_by_standing_links": 2,
-  "off_topic_counts": false
+  "off_topic_counts": false,
+  "links_before_act_count": false
  },
  "drama": {
-  "scene_trigger": "the claim lands or cuts for the first time; if blocked this round, the scene is kept for the next time; each scene plays once per debate; at most one scene per round",
+  "scene_trigger": "the claim lands or cuts for the first time while on topic; if blocked this round, the scene is kept for the next time; the land and cut versions each play once per debate; at most one scene per round",
   "excuse_flags": [
    {
     "flag": "excuse_candle",
@@ -1136,6 +1137,21 @@
     ],
     "note": ""
    }
-  ]
+  ],
+  "land_and_cut_are_separate_scenes": true,
+  "on_topic_only": true,
+  "off_topic": {
+   "play": "deflect_<act issue>",
+   "witnesses": false,
+   "set_flags": false,
+   "keep_scene": true
+  },
+  "recall": {
+   "when": "after the act opening (acts 2 and 3)",
+   "max": 1,
+   "pick": "earliest kept",
+   "rest": "dropped",
+   "version": "land"
+  }
  }
 }
