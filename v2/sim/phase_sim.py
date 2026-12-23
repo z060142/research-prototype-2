@@ -22,7 +22,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 import params as P
 from check45 import check, load
-from engine import ATTACK, FORCE, Card, Debate
+from engine import ATTACK, FORCE, Card, Debate, Node
 from policies import POLICIES
 from sim_data import NOTICE, base_overrides, loadout_overrides, score
 
@@ -47,6 +47,12 @@ class PhasePolicy:
             ch = self.argue_proper(d) or {"kind": "stall"}
         if d.act == 2 and d.keystone_open() and d.rng.random() < (0.5 if self.name in ("careless", "staller") else 0.95):
             return {"kind": "dismantle", "node": d.keystone_node(), "soph": False}     # PH-7
+        if d.invest and d.act < 2 and d.t == 0 and not d.noted:      # 丁：故意先用一回合記一節給下一幕
+            c = [s for s in d.stmts if s.issue == d.act + 1 and not s.standing and not s.voided and d.usable(s)]
+            best = d.kills.get(d.o_claims[d.act + 1], ()) if d.invest == "best" else ()
+            st = max(c, key=lambda s: d.sid[id(s)] in best) if c else None
+            if st is not None:
+                ch = {"kind": "argue", "soph": False, "stmt": st, "issue": st.issue, "mult": 1.0}
         if ch["kind"] == "argue" and d.act < 2:
             if ch["soph"] and not d.roams():
                 ch = dict(ch, issue=d.act)
@@ -54,6 +60,17 @@ class PhasePolicy:
             if ch["issue"] != d.act:
                 d.off += 1
                 d.player.hp -= d.cost
+                if d.off_rule == "note" and ch.get("stmt") and ch["issue"] > d.act and not d.noted:
+                    d.noted[ch["issue"]] = ch["stmt"]          # 丁：主持人記下來，輪到那一幕自動接上
+                    ch["stmt"].standing = True
+                    d.blocked_acts.add(d.act)
+                    return {"kind": "pass"}
+                if d.off_rule == "patience":                   # 己：第一次讓他說完，之後擋下並縮短這一幕
+                    if d.act not in d.blocked_acts:
+                        d.blocked_acts.add(d.act)
+                        return ch
+                    d.limits[d.act] = max(d.t + 1, d.limits[d.act] - 1)
+                    return {"kind": "pass"}
                 if d.block:
                     d.blocked_acts.add(d.act)
                     return {"kind": "pass"}
@@ -61,7 +78,7 @@ class PhasePolicy:
 
 
 class Acts(Debate):
-    def __init__(self, policy, rng, o, win="nodes", cost=0, wander=False, steady=False, need=(1, 2), extra=True, claim_at=(1, 2), cap=None, dmg=1.0, fallback=None, keystone=False, block=False, learns=False, limits=(ACT_ROUNDS, ACT_ROUNDS), hp_loss=0):
+    def __init__(self, policy, rng, o, win="nodes", cost=0, wander=False, steady=False, need=(1, 2), extra=True, claim_at=(1, 2), cap=None, dmg=1.0, fallback=None, keystone=False, block=False, learns=False, limits=(ACT_ROUNDS, ACT_ROUNDS), hp_loss=0, off_rule=None, invest=False, pick=0, deal=None, pick3=None, note_as="node"):
         self.act, self.old = 0, []
         o = dict(o)
         if extra and not o.get("_acts"):      # 分幕資料檔已經有補牌                    # B 提的兩張補牌：手法一個不用證物的正論、動機一張有利的事實（另有一張謊言 L5，見 setup）
@@ -72,6 +89,7 @@ class Acts(Debate):
         ids = dict(zip(o.get("_ids") or [], self.hand))      # 牌 ID → 牌（撿來的證物排在後面，不在內）
         self.claims = ([ids[x] for x in o["_claims"]] if o.get("_claims") else
                        [next((c for c in self.hand if c.kind == "lie" and c.issue == i), None) for i in range(3)])
+        self.o_claims = o.get("_claims") or []
         self.drop = {a: [ids[x] for x in v] for a, v in (o.get("_drop") or {}).items()}
         self.keys = [c for c in self.hand if c.key]      # 抓漏洞的直接論破也只在決勝幕
         for c in self.keys:
@@ -82,7 +100,18 @@ class Acts(Debate):
         self.fallback, self.keystone, self.block, self.learns = fallback, keystone, block, learns
         self.blocked_acts, self.key_fired = set(), False
         self.player.hp -= hp_loss
-        self.limits = limits                     # 前兩幕各自的回合上限
+        self.off_rule, self.noted, self.invest, self.pick = off_rule, {}, invest, pick
+        self.deal, self.pick3 = deal, pick if pick3 is None else pick3     # pick3：決勝幕件數，99 ＝全開
+        self.optn = []
+        self.note_as = note_as            # 記下的那一節怎麼上場：node 算一節／kill 能破幕主張就直接打掉／free 接上但不算兩節
+        self.sid = dict(zip(map(id, self.stmts), o.get("_sid") or []))
+        self.kills = o.get("_kill") or {}
+        self.src = dict(zip(map(id, self.stmts), o.get("_ev") or []))       # 說法 → 證物
+        self.breakers = o.get("_brk") or {}                                 # 牌 ID → 能打掉它的證物
+        self.by_id = dict(zip(o.get("_all") or [], self.hand))
+        self.carry = o.get("_carry") or []
+        self.turns3 = self.dry3 = 0
+        self.limits = list(limits)                     # 前兩幕各自的回合上限
         self.turns = self.dry = 0
         self.retract = o.get("_retract", {})     # 爭點 → 這種帶法打不打得掉改口牌
         self.wins, self.how, self.lens = 0, [], []
@@ -108,11 +137,62 @@ class Acts(Debate):
     def opp_ronpa_len(self, v):
         pass
 
+    def usable(self, s):
+        return not self.pick or self.src[id(s)] is None or self.src[id(s)] in self.table
+
+    def choose_table(self):
+        """戊：這一幕開始前挑 pick 件。謹慎先挑能打掉他的牌的，粗心只從有切題說法的裡面隨便挑。"""
+        on = Counter(self.src[id(s)] for s in self.stmts if s.issue == self.act or self.act == 2)
+        goal = [c for c in self.o_claims[self.act:self.act + 1]] if self.act < 2 else [
+            k for k, c in self.by_id.items() if c.is_lie and (c in self.hand or c in self.refuted or any(n.card is c for n in self.opp.chain))]
+        kill = Counter(e for k in goal for e in self.breakers.get(k, []))
+        noise = {e: self.rng.random() for e in self.carry}
+        if self.policy.name in ("careless", "staller"):
+            key = lambda e: (on[e] > 0, noise[e])
+        else:
+            key = lambda e: ((kill[e] > 0) if self.act < 2 else kill[e], on[e], noise[e])
+        k = self.pick3 if self.act == 2 else self.pick
+        if self.deal == "fair" and self.act < 2:
+            # 系統選材：帶了能打掉幕主張的就給一件，切題的至少兩件，留一格給之後幕的證物，其餘隨機
+            order_ = sorted(self.carry, key=lambda e: noise[e])
+            later = {self.src[id(s)] for s in self.stmts if s.issue > self.act}
+            t = [e for e in order_ if kill[e]][:1]
+            t += [e for e in order_ if on[e] and e not in t][:max(0, k - 1 - len(t))]
+            t += [e for e in order_ if e not in t and e in later][:k - len(t)]
+            t += [e for e in order_ if e not in t][:k - len(t)]
+            self.table = set(t)
+        elif self.deal == "random" or (self.deal == "fair" and k < len(self.carry)):
+            self.table = set(sorted(self.carry, key=lambda e: (self.deal == "fair" and kill[e] > 0, noise[e]), reverse=True)[:k])
+        else:
+            self.table = set(sorted(self.carry, key=key, reverse=True)[:k])
+        for k, c in self.by_id.items():
+            c.covered = any(e is None or e in self.table for e in self.breakers.get(k, []))
+
+    def win_by_note(self):
+        """記下的說法在開幕時直接打掉幕主張：這一幕 0 回合就贏。"""
+        self.hand = [c for c in self.hand if c is not self.claims[self.act] and c not in self.drop.get(self.act, [])]
+        self.how.append("claim")
+        self.lens.append(0)
+        self.wins += 1
+        self.act += 1
+        self.new_act()
+
     def new_act(self):
+        if self.pick:
+            self.choose_table()
         self.t, self.said_claim = 0, False
-        self.claim_at = self.rng.choice(self.claim_rounds) - 1 if self.claim_rounds else (self.limits + (99,))[self.act] - 1
+        self.claim_at = self.rng.choice(self.claim_rounds) - 1 if self.claim_rounds else (self.limits + [99])[self.act] - 1
         self.spoke = 0
         self.old = list(self.player.chain)
+        st = self.noted.pop(self.act, None)
+        if st is not None:
+            st.said = True
+            n = Node(st.issue, false=st.false)
+            self.player.chain.append(n)
+            if self.note_as == "free":
+                self.old.append(n)
+            if self.note_as == "kill" and self.act < 2 and self.sid[id(st)] in self.kills.get(self.o_claims[self.act], ()):
+                self.win_by_note()
         if self.act == 2:
             for c in self.keys:
                 c.key = True
@@ -160,8 +240,13 @@ class Acts(Debate):
 
     def free_stmt(self, need_new_issue=False, prefer_issue=None):
         if self.act == 2 or self.roams():
-            return super().free_stmt(need_new_issue, prefer_issue)
-        c = [s for s in self.stmts if not s.standing and not s.voided]
+            full = self.stmts
+            self.stmts = [s for s in full if self.usable(s)]
+            try:
+                return super().free_stmt(need_new_issue, prefer_issue)
+            finally:
+                self.stmts = full
+        c = [s for s in self.stmts if not s.standing and not s.voided and self.usable(s)]
         on = sorted((s for s in c if s.issue == self.act), key=lambda s: s.said)
         s = (on or ([] if self.block else c) or [None])[0]
         return (s, (P.RERAISE if s.said else 1.0)) if s else (None, 0.0)
@@ -174,6 +259,8 @@ class Acts(Debate):
 
     def round(self):
         if self.act == 2:
+            self.turns3 += 1
+            self.dry3 += not any(not s.standing and not s.voided and self.usable(s) for s in self.stmts)
             node, open_ = self.keystone_node(), self.keystone_open()
             res = super().round()
             if (open_ and res is None and not self.endgame and not self.player_locked
@@ -182,7 +269,8 @@ class Acts(Debate):
                 return self.enter_endgame("ronpa")
             return res
         self.turns += 1
-        self.dry += not any(s.issue == self.act and not s.standing and not s.voided for s in self.stmts)
+        self.optn.append(sum(s.issue == self.act and not s.standing and not s.voided and self.usable(s) for s in self.stmts))
+        self.dry += not any(s.issue == self.act and not s.standing and not s.voided and self.usable(s) for s in self.stmts)
         cl = self.claims[self.act]
         res = super().round()
         if res is not None or self.endgame or self.player_locked:
@@ -235,6 +323,13 @@ def setup(path, tendency):
         ix = {x["id"]: n for n, x in enumerate(d["issues"])}
         o["_retract"] = {ix[c["issue"]]: bool(set(c["retract"]["breakable_by"]) & set(row["safe_ids"]))
                          for c in d["opponent"]["cards"] if c.get("retract")}
+        held = list(row["held"])[1 if o["picked_last"] else 0:]
+        o["_all"] = o["_ids"] + held
+        o["_ev"] = [claims[c]["evidence"] for c in row["proper_ids"]]
+        o["_brk"] = {k: [claims[c]["evidence"] for c in row["safe_ids"] if k in brk[c]] for k in o["_all"]}
+        o["_sid"] = list(row["proper_ids"])
+        o["_kill"] = {k: {c for c in row["safe_ids"] if k in brk[c]} for k in o["_all"]}
+        o["_carry"] = list(row["carry"])
         o["_l5"] = bool({"10A", "10B", "08A"} & set(row["safe_ids"]))
         return o
     return rows, pools, ov
@@ -254,7 +349,8 @@ def job(j):
     if kw and kw.pop("one_appraisal", False):
         pools = {k: [r for r in v if len(r["appraise"]) <= 1] for k, v in pools.items()}
     rng = random.Random(name + pol)
-    turns = dry = 0
+    turns = dry = t3 = d3 = 0
+    optn = []
     key = [0, 0, 0, 0]             # 場次、第二幕輸的場次、其中抓漏洞論破、其中再獲勝
     res, how, lens, by, off, arg = [], [Counter(), Counter()], Counter(), {k: [0, 0, 0] for k in range(3)}, 0, 0
     for _ in range(n):
@@ -264,7 +360,7 @@ def job(j):
         res.append(r)
         if kw is not None:
             off += g.off; arg += g.argued
-            turns += g.turns; dry += g.dry
+            optn += g.optn; turns += g.turns; dry += g.dry; t3 += g.turns3; d3 += g.dry3
             if g.act == 2 and g.how[1] == "lost":
                 key[1] += 1; key[2] += g.key_fired; key[3] += g.key_fired and r.win
             lens.update(g.lens)
@@ -282,7 +378,7 @@ def job(j):
     wr = "／".join(f"{p(b[1] / b[0])}（{p(b[0] / n)}）" if b[0] >= 20 else "—" for b in (by[2], by[1], by[0]))
     if kw.get("cap"):
         line = line.replace(f"| {pol} |", f"| {pol}（{p(tm)} 打到上限） |", 1)
-    return line + f"{acts} | {sum(k * v for k, v in lens.items()) / max(1, sum(lens.values())):.1f} | {p(lens[1] / max(1, sum(lens.values())))} | {p(off / max(1, arg))} | {wr} | {100 * dry / max(1, turns):.1f}% | {p(key[1] / n)}／{p(key[2] / max(1, key[1]))}／{p(key[3] / max(1, key[1]))} |"
+    return line + f"{acts} | {sum(k * v for k, v in lens.items()) / max(1, sum(lens.values())):.1f} | {p(lens[1] / max(1, sum(lens.values())))} | {p(off / max(1, arg))} | {wr} | {100 * dry / max(1, turns):.1f}%（決勝幕 {100 * d3 / max(1, t3):.1f}%）；平均 {sum(optn) / max(1, len(optn)):.1f} 個、只剩 1 個 {p(sum(x == 1 for x in optn) / max(1, len(optn)))} | {p(key[1] / n)}／{p(key[2] / max(1, key[1]))}／{p(key[3] / max(1, key[1]))} |"
 
 
 def main():
@@ -292,6 +388,7 @@ def main():
     ap.add_argument("--lastcard", type=float, default=None)
     ap.add_argument("--tendency", type=float, default=None)
     ap.add_argument("--md", default=None)
+    ap.add_argument("--only", nargs="+", help="只跑名稱含這些字的變體")
     ap.add_argument("--acts", action="store_true", help="分幕資料檔：跑企劃裁定的版本")
     a = ap.parse_args()
     V = [("現行", None)]
@@ -308,7 +405,22 @@ def main():
             ("乙 切題，前兩幕各 2 回合", dict(block=True, limits=(2, 2))),
             ("乙 切題，第一幕 2 回合", dict(block=True, limits=(2, 3))),
             ("乙 切題，只有 1 次鑑定", dict(block=True, one_appraisal=True)),
-            ("乙 切題，開場可信度 −20", dict(block=True, hp_loss=20)))]
+            ("乙 切題，開場可信度 −20", dict(block=True, hp_loss=20)),
+            *[(f"丁戊 有關的全上桌，{n}{w}", dict(block=True, off_rule="note", note_as=a_, **b_)) for n, a_ in (
+                ("記下的算一節", "node"), ("記下的可直接打掉主張", "kill"), ("記下的不算兩節", "free"))
+              for w, b_ in ((" 每幕先記最強的", dict(invest="best")), (" 亂丟", dict(wander=True)))],
+            *[(f"丁戊 {n}{w}", dict(block=True, off_rule="note", **a_, **b_)) for n, a_ in (
+                ("系統發 4 件保證有解，決勝幕全開", dict(pick=4, deal="fair", pick3=99)),
+                ("系統發 4 件保證有解，決勝幕 5 件", dict(pick=4, deal="fair", pick3=5)),
+                ("系統發 3 件保證有解，決勝幕全開", dict(pick=3, deal="fair", pick3=99)),
+                ("系統發 4 件全隨機，決勝幕全開", dict(pick=4, deal="random", pick3=99)))
+              for w, b_ in ((" 切題", {}), (" 故意先記", dict(invest=True)), (" 亂丟", dict(wander=True)))],
+            ("丁 故意先記一節", dict(block=True, off_rule="note", invest=True)),
+            ("戊 每幕挑 3 件", dict(block=True, pick=3)), ("戊 每幕挑 4 件", dict(block=True, pick=4)),
+            ("丁 亂丟，記過一次就改", dict(block=True, off_rule="note", wander=True, learns=True)),
+            ("丁 亂丟，一直不改", dict(block=True, off_rule="note", wander=True)),
+            ("己 亂丟，被擋一次就改", dict(off_rule="patience", wander=True, learns=True)),
+            ("己 亂丟，一直不改", dict(off_rule="patience", wander=True)))]
     for win in () if a.acts else ("claim", "nodes"):
         for at in ((1, 2), (2, 3)):
             V.append((f"{win} 主張第{at[0]}～{at[1]}回合 切題", dict(win=win, claim_at=at)))
@@ -323,6 +435,8 @@ def main():
     V.append(("nodes 主張第2～3回合 切題 不補牌", dict(late, extra=False)))
     if a.acts:
         V = acts_v
+    if a.only:
+        V = [v for v in V if any(k in v[0] for k in a.only)]
     jobs = [(a.path, a.tendency, a.lastcard, a.n, name, kw, pol) for name, kw in V for pol in ("careful", "careless", "sophist", "psych")]
     out = ["| 規則 | 策略 | 勝率 | 回合 | 論破率 | 第一幕；第二幕（打掉主張／站住兩節／輸） | 每幕回合 | 1 回合就結束 | 離題的議論 | 前兩幕贏 2／1／0 幕的勝率（占比） | 前兩幕沒有切題正論可出的回合 | 第二幕輸的場次／其中靠抓漏洞論破／且獲勝 |",
            "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]

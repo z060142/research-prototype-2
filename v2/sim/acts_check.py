@@ -17,11 +17,11 @@ W1A = "W1A"          # B 提的補牌：手法、不用證物、與 01B 互斥
 
 
 def wr(j):
-    path, tend, lc, idx, n, seed, dmg, block, lim, hl = j
+    path, tend, lc, idx, n, seed, dmg, block, lim, hl, pk, dl, p3 = j
     P.LASTCARD_PER_CRACK = lc
     rows, _, ov = setup(path, tend)
     rng = random.Random(seed)
-    return [(sum(Acts(POLICIES["careful"], rng, ov(rows[i], "careful"), need=(1, 3), claim_at=None, cap=16, dmg=dmg, fallback="data", keystone="win1", block=block, limits=lim, hp_loss=hl).run().win
+    return [(sum(Acts(POLICIES["careful"], rng, ov(rows[i], "careful"), need=(1, 3), claim_at=None, cap=16, dmg=dmg, fallback="data", keystone="win1", block=block, limits=lim, hp_loss=hl, pick=pk, off_rule="note" if dl else None, deal=dl, pick3=p3).run().win
                  for _ in range(n)) / n, i) for i in idx]
 
 
@@ -33,6 +33,9 @@ def main():
     ap.add_argument("--dmg", type=float, default=1.0, help="對手傷害倍率")
     ap.add_argument("--block", action="store_true", help="離題被擋回去的版本")
     ap.add_argument("--hp-loss", type=float, default=0, help="開場先扣的可信度")
+    ap.add_argument("--pick", type=int, default=0, help="戊：每幕只能用幾件（0 ＝不限）")
+    ap.add_argument("--deal", choices=["fair", "random"], default=None, help="丁戊：由系統選上桌的證物")
+    ap.add_argument("--pick3", type=int, default=None, help="決勝幕上桌件數，99 ＝全開")
     ap.add_argument("--limits", type=int, nargs=2, default=[3, 3], help="前兩幕各自的回合上限")
     a = ap.parse_args()
     d, _, rows, _ = check(a.path, notes="known")
@@ -54,9 +57,9 @@ def main():
     J = 6
     order = list(range(len(rows)))
     with ProcessPoolExecutor(J) as pool:
-        first = sum(pool.map(wr, [(a.path, a.tendency, a.lastcard, order[k::J], 24, k, a.dmg, a.block, tuple(a.limits), a.hp_loss) for k in range(J)]), [])
+        first = sum(pool.map(wr, [(a.path, a.tendency, a.lastcard, order[k::J], 24, k, a.dmg, a.block, tuple(a.limits), a.hp_loss, a.pick, a.deal, a.pick3) for k in range(J)]), [])
         low = [i for _, i in sorted(first)[:60]]
-        conf = sorted(sum(pool.map(wr, [(a.path, a.tendency, a.lastcard, low[k::J], 400, 100 + k, a.dmg, a.block, tuple(a.limits), a.hp_loss) for k in range(J)]), []))
+        conf = sorted(sum(pool.map(wr, [(a.path, a.tendency, a.lastcard, low[k::J], 400, 100 + k, a.dmg, a.block, tuple(a.limits), a.hp_loss, a.pick, a.deal, a.pick3) for k in range(J)]), []))
     print(f"謹慎：全部帶法平均 {sum(w for w, _ in first) / len(first):.1%}；最差 4 種（各 400 場）："
           + "；".join(f"{w:.0%} 帶 {' '.join(rows[i]['carry'])} 鑑定 {' '.join(rows[i]['appraise']) or '—'}" for w, i in conf[:4]))
 
