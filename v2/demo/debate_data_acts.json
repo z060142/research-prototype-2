@@ -1030,13 +1030,13 @@
    ],
    "tendency": 0.5,
    "play_order": [
-    "L1",
     "F1",
     "L2",
     "F2",
+    "L1",
+    "L5",
     "F3",
     "L3",
-    "L5",
     "L4",
     "pickups except the one kept as last card",
     "re-raised cards"
@@ -1047,22 +1047,30 @@
     "disguised": 0.0
    },
    "play_order_by_act": {
-    "機": [
-     "F2",
-     "L1"
-    ],
     "法": [
      "F1",
      "L2"
     ],
-    "動": [
-     "F3",
-     "L3",
-     "L5",
-     "L4",
-     "pickups except the one kept as last card",
-     "re-raised cards"
-    ]
+    "機": [
+     "F2",
+     "L1"
+    ],
+    "動": {
+     "act_法_won": [
+      "L5",
+      "L4",
+      "pickups except the one kept as last card",
+      "re-raised cards"
+     ],
+     "act_法_lost": [
+      "L5",
+      "F3",
+      "L3",
+      "L4",
+      "pickups except the one kept as last card",
+      "re-raised cards"
+     ]
+    }
    }
   }
  },
@@ -1103,14 +1111,14 @@
  ],
  "acts": {
   "order": [
-   "機",
    "法",
+   "機",
    "動"
   ],
   "act_claims": {
-   "機": "L1",
    "法": "L2",
-   "動": "L3"
+   "機": "L1",
+   "動": "L5"
   },
   "act_round_limit": [
    3,
@@ -1142,6 +1150,17 @@
    "scene": "act3_dismantle_L2",
    "requires": "at least one of acts 1-2 won, and opponent credibility <= 50% or off guard; otherwise L2 is only removed",
    "min_acts_won": 1
+  },
+  "names": {
+   "法": "翻案",
+   "機": "指認",
+   "動": "定罪"
+  },
+  "dropped_if_act_won": {
+   "法": [
+    "F3",
+    "L3"
+   ]
   }
  },
  "drama": {

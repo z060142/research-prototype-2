@@ -1,5 +1,5 @@
 ﻿scene,condition,line,speaker,zh-TW,existing_id,left,center,right,cedric_face,light,fx,line_condition
-act3_dismantle_L2,決勝幕，用 01A 或 06A 拆掉仍站著的 L2，第一幕贏、第二幕輸，且他可信度 ≤ 50% 或正處於破防（條件不到只播 CARD_D01_L2_DOWN）；用 06A 時第 2 行換成 CLM_D01_06A_LINE。整段演完接論破的大字,1,Sherefox,塞德里克先生，有一句話從剛才就一直放著呢。你說那個筒子，不用鑰匙也打得開。,,Sherefox,,塞德里克,鎮定,,,
+act3_dismantle_L2,決勝幕，用 01A 或 06A 拆掉仍站著的 L2，第一幕輸、第二幕贏，且他可信度 ≤ 50% 或正處於破防（條件不到只播 CARD_D01_L2_DOWN）；用 06A 時第 2 行換成 CLM_D01_06A_LINE。整段演完接論破的大字,1,Sherefox,塞德里克先生，有一句話從剛才就一直放著呢。你說那個筒子，不用鑰匙也打得開。,,Sherefox,,塞德里克,鎮定,,,
 act3_dismantle_L2,,2,Sherefox,這把筒鎖完好無損，鎖芯連半點撬痕也沒有！打開它的，正是原本那把真鑰匙。,CLM_D01_01A_LINE,Sherefox,,塞德里克,不安,,speed,
 act3_dismantle_L2,,3,布里格斯,鎖是好的！我修的鎖，沒有鑰匙誰都打不開！,,Sherefox,布里格斯,塞德里克,不安,spot_c,,
 act3_dismantle_L2,,4,塞德里克,怎、怎麼可能……要是鎖沒被動過，能打開它的就只有叔叔——（立刻住口）,CARD_D01_L2_DOWN,Sherefox,布里格斯,塞德里克,被逼到角落,,shake,
