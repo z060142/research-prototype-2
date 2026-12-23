@@ -657,11 +657,15 @@
    "conflicts": [],
    "true": true,
    "exclusive": [],
-   "breaks": [],
+   "breaks": [
+    "L1"
+   ],
    "loc": {
     "label": "CLM_D01_12A",
     "line": "CLM_D01_12A_LINE"
-   }
+   },
+   "gist": "守靈規矩：每個人整夜顧好自己位子上的蠟燭；靠走廊那張椅子旁的燭台是空的（HS_D01_01），所以那個人離開過",
+   "loc_note": "acts variant needs a new label and line; CLM_D01_12A* in the CSVs is the old wording"
   },
   {
    "id": "P1A",
@@ -727,7 +731,8 @@
     "breakable_by": [
      "11A",
      "11B",
-     "03A"
+     "03A",
+     "12A"
     ],
     "loc": {
      "label": "CARD_D01_L1",
@@ -1092,10 +1097,20 @@
    3,
    null
   ],
-  "round_limit": 12,
+  "round_limit": 16,
   "win_by_standing_links": 2,
   "off_topic_counts": false,
-  "links_before_act_count": false
+  "links_before_act_count": false,
+  "off_topic_credibility_cost": 0,
+  "break_rule": {
+   "act": 3,
+   "needs_opponent_off_guard": true,
+   "new_links_needed_by_acts_won": {
+    "2": 1,
+    "1": 3,
+    "0": null
+   }
+  }
  },
  "drama": {
   "scene_trigger": "the claim lands or cuts for the first time while on topic; if blocked this round, the scene is kept for the next time; the land and cut versions each play once per debate; at most one scene per round",
@@ -1107,7 +1122,7 @@
      "L1' (CARD_D01_L1_RETRACT) spoken",
      "act1_win_cut played",
      "act1_win_links played",
-     "CUT_D01_03A_L1 played"
+     "CUT_D01_03A_L1 played (03A or 12A cuts L1)"
     ],
     "read_by": [
      "03A"
