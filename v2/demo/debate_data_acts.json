@@ -4,7 +4,7 @@
  "source": "v2/11_demo_chapter.md",
  "note": "Demo chapter 《守靈夜消失的遺囑》 main debate vs 塞德里克. Short IDs in this file map to full IDs: 01A = CLM_D01_01A, L1 = CRD_D01_L1, E05 = E_D01_05, A01 = APR_D01_01, PN1 = PN_D01_1, OBS01 = OBS_D01_01. optional_known: notes/observations a player may miss; the checker should test loadouts with and without them (always_known is left empty on purpose). Localization IDs: claims[].loc and opponent.cards[].loc point into localization/d01/strings_d01.json. | acts v0.1 variant: adds W1A, F3, L5 and `acts`; no loc for the new entries yet | L1/L2 retract cards have their own breakable_by",
  "stage": "mid",
- "carry_limit": 9,
+ "carry_limit": 8,
  "appraisal_limit": 2,
  "max_pickup": 2,
  "issues": [
@@ -21,14 +21,17 @@
    "name": "動機"
   }
  ],
- "always_known": [],
+ "always_known": [
+  "E01"
+ ],
  "evidence": [
   {
    "id": "E01",
    "name": "黃銅文件筒（空）",
-   "carriable": true,
+   "carriable": false,
    "appraisal": "A01",
-   "key": true
+   "key": true,
+   "on_table": true
   },
   {
    "id": "E02",
@@ -1190,7 +1193,17 @@
     ]
    },
    "final_act_all_open": true,
-   "note": "default, waiting for the off-topic simulation: the system lays out what the player carried; on topic = evidence on the table; anything else is noted by the host (one per act) and lands for free when its act opens"
+   "note": "the system lays out everything the player carried for this act, no limit on the number; on topic = on the table; anything else is noted by the host and lands for free when its act opens. host_exhibits are always on the table and need no carry slot (evidence.on_table)",
+   "host_exhibits": {
+    "法": [
+     "E01"
+    ]
+   },
+   "noted_claim": {
+    "per_act": 1,
+    "counts_as_standing_link": true,
+    "can_break_act_claim": false
+   }
   },
   "entry": {
    "scenes": "entry_scenes.csv",
