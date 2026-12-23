@@ -1199,6 +1199,13 @@
    "pick": "earliest kept",
    "rest": "dropped",
    "version": "land"
+  },
+  "host": {
+   "who": "巴斯克維爾",
+   "opening": "act0_enter",
+   "blocks_off_topic": true,
+   "announces_act_result": true,
+   "changes_result": false
   }
  },
  "links": [
