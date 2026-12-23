@@ -280,15 +280,15 @@ def main():
     a = ap.parse_args()
     V = [("現行", None)]
     if a.acts:
-        base = dict(cost=0, need=(1, 3), claim_at=None, cap=16, fallback="data", keystone=True)      # 規則 0.3
+        base = dict(cost=0, need=(1, 3), claim_at=None, cap=16, fallback="data", keystone="win1")    # 規則 0.4 之後
         V = [(name, dict(base, **kw)) for name, kw in (
-            ("0.3 切題", {}), ("0.3 亂丟", dict(wander=True)),
-            ("擋回去 切題", dict(block=True)),
-            ("擋回去 亂丟，被擋一次就改", dict(block=True, wander=True, learns=True)),
-            ("擋回去 亂丟，一直不改", dict(block=True, wander=True)),
-            ("0.3 切題，沒有抓漏洞", dict(keystone=False)),
-            ("0.3 切題，抓漏洞只看可信度 ≤ 50%", dict(keystone="hp")),
-            ("0.3 切題，抓漏洞要先贏一幕", dict(keystone="win1")))]
+            ("甲 切題", {}), ("甲 亂丟", dict(wander=True)),
+            ("乙 切題", dict(block=True)),
+            ("乙 亂丟，被擋一次就改", dict(block=True, wander=True, learns=True)),
+            ("乙 亂丟，一直不改", dict(block=True, wander=True)),
+            ("甲 切題，沒有抓漏洞", dict(keystone=False)),
+            ("甲 切題，抓漏洞只看可信度 ≤ 50%", dict(keystone="hp")),
+            ("甲 切題，抓漏洞不看贏幾幕", dict(keystone=True)))]
     for win in () if a.acts else ("claim", "nodes"):
         for at in ((1, 2), (2, 3)):
             V.append((f"{win} 主張第{at[0]}～{at[1]}回合 切題", dict(win=win, claim_at=at)))

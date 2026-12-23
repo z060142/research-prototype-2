@@ -21,7 +21,7 @@ def wr(j):
     P.LASTCARD_PER_CRACK = lc
     rows, _, ov = setup(path, tend)
     rng = random.Random(seed)
-    return [(sum(Acts(POLICIES["careful"], rng, ov(rows[i], "careful"), need=(1, 3), claim_at=None, cap=16, dmg=dmg, fallback="data", keystone=True, block=block).run().win
+    return [(sum(Acts(POLICIES["careful"], rng, ov(rows[i], "careful"), need=(1, 3), claim_at=None, cap=16, dmg=dmg, fallback="data", keystone="win1", block=block).run().win
                  for _ in range(n)) / n, i) for i in idx]
 
 
