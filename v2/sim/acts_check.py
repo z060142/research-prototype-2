@@ -17,11 +17,11 @@ W1A = "W1A"          # B 提的補牌：手法、不用證物、與 01B 互斥
 
 
 def wr(j):
-    path, tend, lc, idx, n, seed = j
+    path, tend, lc, idx, n, seed, dmg = j
     P.LASTCARD_PER_CRACK = lc
     rows, _, ov = setup(path, tend)
     rng = random.Random(seed)
-    return [(sum(Acts(POLICIES["careful"], rng, ov(rows[i], "careful"), cost=5, need=(1, 3), claim_at=None, cap=16).run().win
+    return [(sum(Acts(POLICIES["careful"], rng, ov(rows[i], "careful"), need=(1, 3), claim_at=None, cap=16, dmg=dmg).run().win
                  for _ in range(n)) / n, i) for i in idx]
 
 
@@ -30,6 +30,7 @@ def main():
     ap.add_argument("path")
     ap.add_argument("--lastcard", type=float, default=P.LASTCARD_PER_CRACK)
     ap.add_argument("--tendency", type=float, default=0.8)
+    ap.add_argument("--dmg", type=float, default=1.0, help="對手傷害倍率")
     a = ap.parse_args()
     d, _, rows, _ = check(a.path, notes="known")
     _, _, cards, claims, _, brk, _ = load(a.path)
@@ -50,11 +51,11 @@ def main():
     J = 6
     order = list(range(len(rows)))
     with ProcessPoolExecutor(J) as pool:
-        first = sum(pool.map(wr, [(a.path, a.tendency, a.lastcard, order[k::J], 16, k) for k in range(J)]), [])
+        first = sum(pool.map(wr, [(a.path, a.tendency, a.lastcard, order[k::J], 24, k, a.dmg) for k in range(J)]), [])
         low = [i for _, i in sorted(first)[:60]]
-        conf = sorted(sum(pool.map(wr, [(a.path, a.tendency, a.lastcard, low[k::J], 400, 100 + k) for k in range(J)]), []))
-    print(f"謹慎：全部帶法平均 {sum(w for w, _ in first) / len(first):.1%}；最差 3 種（各 400 場）："
-          + "；".join(f"{w:.0%} 帶 {' '.join(rows[i]['carry'])} 鑑定 {' '.join(rows[i]['appraise']) or '—'}" for w, i in conf[:3]))
+        conf = sorted(sum(pool.map(wr, [(a.path, a.tendency, a.lastcard, low[k::J], 400, 100 + k, a.dmg) for k in range(J)]), []))
+    print(f"謹慎：全部帶法平均 {sum(w for w, _ in first) / len(first):.1%}；最差 4 種（各 400 場）："
+          + "；".join(f"{w:.0%} 帶 {' '.join(rows[i]['carry'])} 鑑定 {' '.join(rows[i]['appraise']) or '—'}" for w, i in conf[:4]))
 
 
 if __name__ == "__main__":

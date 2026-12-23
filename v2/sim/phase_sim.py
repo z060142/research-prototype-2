@@ -8,7 +8,7 @@ usage:  uv run python phase_sim.py ../demo/debate_data.json --lastcard 15 --tend
   PH-3 贏一幕：claim 只有打掉幕主張（截斷或拆台）；nodes 再加「3 回合到了有兩節切題的節站著」
   PH-4 打掉的幕主張不能再重提；輸掉的幕主張留在他的鏈上
   PH-5 決勝幕：破防中接上一節，且這一幕接上的節數 ≥ 門檻（依前兩幕贏幾幕）就論破；贏 0 幕不能論破
-  PH-6 心理牌只在決勝幕打；「借題」沒有模擬（資料檔沒有承接標記）；逆論破只在決勝幕，門檻同現行
+  PH-6 心理牌只在決勝幕打；借題與改口牌資料檔還沒有，只模擬上下限；逆論破只在決勝幕，門檻同現行
 玩家：on 盡量切題，切題的說法用完才離題；steady 前兩幕只接節、從不反駁；wander 完全不管這一幕在吵什麼（使用者抱怨的「隨時能丟」）
 """
 from __future__ import annotations
@@ -20,7 +20,7 @@ from concurrent.futures import ProcessPoolExecutor
 
 import params as P
 from check45 import check, load
-from engine import ATTACK, FORCE, Debate
+from engine import ATTACK, FORCE, Card, Debate
 from policies import POLICIES
 from sim_data import NOTICE, base_overrides, loadout_overrides, score
 
@@ -54,7 +54,7 @@ class PhasePolicy:
 
 
 class Acts(Debate):
-    def __init__(self, policy, rng, o, win="nodes", cost=0, wander=False, steady=False, need=(1, 2), extra=True, claim_at=(1, 2), cap=None):
+    def __init__(self, policy, rng, o, win="nodes", cost=0, wander=False, steady=False, need=(1, 2), extra=True, claim_at=(1, 2), cap=None, dmg=1.0, borrow=False, fallback=None):
         self.act, self.old = 0, []
         o = dict(o)
         if extra and not o.get("_acts"):      # 分幕資料檔已經有補牌                    # B 提的兩張補牌：手法一個不用證物的正論、動機一張有利的事實（另有一張謊言 L5，見 setup）
@@ -68,6 +68,8 @@ class Acts(Debate):
             c.key = False
         self.claim_rounds = claim_at             # None ＝照 play_order_by_act 出牌
         self.max_rounds = cap or self.max_rounds
+        self.opp_base *= dmg
+        self.borrow, self.fallback = borrow, fallback
         self.wins, self.how, self.lens = 0, [], []
         self.off = self.argued = 0
         self.new_act()
@@ -146,13 +148,19 @@ class Acts(Debate):
         if res is not None or self.endgame or self.player_locked:
             return res
         self.t += 1
-        fell = cl in self.refuted
-        nodes = sum(n.issue == self.act and n not in self.old for n in self.player.chain)
+        fell = self.lost_card_last and self.last_refuted is cl     # 同回合周旋會把它收回手上，仍算打掉
+        new = [n for n in self.player.chain if n not in self.old]
+        nodes = sum(n.issue == self.act for n in new)
+        if self.borrow and nodes < len(new):       # 借題上限：每幕第一個離題節一律當切題
+            nodes += 1
         if fell or self.t >= ACT_ROUNDS:
             by_nodes = not fell and self.win_rule == "nodes" and nodes >= 2
+            if fell and self.fallback is not None:     # 改口牌 L1′／L2′：回到他手上，決勝幕可打
+                self.hand.append(Card("lie", self.act, covered=self.fallback))
             self.how.append("claim" if fell else "nodes" if by_nodes else "lost")
-            if fell:
-                self.refuted.remove(cl)
+            for pile in (self.refuted, self.hand):
+                if fell and cl in pile:
+                    pile.remove(cl)
             self.wins += fell or by_nodes
             self.lens.append(self.t)
             self.act += 1
@@ -227,12 +235,16 @@ def main():
     ap.add_argument("--lastcard", type=float, default=None)
     ap.add_argument("--tendency", type=float, default=None)
     ap.add_argument("--md", default=None)
-    ap.add_argument("--acts", action="store_true", help="分幕資料檔：比較整場回合上限")
+    ap.add_argument("--acts", action="store_true", help="分幕資料檔：跑企劃裁定的版本")
     a = ap.parse_args()
     V = [("現行", None)]
     if a.acts:
-        base = dict(cost=5, need=(1, 3), claim_at=None)
-        V = [(f"分幕資料 回合上限{m} 門檻{n[0]}/{n[1]}", dict(base, need=n, cap=m)) for m in (12, 14, 16, 20) for n in ((1, 2), (1, 3))]
+        base = dict(cost=0, need=(1, 3), claim_at=None, cap=16)          # 企劃裁定的版本
+        V = [(name, dict(base, **kw)) for name, kw in (
+            ("裁定版 切題", {}), ("裁定版 亂丟", dict(wander=True)), ("裁定版 只接節", dict(steady=True)),
+            ("裁定版 亂丟 離題−5", dict(cost=5, wander=True)), ("切題 借題上限", dict(borrow=True)), ("亂丟 借題上限", dict(borrow=True, wander=True)),
+            ("切題 改口牌（玩家打得掉）", dict(fallback=True)), ("切題 改口牌（玩家打不掉）", dict(fallback=False)),
+            ("裁定版 切題 傷害×0.9", dict(dmg=0.9)), ("裁定版 亂丟 傷害×0.9", dict(dmg=0.9, wander=True)))]
     for win in () if a.acts else ("claim", "nodes"):
         for at in ((1, 2), (2, 3)):
             V.append((f"{win} 主張第{at[0]}～{at[1]}回合 切題", dict(win=win, claim_at=at)))

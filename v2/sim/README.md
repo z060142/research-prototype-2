@@ -156,5 +156,5 @@ uv run python carry_sweep.py ../demo/debate_data.json --limits 11 10 9 8 7 --app
 
 * `phase_sim.py`：比較現行規則與分幕制的各種變體，結果在 `results_demo_acts.md`。
 * `acts_check.py`：逐幕檢查每種帶法有沒有贏法，並找謹慎玩家的最差帶法。
-* 示範關卡都要加 `--lastcard 15 --tendency 0.5`；分幕資料檔 `debate_data_acts.json` 另加 `--acts`（比較整場回合上限）。
+* 示範關卡都要加 `--lastcard 15 --tendency 0.5`；分幕資料檔 `debate_data_acts.json` 另加 `--acts`（跑企劃裁定的版本）。
 * 說法的 `evidence` 可以是 `null`：不用證物，任何帶法都有。
