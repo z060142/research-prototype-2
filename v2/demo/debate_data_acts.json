@@ -1140,7 +1140,8 @@
     "06A"
    ],
    "scene": "act3_dismantle_L2",
-   "requires": "opponent credibility <= 50% or off guard; otherwise L2 is only removed"
+   "requires": "at least one of acts 1-2 won, and opponent credibility <= 50% or off guard; otherwise L2 is only removed",
+   "min_acts_won": 1
   }
  },
  "drama": {
