@@ -668,7 +668,7 @@
     "line": "CLM_D01_12A_LINE"
    },
    "gist": "守靈規矩：每個人整夜顧好自己位子上的蠟燭；靠走廊那張椅子旁的燭台是空的（HS_D01_01），所以那個人離開過",
-   "loc_note": "acts variant needs a new label and line; CLM_D01_12A* in the CSVs is the old wording"
+   "loc_note": "acts variant wording is in acts_strings.csv; the same IDs in localization/ still hold the old wording"
   },
   {
    "id": "P1A",
@@ -719,7 +719,11 @@
     "01B"
    ],
    "breaks": [],
-   "gist": "筒子被鎖回去了；動過手腳的鎖用不著鎖回去（OBS_D01_W1）"
+   "gist": "筒子被鎖回去了；動過手腳的鎖用不著鎖回去（OBS_D01_W1）",
+   "loc": {
+    "label": "CLM_D01_W1A",
+    "line": "CLM_D01_W1A_LINE"
+   }
   }
  ],
  "opponent": {
@@ -839,7 +843,24 @@
      "10B",
      "08A"
     ],
-    "gist": "附錄寫什麼他不知道，也和他無關"
+    "gist": "附錄寫什麼他不知道，也和他無關",
+    "loc": {
+     "label": "CARD_D01_L5",
+     "state": "CARD_D01_L5_STATE",
+     "push": "CARD_D01_L5_PUSH",
+     "retract": "CARD_D01_L5_RETRACT",
+     "down": "CARD_D01_L5_DOWN",
+     "cut_reactions": []
+    },
+    "retract": {
+     "id": "L5'",
+     "gist": "附錄瞄到過一眼，但看過不等於拿走",
+     "breakable_by": [
+      "08A",
+      "10A"
+     ],
+     "note": "10B no longer works: he already admits he saw it"
+    }
    },
    {
     "id": "F1",
@@ -866,7 +887,16 @@
     "id": "F3",
     "kind": "fav",
     "issue": "動",
-    "gist": "鎖匠不肯說自己昨晚做了什麼"
+    "gist": "鎖匠不肯說自己昨晚做了什麼",
+    "loc": {
+     "label": "CARD_D01_F3",
+     "state": "CARD_D01_F3_STATE",
+     "push": "CARD_D01_F3_PUSH"
+    },
+    "not_after_claims": [
+     "07A",
+     "07B"
+    ]
    },
    {
     "id": "U1",
@@ -1257,21 +1287,20 @@
      "CARD_D01_L2_DOWN played"
     ],
     "read_by": [
-     "01A",
-     "act3_open"
+     "final_open"
     ],
-    "note": "whichever comes first; Mrs Hyde says the spare key is kept in the study desk drawer. Never before this flag is set. act3_dismantle_L2 sets and pays it off inside the scene, so nothing reads it afterwards"
+    "note": "Mrs Hyde says the spare key is kept in the study desk drawer; never before this flag is set. act3_dismantle_L2 sets and pays it off inside the scene"
    },
    {
     "flag": "excuse_unknown_codicil",
     "excuse": "附錄寫什麼他不知道，也和他無關",
     "set_when": [
-     "L5 spoken (assert or push)"
+     "always: the last line of act1_win_cut, act1_win_links and act1_lose"
     ],
     "read_by": [
      "10B"
     ],
-    "note": ""
+    "note": "no need to track: final_cut_10B has the callback built in"
    }
   ],
   "land_and_cut_are_separate_scenes": true,
