@@ -1272,7 +1272,6 @@
     "set_when": [
      "L1' (CARD_D01_L1_RETRACT) spoken",
      "act1_win_cut played",
-     "act1_win_links played",
      "CUT_D01_03A_L1 played (03A or 12A cuts L1)"
     ],
     "read_by": [
