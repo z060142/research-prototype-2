@@ -145,14 +145,14 @@ UI_V2_GOT,Investigation,取得：{list},Found: {list},
 SCENE_D01_ATTIC_TAB,Investigation,閣樓,Attic,short name for the location tab; the full name SCENE_D01_ATTIC stays for headings
 SYS_D01_CUT_SEALED,Debate: system lines,截斷被封住了。他早有防備，論點照常接上。,Your cut-in is shut out. He was ready for it; his point lands as usual.,cut-in attempted on the round after a cut-in whiffed against his Sidestep
 SYS_D01_OPP_REBUT_MISS,Debate: system lines,{name}的反駁落空！−5 → {hp}，陷入破防。,{name}'s rebuttal whiffs! −5 → {hp}. His guard is down.,TEMPLATE; he rebutted while the player knocked down a link (no promise about the next tell)
-SYS_D01_LASTCARD_CORNERED,Debate: system lines,{name}已是困獸，沒有回復。鎖定解除。,"{name} is cornered and recovers nothing. The lock is lifted.",TEMPLATE; appended after SYS_D01_LASTCARD_NOHEAL when his heal is void under 困獸
+SYS_D01_LASTCARD_CORNERED,Debate: system lines,{name}已是困獸，沒有回復。鎖定解除。,{name} is cornered and recovers nothing. The lock is lifted.,TEMPLATE; appended after SYS_D01_LASTCARD_NOHEAL when his heal is void under 困獸
 UI_V2_WARMUP_PICK,Warm-up,選一條觀察，指出他的錯誤。,Pick an observation that shows where he is wrong.,prompt above the three observations in S04
 NEWS_D01_DATELINE,Newspaper,倫敦・1888 年 2 月,"LONDON, FEBRUARY 1888.",date line for the D01 newspapers (S01 and S09)
 SCENE_D01_BASEMENT_TAB,Investigation,地下室,Basement,short name for the location tab; the full name SCENE_D01_BASEMENT stays for headings
 UI_V2_SEG_ENTRY,Debate: stages,進入事態,Setting the Stage,stage name: entry
 UI_V2_SEG_N,Debate: stages,第 {n} 段　{name},Part {n}: {name},"TEMPLATE; stage heading, name from the chapter data (翻案／指認)"
 UI_V2_SEG_FINAL,Debate: stages,決勝　{name},Final: {name},TEMPLATE; final stage heading (定罪)
-UI_V2_SEG_D01_1,Debate: stages,翻案,Clearing the Locksmith,D01 stage 1 name
+UI_V2_SEG_D01_1,Debate: stages,翻案,Clearing His Name,D01 stage 1 name
 UI_V2_SEG_D01_2,Debate: stages,指認,Naming the Culprit,D01 stage 2 name
 UI_V2_SEG_D01_3,Debate: stages,定罪,Proving It,D01 final stage name
 UI_V2_SEG_TOPIC,Debate: stages,現在談：{topic},Now discussing: {topic},TEMPLATE
@@ -192,3 +192,8 @@ UI_V2_MENU_OLD,Title,示範關卡（舊：不分階段）,Demo Chapter (old: uns
 UI_V2_MENU_TRIAL,Title,演出試作（只能看，附操作說明卡）,"Staging trial (watch only, with operation cards)",version menu entry
 UI_V2_MENU_V1,Title,v1 原型,v1 prototype,version menu entry
 UI_V2_SEG_WARN_NOTE_PSYCH,Debate: stages,被記下的說法提回時不會動搖他的心理；想要那個效果，要等它上桌再打。,"A noted argument will not shake him when it is brought up. For that effect, play it once it is on the table.",extra line in the confirm prompt when the claim has a psych effect
+UI_V2_SEG_ENTRY_PROMPT,Debate: stages,用哪件事頂回去？,Which fact answers him?,"entry exchange, shown while the three cards are offered"
+UI_V2_SEG_ENTRY_WRONG,Debate: stages,答錯 {n}／{max},Wrong: {n}/{max},"entry exchange, wrong answers so far / the limit"
+UI_V2_SEG_NO_EVIDENCE,Debate: stages,（不憑證物）,(No evidence),picker row for claims made without evidence
+UI_V2_SEG_RES_WIN,Debate: stages,論戰勝利,Debate won,result card title on a win
+UI_V2_SEG_RES_LOSE,Debate: stages,論戰敗北,Debate lost,result card title on a loss
