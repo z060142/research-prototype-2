@@ -1,10 +1,10 @@
 ﻿ID,zh-TW,en
-CLM_D01_W1A,筒子又被鎖回去了,The case was locked again
-CLM_D01_W1A_SHORT,筒子又被鎖回去了,The case was locked again
-CLM_D01_W1A_LINE,筒子被打開以後，還好好地鎖了回去呢。要是鎖早就動過手腳，何必多費這道工夫？,"Whoever opened the case locked it again afterwards. If the lock had been rigged, why go to the trouble?"
+CLM_D01_W1A,筒子又被鎖回去了,The tube was locked again
+CLM_D01_W1A_SHORT,筒子又被鎖回去了,The tube was locked again
+CLM_D01_W1A_LINE,筒子被打開以後，還好好地鎖了回去呢。要是鎖早就動過手腳，何必多費這道工夫？,"Whoever opened the tube took the trouble to lock it again afterwards. If the lock had been rigged all along, why bother?"
 CLM_D01_12A,有人丟下了自己的蠟燭,Someone left their candle
 CLM_D01_12A_SHORT,有人丟下了自己的蠟燭,Someone left their candle
-CLM_D01_12A_LINE,啊，花圈！這家人連門環的黑紗都照規矩纏好……那蠟燭呢？海德太太，守靈的人可以丟下自己位子上的蠟燭嗎？,"Oh, the wreath! This family even ties the door knocker's crape by the book... so what about the candles? Mrs. Hyde, may someone at a wake walk away from the candle by their own seat?"
+CLM_D01_12A_LINE,啊，花圈！這家人連門環的黑紗都照規矩纏好……那蠟燭呢？海德太太，守靈的人可以丟下自己位子上的蠟燭嗎？,"Oh, the wreath! This family even ties the crape on the door knocker by the book... so what about the candles? Mrs Hyde, may someone at a wake walk away from the candle by their own seat?"
 CARD_D01_L5,附錄和我無關,The codicil isn't my concern
 CARD_D01_L5_SHORT,附錄和我無關,Codicil isn't my concern
 CARD_D01_L5_STATE,附錄？寫了什麼我都不知道，又怎麼會想去拿呢，狐狸小姐。,"The codicil? I don't even know what it says. Why would I want to take it, Miss Fox?"
@@ -16,5 +16,5 @@ CARD_D01_F3_SHORT,鎖匠不肯交代昨晚,Locksmith won't explain
 CARD_D01_F3_STATE,鎖匠到現在都不肯說自己昨晚在做什麼。清白的人，有什麼好隱瞞的呢？,The locksmith still refuses to say what he was doing last night. What would an innocent man have to hide?
 CARD_D01_F3_PUSH,問他昨晚在做什麼，他就低著頭不吭聲。這還不夠清楚嗎，狐狸小姐？,"Ask him what he was doing last night and he only hangs his head. Is that not clear enough, Miss Fox?"
 ENT_D01_1,附錄還沒找到，搜身也沒有,The codicil is still missing
-ENT_D01_2,是海德太太親自請她來的,Mrs. Hyde invited her herself
+ENT_D01_2,是海德太太親自請她來的,Mrs Hyde invited her herself
 ENT_D01_3,囚車還沒到,The police van isn't here yet
