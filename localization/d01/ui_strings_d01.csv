@@ -173,7 +173,7 @@ UI_V2_SEG_NOTEBOOK,Debate: stages,警督的筆記,The Inspector's Notebook,host 
 UI_V2_SEG_NOTE_EMPTY,Debate: stages,（還沒記下什麼）,(Nothing noted yet),empty notes
 UI_V2_SEG_NOTE_ITEM,Debate: stages,待議：「{claim}」（留到{stage}）,"Held over: ""{claim}"" (for {stage})",TEMPLATE
 UI_V2_SEG_WARN_NOTE,Debate: stages,這件不在桌上。警督會先記下來：這回合不會接上，等談到「{stage}」時他會自己提起。,"This is not on the table. The Inspector will note it: it will not link this round, and he will bring it up himself when we reach ""{stage}"".",TEMPLATE; confirm prompt before a noted play
-UI_V2_SEG_WARN_NOTED,Debate: stages,這一段警督已經記過一筆，再提也不會記下，這回合會空過。,"The Inspector has already noted one item in this part. He will not note another, and this round will be wasted.",confirm prompt
+UI_V2_SEG_WARN_NOTED,Debate: stages,警督的筆記上已經有一筆待議，再提也不會記下，這回合會空過。,"The Inspector already has one item held over. He will not note another, and this round will be wasted.",confirm prompt
 UI_V2_SEG_WARN_PAST,Debate: stages,這一件已經談過了。現在提不會接上，這回合會空過；到決勝才能再用。,That matter is closed for now. Raising it will not link and the round will be wasted; it can be used again in the final part.,confirm prompt
 SYS_D01_SEG_NOTED,Debate: system lines,警督記下了「{claim}」。這回合沒有接上。,"The Inspector notes ""{claim}"". Nothing links this round.",TEMPLATE
 SYS_D01_SEG_RECALLED,Debate: system lines,警督提起了記下的「{claim}」，直接接上一節。,"The Inspector brings up ""{claim}"" from his notes. It links at once.",TEMPLATE
@@ -191,3 +191,4 @@ UI_V2_MENU_STAGED_DEBATE,Title,只玩論戰（新：分階段）,Debate only (ne
 UI_V2_MENU_OLD,Title,示範關卡（舊：不分階段）,Demo Chapter (old: unstaged),version menu entry
 UI_V2_MENU_TRIAL,Title,演出試作（只能看，附操作說明卡）,"Staging trial (watch only, with operation cards)",version menu entry
 UI_V2_MENU_V1,Title,v1 原型,v1 prototype,version menu entry
+UI_V2_SEG_WARN_NOTE_PSYCH,Debate: stages,被記下的說法提回時不會動搖他的心理；想要那個效果，要等它上桌再打。,"A noted argument will not shake him when it is brought up. For that effect, play it once it is on the table.",extra line in the confirm prompt when the claim has a psych effect
