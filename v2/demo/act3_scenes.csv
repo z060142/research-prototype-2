@@ -3,7 +3,7 @@ act3_dismantle_L2,決勝幕，用 01A 或 06A 拆掉仍站著的 L2，第一幕�
 act3_dismantle_L2,,2,Sherefox,這把筒鎖完好無損，鎖芯連半點撬痕也沒有！打開它的，正是原本那把真鑰匙。,CLM_D01_01A_LINE,Sherefox,,塞德里克,不安,,speed,
 act3_dismantle_L2,,3,布里格斯,鎖是好的！我修的鎖，沒有鑰匙誰都打不開！,,Sherefox,布里格斯,塞德里克,不安,spot_c,,
 act3_dismantle_L2,,4,塞德里克,怎、怎麼可能……要是鎖沒被動過，能打開它的就只有叔叔——（立刻住口）,CARD_D01_L2_DOWN,Sherefox,布里格斯,塞德里克,被逼到角落,,shake,
-act3_dismantle_L2,,5,海德太太,……外子的確還有一把備用鑰匙。,,Sherefox,海德太太,塞德里克,被逼到角落,spot_c,,
+act3_dismantle_L2,,5,海德太太,……老爺的確還有一把備用鑰匙。,,Sherefox,海德太太,塞德里克,被逼到角落,spot_c,,
 act3_dismantle_L2,,6,巴斯克維爾,備、備用鑰匙？這麼重要的事，怎麼沒有人告訴本警督！,,Sherefox,巴斯克維爾,塞德里克,被逼到角落,,,
 act3_dismantle_L2,,7,海德太太,您沒有問。收在書房書桌右邊的抽屜，裝在小絨布袋裡。這件事，只有家裡人知道。,,Sherefox,海德太太,塞德里克,被逼到角落,,,
 act3_dismantle_L2,,8,亞瑟,（從書房快步走回來）袋子還在抽屜裡。可是，裡面是空的。,,Sherefox,亞瑟,塞德里克,被逼到角落,,,
