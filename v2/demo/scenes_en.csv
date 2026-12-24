@@ -79,7 +79,7 @@ act1_04A,4,塞德里克,地下室是傭人進出的地方。要問，也該去�
 act1_04A,5,旁白,瑪莎往後退了半步，把手藏進圍裙裡。,Martha takes half a step back and hides her hands in her apron.
 act1_04A,6,Sherefox,不急。會問到的。,No hurry. We'll get to that.
 act1_cut_11,1,塞德里克,昨晚整個守靈夜我都守在叔叔靈柩旁，從未離開過——,All through the wake last night I kept watch by my uncle's coffin. I never once left—
-act1_cut_11,4,塞德里克,艾琳。妳是在說我嗎？,Irene. Is it me you are talking about?
+act1_cut_11,4,塞德里克,艾琳。妳是在說我嗎？,Eileen. Is it me you are talking about?
 act1_cut_11,5,艾琳,（托盤上的杯子輕輕作響）我……少爺，我……,"(The cups on her tray start to rattle) I... Master Cedric, I..."
 act1_cut_11,6,海德太太,讓她說。,Let her speak.
 act1_cut_11,7,艾琳,我看到了。燈還亮著的時候，少爺的椅子就是空的。,"I saw it. The lights were still on, and Master Cedric's chair was empty."
@@ -106,15 +106,15 @@ act1_win_links,6,巴斯克維爾,那就是下一件要談的！……這一件�
 act1_win_links,7,塞德里克,附錄寫了什麼，我連看都沒看過。那種東西，和我一點關係也沒有。,I never so much as looked at what that codicil says. A thing like that has nothing whatever to do with me.
 act1_lose,1,塞德里克,說完了嗎？那麼，我確實整晚都在這裡。各位沒有異議吧。,"Have you finished? Then it stands that I was here all night. No objections, I trust."
 act1_lose,2,巴斯克維爾,本警督早就說過了嘛！這一件，塞德里克先生有理！,"This Inspector said so from the start! On this matter, Mr Cedric has it!"
-act1_lose,3,旁白,艾琳看了看 Sherefox，又把頭低了下去。,"Irene looks at Sherefox, then lowers her head again."
+act1_lose,3,旁白,艾琳看了看 Sherefox，又把頭低了下去。,"Eileen looks at Sherefox, then lowers her head again."
 act1_lose,4,亞瑟,（低聲）她有話想說。我們得給她一個開口的機會。,(Quietly) She has something to say. We need to give her a chance to say it.
 act1_lose,5,巴斯克維爾,下一件，也是最後一件！犯人為什麼要拿走附錄！,"Next matter, and the last! Why did the culprit take the codicil!"
 act1_lose,6,塞德里克,附錄寫了什麼，我連看都沒看過。那種東西，和我一點關係也沒有。,I never so much as looked at what that codicil says. A thing like that has nothing whatever to do with me.
 act1_03A_callback,1,Sherefox,塞德里克先生，你說你起身添過蠟燭。我找到那支蠟燭去過的地方了，在書房。,"Mr Cedric, you said you got up to replace a candle. I've found out where that candle went. It was in the study."
-act1_land_11,2,塞德里克,艾琳？她昨晚忙著端茶送酒，大概是看錯了吧。,Irene? She was run off her feet serving tea and drinks last night. I expect she was mistaken.
+act1_land_11,2,塞德里克,艾琳？她昨晚忙著端茶送酒，大概是看錯了吧。,Eileen? She was run off her feet serving tea and drinks last night. I expect she was mistaken.
 act1_land_11,3,艾琳,（看了他一眼）……也、也許是我看錯了，少爺。,"(Glances at him) ...P-perhaps I was mistaken, sir."
 act1_land_11,4,亞瑟,（低聲）她是看了他的臉色才改口的。,(Quietly) She only took it back when she saw his face.
-act1_land_11,5,Sherefox,沒關係，艾琳。想起來的時候，隨時都可以說。,"That's all right, Irene. If it comes back to you, you can say so any time."
+act1_land_11,5,Sherefox,沒關係，艾琳。想起來的時候，隨時都可以說。,"That's all right, Eileen. If it comes back to you, you can say so any time."
 act1_land_03A,2,塞德里克,守靈的蠟燭誰都拿得到。您該不會要說，那滴蠟上寫著我的名字吧？,"Anyone could have picked up a wake candle. You are not going to tell me that drop of wax has my name on it, I hope?"
 act1_land_03A,3,Sherefox,蠟上沒有寫。不過少了蠟燭的那個位子，倒是有人坐。,There's no name on the wax. But somebody was sitting in the seat that's missing its candle.
 act1_land_03A,4,旁白,塞德里克看了一眼空燭台，很快移開視線。,Cedric glances at the empty candlestick and quickly looks away.
@@ -165,7 +165,7 @@ final_cut_10A_slip,3,塞德里克,荒唐！憑什麼要把一半分給一個女�
 final_cut_10A_slip,4,旁白,靈堂裡一下子安靜下來。,"All at once, the parlour falls silent."
 final_cut_10A_slip,5,Sherefox,名字糊掉了，沒有人看得出來是誰喔。塞德里克先生，你怎麼知道是女僕？,"The name was smudged. Nobody could read who it was. Mr Cedric, how did you know it was a housemaid?"
 final_cut_10A_slip,6,巴斯克維爾,女僕！本警督聽得清清楚楚，他剛剛說了女僕！,A housemaid! This Inspector heard it loud and clear! He said a housemaid!
-final_cut_10A_slip,7,旁白,艾琳睜大了眼睛，抱緊懷裡的托盤。,Irene's eyes go wide. She hugs the tray to her chest.
+final_cut_10A_slip,7,旁白,艾琳睜大了眼睛，抱緊懷裡的托盤。,Eileen's eyes go wide. She hugs the tray to her chest.
 final_cut_10A,2,海德太太,是老爺的筆跡。我認得。,That is my husband's hand. I would know it anywhere.
 final_cut_10A,3,塞德里克,就、就算真的有那份附錄，也不代表我看過！,"E-even if there really is such a codicil, that doesn't mean I ever saw it!"
 final_cut_10A,4,巴斯克維爾,本來全部都是你的，結果一下子少掉一半……換成本警督也會生氣！,"It was all going to be yours, and then half of it's gone at a stroke... This Inspector would be angry too!"
@@ -174,13 +174,13 @@ final_cut_10A,6,亞瑟,（低聲）他生氣了。,(Quietly) He's angry.
 final_land_10A,2,巴斯克維爾,一、一半？這麼大一棟屋子的一半？,H-half? Half of a house this size?
 final_land_10A,3,海德太太,是老爺的筆跡。我認得。,That is my husband's hand. I would know it anywhere.
 final_land_10A,4,塞德里克,幾個反過來的字，能證明什麼呢。連名字都看不清楚。,What can a few backwards words prove? One cannot even read the name.
-final_cut_10B,2,塞德里克,（瞪向艾琳）妳……！區區一個女僕，也敢在背後說主人的閒話？,"(Glares at Irene) You...! A mere housemaid, gossiping about her betters behind their backs?"
+final_cut_10B,2,塞德里克,（瞪向艾琳）妳……！區區一個女僕，也敢在背後說主人的閒話？,"(Glares at Eileen) You...! A mere housemaid, gossiping about her betters behind their backs?"
 final_cut_10B,3,艾琳,（抬起頭）我沒有說閒話。前天下午，少爺真的一直站在那裡。,"(Raises her head) It isn't gossip, sir. The day before yesterday, in the afternoon, you really were standing there the whole time."
 final_cut_10B,4,巴斯克維爾,（翻筆記本）等等，本警督記下來了！「附錄寫了什麼，我連看都沒看過」。那你在門口等什麼？,"(Flips through his notebook) Hold on, this Inspector wrote it down! ""I never so much as looked at what that codicil says."" Then what were you waiting in the doorway for?"
 final_cut_10B,6,Sherefox,剛才是「連看都沒看過」，現在變成「沒看清楚」了耶。,"First you ""never so much as looked"", and now you ""never got a clear look""."
 final_land_10B,2,艾琳,（小聲）……是的。前天下午，少爺一直站在門口，等到我整理完才走。,"(In a small voice) ...Yes, miss. The day before yesterday, Master Cedric stood in the doorway all afternoon, until I'd finished tidying and he left."
 final_land_10B,3,塞德里克,在自己家裡站一會兒，也要向女僕報備嗎？,Must I report to the housemaid before I stand about in my own home?
-final_land_10B,4,海德太太,塞德里克。艾琳只是照實說。,Cedric. Irene is only telling us what she saw.
+final_land_10B,4,海德太太,塞德里克。艾琳只是照實說。,Cedric. Eileen is only telling us what she saw.
 final_09A,5,Sherefox,……對不起，海德太太。可是不說出來，布里格斯先生就要替別人坐牢了。,"...I'm sorry, Mrs Hyde. But if I'd kept quiet, Mr Briggs would have gone to prison in someone else's place."
 final_09A,6,海德太太,……我知道。請繼續吧。,"...I know. Please, go on."
 final_08B,2,海德太太,那天晚上，我派人去叫了你好幾次。,"That night, I sent for you again and again."
@@ -214,3 +214,9 @@ timeout_lose,3,Sherefox,警督，再五分鐘就好！,"Inspector, just five mor
 timeout_lose,4,巴斯克維爾,本警督已經聽得夠久了！囚車可不等人！,This Inspector has listened quite long enough! The van waits for no one!
 timeout_lose,5,布里格斯,真的不是我……我沒有偷東西！,"It wasn't me, honest... I never stole anything!"
 timeout_lose,6,塞德里克,讓各位費心了。總算可以讓叔叔安靜一會兒了。,I am sorry you have all been put to this trouble. At last my uncle can have a little peace.
+search_permit,1,海德太太,警督。囚車到之前，請讓偵探小姐看一看屋子。,"Inspector. Until the police van comes, please allow the detective to look over the house."
+search_permit,2,巴斯克維爾,夫、夫人！犯人都已經抓到了，還有什麼好看的！,M-Madam! We already have our man! What is there left to look at!
+search_permit,3,Sherefox,既然都抓到了，那讓我看看也沒關係吧？,"If you already have him, then there's no harm in my looking, is there?"
+search_permit,4,巴斯克維爾,……哼！愛看就看！鎖匠的東西都在門廳的箱子裡！不過囚車中午就到，一分鐘都不等妳！,"...Hmph! Look all you like! The locksmith's things are in the box in the hall! But the van's due at noon, and it won't wait one minute for you!"
+search_permit,5,塞德里克,請便。這屋子裡，沒有什麼好隱瞞的。,By all means. There is nothing to hide in this house.
+search_permit,6,亞瑟,（低聲）到中午啊。那我最多只來得及仔細鑑定兩樣東西。,"(Quietly) Noon, is it? Then I'll only have time to examine two things properly."

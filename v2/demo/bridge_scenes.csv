@@ -1,0 +1,7 @@
+﻿scene,condition,line,speaker,zh-TW,existing_id,left,center,right,cedric_face,light,fx,line_condition
+search_permit,SCR_D01_S03 演完之後、蒐證開始之前（新版取代整段 S04 熱身）,1,海德太太,警督。囚車到之前，請讓偵探小姐看一看屋子。,,Sherefox,海德太太,塞德里克,鎮定,spot_c,,
+search_permit,,2,巴斯克維爾,夫、夫人！犯人都已經抓到了，還有什麼好看的！,,Sherefox,巴斯克維爾,塞德里克,鎮定,,,
+search_permit,,3,Sherefox,既然都抓到了，那讓我看看也沒關係吧？,,Sherefox,巴斯克維爾,塞德里克,鎮定,,,
+search_permit,,4,巴斯克維爾,……哼！愛看就看！鎖匠的東西都在門廳的箱子裡！不過囚車中午就到，一分鐘都不等妳！,,Sherefox,巴斯克維爾,塞德里克,鎮定,,,
+search_permit,,5,塞德里克,請便。這屋子裡，沒有什麼好隱瞞的。,,Sherefox,巴斯克維爾,塞德里克,鎮定,spot_r,,
+search_permit,,6,亞瑟,（低聲）到中午啊。那我最多只來得及仔細鑑定兩樣東西。,,Sherefox,亞瑟,塞德里克,鎮定,,,
