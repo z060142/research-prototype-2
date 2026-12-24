@@ -118,6 +118,7 @@ class Debate:
         self.skill = P.SKILL[policy.name]
         self.ronpa_len = st["ronpa_len"]
         self.opp_ronpa_len = self.ronpa_len        # 逆論破門檻；phase_sim.py 會分開設定
+        self.ronpa_issues = 2                      # 論破要涵蓋的爭點數；規則 16.7 取消這一條
         self.max_rounds = o.get("max_rounds", P.MAX_ROUNDS)
         self.opp_base = o.get("opp_base", st["opp_base"])
         clar = o.get("clarity", st["clarity"])
@@ -712,6 +713,12 @@ class Debate:
             elif act == PARRY:
                 self.heal_opp()
                 self.parry_reraise()
+            elif ch.get("whiff"):               # 規則 16.4：他的反駁對被記下的說法落空
+                op.hp -= P.WHIFF
+                o_events.append("own_rebut_whiff")
+                self.broken = 2
+                self.force_clear = True
+                read_ok = True
         elif kind == "stall":
             repeat = self.stall_streak >= 2
             if act in (ATTACK, FORCE):
@@ -772,7 +779,7 @@ class Debate:
         # ---------------- 5 stance check: 論破 → 歸零 (5.3)
         ronpa = key_hit
         if not ronpa and self.broken > 0 and p_attached:
-            if len(pl.chain) >= self.ronpa_len and len(self.chain_issues()) >= 2:
+            if len(pl.chain) >= self.ronpa_len and len(self.chain_issues()) >= self.ronpa_issues:
                 ronpa = True
         rev = False
         if self.shisshu and o_attached and card is not None:          # 0.6: an unfav node counts too

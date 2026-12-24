@@ -22,11 +22,12 @@ from concurrent.futures import ProcessPoolExecutor
 
 import params as P
 from check45 import check, load
-from engine import ATTACK, FORCE, Card, Debate, Node
+from engine import ATTACK, FORCE, PARRY, REBUT, Card, Debate, Node
 from policies import POLICIES
 from sim_data import NOTICE, base_overrides, loadout_overrides, score
 
 ACT_ROUNDS = 3
+R071 = ("issues", "key", "cap")       # 規則 0.7.1 採用的：論破不看爭點數、截斷要害也要贏一段、回合上限不打斷殘局
 
 
 class PhasePolicy:
@@ -47,9 +48,9 @@ class PhasePolicy:
             ch = self.argue_proper(d) or {"kind": "stall"}
         if d.act == 2 and d.keystone_open() and d.rng.random() < (0.5 if self.name in ("careless", "staller") else 0.95):
             return {"kind": "dismantle", "node": d.keystone_node(), "soph": False}     # PH-7
-        if d.invest and d.act < 2 and d.t == 0 and not d.noted:      # 丁：故意先用一回合記一節給下一幕
+        if d.invest and d.act < 2 and (seen == "rebut" if d.invest == "rebut" else d.t == 0) and not d.noted:      # 丁：故意先用一回合記一節給下一幕
             c = [s for s in d.stmts if d.tab(s) == d.act + 1 and not s.standing and not s.voided and d.usable(s)]
-            best = d.kills.get(d.o_claims[d.act + 1], ()) if d.invest == "best" else ()
+            best = d.kills.get(d.o_claims[d.act + 1], ()) if d.invest in ("best", "rebut") else ()
             st = max(c, key=lambda s: d.sid[id(s)] in best) if c else None
             if st is not None:
                 ch = {"kind": "argue", "soph": False, "stmt": st, "issue": st.issue, "mult": 1.0}
@@ -65,7 +66,7 @@ class PhasePolicy:
                     d.noted[d.tab(ch["stmt"])] = ch["stmt"]          # 丁：主持人記下來，輪到那一幕自動接上
                     ch["stmt"].standing = True
                     d.blocked_acts.add(d.act)
-                    return {"kind": "pass"}
+                    return {"kind": "pass", "whiff": "whiff" in d.r16}
                 if d.off_rule == "patience":                   # 己：第一次讓他說完，之後擋下並縮短這一幕
                     if d.act not in d.blocked_acts:
                         d.blocked_acts.add(d.act)
@@ -79,7 +80,7 @@ class PhasePolicy:
 
 
 class Acts(Debate):
-    def __init__(self, policy, rng, o, win="nodes", cost=0, wander=False, steady=False, need=(1, 2), extra=True, claim_at=(1, 2), cap=None, dmg=1.0, fallback=None, keystone=False, block=False, learns=False, limits=(ACT_ROUNDS, ACT_ROUNDS), hp_loss=0, off_rule=None, invest=False, pick=0, deal=None, pick3=None, note_as="node"):
+    def __init__(self, policy, rng, o, win="nodes", cost=0, wander=False, steady=False, need=(1, 2), extra=True, claim_at=(1, 2), cap=None, dmg=1.0, fallback=None, keystone=False, block=False, learns=False, limits=(ACT_ROUNDS, ACT_ROUNDS), hp_loss=0, off_rule=None, invest=False, pick=0, deal=None, pick3=None, note_as="node", r16=R071):
         self.act, self.old = 0, []
         o = dict(o)
         if extra and not o.get("_acts"):      # 分幕資料檔已經有補牌                    # B 提的兩張補牌：手法一個不用證物的正論、動機一張有利的事實（另有一張謊言 L5，見 setup）
@@ -104,6 +105,10 @@ class Acts(Debate):
         self.off_rule, self.noted, self.invest, self.pick = off_rule, {}, invest, pick
         self.deal, self.pick3 = deal, pick if pick3 is None else pick3     # pick3：決勝幕件數，99 ＝全開
         self.optn = []
+        self.r16 = r16                    # 和原型不同的讀法：R071 三項已採用；whiff、parry 試過沒採用；() ＝第五輪以前的原型
+        self.ronpa_issues = 1 if "issues" in r16 else 2
+        self.gone = o.get("_gone") or {}      # 牌 ID → 這些說法站住之後他就不再打
+        self.l5_down = False
         self.note_as = note_as            # 記下的那一節怎麼上場：node 算一節／kill 能破幕主張就直接打掉／free 接上但不算兩節
         self.sid = dict(zip(map(id, self.stmts), o.get("_sid") or []))
         self.kills = o.get("_kill") or {}
@@ -206,9 +211,17 @@ class Acts(Debate):
                 self.win_by_note()
         if self.act == 2:
             for c in self.keys:
-                c.key = True
+                c.key = "key" not in self.r16 or self.wins > 0
+
+    def drop_gone(self):
+        """not_after_claims：清單裡的說法站上過玩家的鏈，這張牌就從他手上移除。"""
+        up = {self.sid.get(id(s)) for s in self.stmts if s.standing}
+        for k, v in self.gone.items():
+            if up & set(v):
+                self.hand = [c for c in self.hand if c is not self.by_id[k]]
 
     def opp_choose(self):
+        self.drop_gone()
         if self.act == 2:
             return super().opp_choose()
         full, cl = self.hand, self.claims[self.act]
@@ -216,6 +229,8 @@ class Acts(Debate):
         self.hand = [c for c in full if c.issue == self.act and c not in others]
         try:
             act, card = super().opp_choose()
+            if "parry" in self.r16 and not self.playable() and act == REBUT:
+                act = self.act_hist[-1] = PARRY
         finally:
             self.hand = full
         if not self.claim_rounds and act in (ATTACK, FORCE):     # play_order_by_act：先事實，再幕主張
@@ -263,7 +278,17 @@ class Acts(Debate):
         return (s, (P.RERAISE if s.said else 1.0)) if s else (None, 0.0)
 
     def run(self):
-        r = super().run()
+        if "cap" in self.r16:
+            while True:
+                self.rnd += 1
+                if self.rnd > self.max_rounds and not self.endgame:
+                    r = self.finish(False, "timeout")
+                    break
+                r = self.round()
+                if r is not None:
+                    return r
+        else:
+            r = super().run()
         if r.kind == "timeout" and self.player.hp / self.player.max_hp > self.opp.hp / self.opp.max_hp:
             r.win, r.grade = True, 4                 # 7.6：回合用完比可信度百分比
         return r
@@ -274,6 +299,13 @@ class Acts(Debate):
             self.dry3 += not any(not s.standing and not s.voided and self.usable(s) for s in self.stmts)
             node, open_ = self.keystone_node(), self.keystone_open()
             res = super().round()
+            cl = self.claims[2]
+            if self.fallback == "data" and 2 in self.retract and not self.l5_down and self.lost_card_last and self.last_refuted is cl:
+                self.l5_down = True            # 決勝幕的主張也有改口牌（L5′）：原牌作廢，換成改口牌
+                for pile in (self.refuted, self.hand):
+                    if cl in pile:
+                        pile.remove(cl)
+                self.hand.append(Card("lie", 2, covered=self.retract[2]))
             if (open_ and res is None and not self.endgame and not self.player_locked
                     and node not in self.opp.chain and self.lost_card_last and self.last_refuted is node.card):
                 self.key_fired = True
@@ -337,6 +369,7 @@ def setup(path, tendency):
         ix = {x["id"]: n for n, x in enumerate(d["issues"])}
         o["_retract"] = {ix[c["issue"]]: bool(set(c["retract"]["breakable_by"]) & set(row["safe_ids"]))
                          for c in d["opponent"]["cards"] if c.get("retract")}
+        o["_gone"] = {c["id"]: c["not_after_claims"] for c in d["opponent"]["cards"] if c.get("not_after_claims")}
         held = list(row["held"])[1 if o["picked_last"] else 0:]
         o["_all"] = o["_ids"] + held
         o["_ev"] = [claims[c]["evidence"] for c in row["proper_ids"]]
@@ -425,6 +458,10 @@ def main():
             *[(f"丁戊 有關的全上桌，{n}{w}", dict(block=True, off_rule="note", note_as=a_, **b_)) for n, a_ in (
                 ("記下的算一節", "node"), ("記下的可直接打掉主張", "kill"), ("記下的不算兩節", "free"))
               for w, b_ in ((" 每幕先記最強的", dict(invest="best")), (" 亂丟", dict(wander=True)))],
+            *[(f"第16節 {n}：{w}", dict(block=True, off_rule="note", r16=r_, **b_)) for n, r_ in (
+                ("原型", ()), ("反駁落空", ("whiff",)), ("不看爭點數", ("issues",)), ("截斷要害要贏一段", ("key",)),
+                ("沒牌就周旋", ("parry",)), ("四處都照字面", ("whiff", "issues", "key", "parry")), ("0.7.1", R071))
+              for w, b_ in (("切題", {}), ("先記最強的", dict(invest="best")), ("看到反駁預兆才記", dict(invest="rebut")))],
             *[(f"丁戊 {n}{w}", dict(block=True, off_rule="note", **a_, **b_)) for n, a_ in (
                 ("系統發 4 件保證有解，決勝幕全開", dict(pick=4, deal="fair", pick3=99)),
                 ("系統發 4 件保證有解，決勝幕 5 件", dict(pick=4, deal="fair", pick3=5)),
