@@ -1230,7 +1230,7 @@
     ]
    },
    "noted_claim": {
-    "per_act": 1,
+    "pending_max": 1,
     "counts_as_standing_link": true,
     "can_break_act_claim": false
    }
@@ -1314,7 +1314,6 @@
    "when": "after the act opening (acts 2 and 3)",
    "max": 1,
    "pick": "earliest kept",
-   "rest": "dropped",
    "version": "land"
   },
   "host": {

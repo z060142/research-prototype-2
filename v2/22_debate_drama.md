@@ -28,9 +28,9 @@
 
 **戲段只在切題時演**（企劃裁定，2026-12-24）：
 
-* 離題時由主持人（警督）擋下，塞德里克附和一句；證人不開口，藉口旗標不設。機會、手法各一組共用；第三幕全開，沒有離題。那一節算不算接上，等使用者定（黑板主頁那一題）。
-* 那段戲保留到該爭點那一幕的開幕陳述之後，由警督翻筆記本，用一句共用樣板自己提起來，再接「接上」版的戲。已經過去的爭點，改在第三幕開幕提。
-* 一次開幕最多播一段，取最早打出的那個；其餘保留的戲段作廢，說法仍留在鏈上。
+* 提了桌上沒有的東西，警督記進筆記本（`deflect_method`、`deflect_opp`）；證人不開口，藉口旗標不設。整場同時只留一筆待議。
+* 輪到那一件時，開場戲之後由警督翻筆記本，用一句共用樣板自己提起來，再接「接上」版的戲。
+* 記不了的時候擋下，這回合空過：已經有一筆待議演 `deflect_full`，提的是談過的那一段演 `deflect_past`。兩個都成立時演 `deflect_past`。
 
 ### 做法二：他說過的藉口會回來咬他
 
@@ -79,8 +79,8 @@
 | 欄 | 可用的詞 |
 | --- | --- |
 | `stage` | `entry`、`法`、`機`、`final`、`any` |
-| `event` | `entry_start`、`entry_reason`、`entry_correct`、`entry_wrong`、`entry_end`、`stage_open`、`stage_end`、`claim_land`（切題接上）、`claim_cut`（截斷成功）、`claim_dismantle`（拆台成功）、`claim_noted`（警督記下）、`round_limit` |
-| `requires` | `entry_won`、`stage_won`、`stage_claim_broken`、`noted_claim`、`stages_won`、`opp_hp`、`opp_off_guard`、`player_pct`、`opp_pct`、`flag:<藉口旗標>`、`flag_set_this_round`、`played:<戲段>`。`&` 且、`|` 或、`!` 非 |
+| `event` | `entry_start`、`entry_reason`、`entry_correct`、`entry_wrong`、`entry_end`、`stage_open`、`stage_end`、`claim_land`（切題接上）、`claim_cut`（截斷成功）、`claim_dismantle`（拆台成功）、`claim_noted`（警督記下）、`claim_refused`（警督擋下、沒記）、`round_limit` |
+| `requires` | `entry_won`、`stage_won`、`stage_claim_broken`、`noted_claim`、`stages_won`、`opp_hp`、`opp_off_guard`、`player_pct`、`opp_pct`、`flag:<藉口旗標>`、`flag_set_this_round`、`played:<戲段>`、`note_pending`（已有一筆待議）、`topic_closed`（那一段已談過）。`&` 且、`|` 或、`!` 非 |
 | `kind` | `scene` 是獨立一段；`prefix` 是開頭句，接在同說法那段戲前面，不佔「一回合最多一段」 |
 | `next` | `scene:` 接戲段、`line:` 接字串、`do:` 接動作（`do:break` 論破、`do:land_noted_claim` 演記下的說法）。條件不符的 `next`（例如沒有記下的說法時的 `recall`）直接跳過 |
 | `once` | 1 表示一場只播一次 |
@@ -318,6 +318,20 @@ L2 被 01A 截斷
 | --- | --- |
 | 巴斯克維爾 | 停！現在談的是誰有機會下手！那個等一下再說！（在筆記本上記了一筆） |
 | 塞德里克 | 警督說得是。請一件一件來吧。 |
+
+**`deflect_full`**（已經有一筆待議，又提桌上沒有的東西）
+
+| 角色 | 台詞 |
+| --- | --- |
+| 巴斯克維爾 | 慢著！本警督已經幫妳記了一件，那件都還沒談到呢！一次只記一件！ |
+| Sherefox | （低聲）筆記本明明還有好多空白頁。 |
+
+**`deflect_past`**（提的是已經談過的那一段的證物）
+
+| 角色 | 台詞 |
+| --- | --- |
+| 巴斯克維爾 | 那一件已經談完了！現在談的是這一件！ |
+| 塞德里克 | 狐狸小姐，請不要走回頭路。 |
 
 **`recall`**
 

@@ -220,3 +220,7 @@ search_permit,3,Sherefox,既然都抓到了，那讓我看看也沒關係吧？,
 search_permit,4,巴斯克維爾,……哼！愛看就看！鎖匠的東西都在門廳的箱子裡！不過囚車中午就到，一分鐘都不等妳！,"...Hmph! Look all you like! The locksmith's things are in the box in the hall! But the van's due at noon, and it won't wait one minute for you!"
 search_permit,5,塞德里克,請便。這屋子裡，沒有什麼好隱瞞的。,By all means. There is nothing to hide in this house.
 search_permit,6,亞瑟,（低聲）到中午啊。那我最多只來得及仔細鑑定兩樣東西。,"(Quietly) Noon, is it? Then I'll only have time to examine two things properly."
+deflect_full,1,巴斯克維爾,慢著！本警督已經幫妳記了一件，那件都還沒談到呢！一次只記一件！,"Hold on! This Inspector is already holding one note for you, and we haven't even got to that one! One at a time!"
+deflect_full,2,Sherefox,（低聲）筆記本明明還有好多空白頁。,(Quietly) His notebook has plenty of blank pages left.
+deflect_past,1,巴斯克維爾,那一件已經談完了！現在談的是這一件！,We've finished with that one! This is the matter we're on now!
+deflect_past,2,塞德里克,狐狸小姐，請不要走回頭路。,"Do let us not go backwards, Miss Fox."

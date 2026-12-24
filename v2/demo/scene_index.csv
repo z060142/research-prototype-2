@@ -31,6 +31,8 @@ act1_land_03A,scene,act1_scenes.csv,機,claim_land,03A,,,,1
 act1_02A,scene,act1_scenes.csv,機,claim_land,02A,,,,1
 deflect_opp,scene,act1_scenes.csv,機,claim_noted,,,,,0
 deflect_method,scene,act1_scenes.csv,法,claim_noted,,,,,0
+deflect_past,scene,act1_scenes.csv,any,claim_refused,,,topic_closed,,0
+deflect_full,scene,act1_scenes.csv,any,claim_refused,,,note_pending,,0
 recall,scene,act1_scenes.csv,any,stage_open,,,noted_claim,do:land_noted_claim,0
 act1_land_12A,scene,act1_scenes.csv,機,claim_land,12A,,,,1
 act1_cut_12A,scene,act1_scenes.csv,機,claim_cut,12A,L1,,,1
