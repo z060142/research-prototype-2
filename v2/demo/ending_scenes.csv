@@ -1,4 +1,10 @@
 ﻿scene,condition,line,speaker,zh-TW,existing_id,left,center,right,cedric_face,light,fx,line_condition
+van_near,整場剩 4 回合的那一回合開始時，玩家選行動之前,1,旁白,遠處傳來馬蹄聲，還有車輪輾過石板路的聲音。,,Sherefox,,塞德里克,鎮定,,,
+van_near,,2,巴斯克維爾,（豎起耳朵）是囚車！已經到街口了！狐狸小姐，長話短說！,,Sherefox,巴斯克維爾,塞德里克,鎮定,,,
+van_near,,3,塞德里克,來得真快。警督，您的部下相當可靠呢。,,Sherefox,巴斯克維爾,塞德里克,鎮定,,,
+van_here,最後一回合開始時，玩家選行動之前,1,旁白,車輪聲轉進了前院，越來越近。,,Sherefox,,塞德里克,鎮定,,,
+van_here,,2,巴斯克維爾,（看看門口，又看看 Sherefox）進、進前院了！要說什麼就趁現在！,,Sherefox,巴斯克維爾,塞德里克,鎮定,,,
+van_here,,3,亞瑟,（低聲）別管門外，看著他就好。,,Sherefox,亞瑟,塞德里克,鎮定,,,
 timeout_win,第 16 回合結束仍沒分出勝負，且我方可信度百分比較高；演完接 SCR_D01_S07_L012（拆開通風閥找到附錄）,1,旁白,門外傳來馬車停下的聲音，接著是敲門聲。,,Sherefox,,塞德里克,鎮定,,,
 timeout_win,,2,巴斯克維爾,囚車到了，時間到！到此為止！,,Sherefox,巴斯克維爾,塞德里克,鎮定,,,
 timeout_win,,3,塞德里克,辛苦了，警督。犯人就在那邊，請帶走吧。,,Sherefox,布里格斯,塞德里克,鎮定,spot_c,,

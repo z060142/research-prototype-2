@@ -51,5 +51,7 @@ final_09A,scene,final_scenes.csv,final,claim_land|claim_cut,09A,,,,1
 final_08B,scene,final_scenes.csv,final,claim_land,08B,,,,1
 any_07,scene,final_scenes.csv,any,claim_land|claim_cut,07A|07B,,,,1
 act3_dismantle_L2,scene,act3_scenes.csv,final,claim_dismantle|claim_cut,01A|06A,L2,stages_won>=1&(opp_hp<=50%|opp_off_guard),do:break,1
+van_near,scene,ending_scenes.csv,any,rounds_left_4,,,,,1
+van_here,scene,ending_scenes.csv,any,rounds_left_1,,,,,1
 timeout_win,scene,ending_scenes.csv,any,round_limit,,,player_pct>opp_pct,line:SCR_D01_S07_L012,1
 timeout_lose,scene,ending_scenes.csv,any,round_limit,,,player_pct<=opp_pct,line:SCR_D01_S07_L017,1
