@@ -1,6 +1,6 @@
 ﻿scene,condition,line,speaker,zh-TW,existing_id,left,center,right,cedric_face,light,fx,line_condition
-talk_irene,第一次調查這個點時,1,旁白,年輕女僕艾琳抱著托盤站在牆邊。托盤上的杯子一直輕輕作響。,,Sherefox,,艾琳,,,,
-talk_irene,,2,Sherefox,妳是艾琳吧？再抖下去，杯子們會先暈船喔。,,Sherefox,,艾琳,,,,
+talk_irene,第一次調查這個點時,1,旁白,年輕女僕艾琳站在牆邊，把托盤緊緊抱在胸前，肩膀微微發抖。,,Sherefox,,艾琳,,,,
+talk_irene,,2,Sherefox,妳是艾琳吧？別怕，沒有人要搶妳的托盤喔。,,Sherefox,,艾琳,,,,
 talk_irene,,3,艾琳,對、對不起！我……我昨晚看到了一件事。可是，不知道該不該說。,,Sherefox,,艾琳,,,,
 talk_irene,,4,Sherefox,那就先說給我聽聽看。,,Sherefox,,艾琳,,,,
 talk_irene,,5,艾琳,早在燈滅之前，塞德里克少爺坐的那張椅子，就已經空著了。,,Sherefox,,艾琳,,,,
