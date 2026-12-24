@@ -149,42 +149,42 @@ SYS_D01_LASTCARD_CORNERED,Debate: system lines,{name}已是困獸，沒有回復
 UI_V2_WARMUP_PICK,Warm-up,選一條觀察，指出他的錯誤。,Pick an observation that shows where he is wrong.,prompt above the three observations in S04
 NEWS_D01_DATELINE,Newspaper,倫敦・1888 年 2 月,"LONDON, FEBRUARY 1888.",date line for the D01 newspapers (S01 and S09)
 SCENE_D01_BASEMENT_TAB,Investigation,地下室,Basement,short name for the location tab; the full name SCENE_D01_BASEMENT stays for headings
-UI_V2_SEG_ENTRY,Debate: stages,進入事態,Setting the Stage,stage name: entry
-UI_V2_SEG_N,Debate: stages,第 {n} 段　{name},Part {n}: {name},"TEMPLATE; stage heading, name from the chapter data (翻案／指認)"
-UI_V2_SEG_FINAL,Debate: stages,決勝　{name},Final: {name},TEMPLATE; final stage heading (定罪)
-UI_V2_SEG_D01_1,Debate: stages,翻案,Clearing His Name,D01 stage 1 name
-UI_V2_SEG_D01_2,Debate: stages,指認,Naming the Culprit,D01 stage 2 name
-UI_V2_SEG_D01_3,Debate: stages,定罪,Proving It,D01 final stage name
+UI_V2_SEG_ENTRY,Debate: stages,進入事態,Setting the Stage,NOT SHOWN since 16.14 (stages are not announced to the player); stage name: entry
+UI_V2_SEG_N,Debate: stages,第 {n} 段　{name},Part {n}: {name},"NOT SHOWN since 16.14 (stages are not announced to the player); TEMPLATE; stage heading, name from the chapter data (翻案／指認)"
+UI_V2_SEG_FINAL,Debate: stages,決勝　{name},Final: {name},NOT SHOWN since 16.14 (stages are not announced to the player); TEMPLATE; final stage heading (定罪)
+UI_V2_SEG_D01_1,Debate: stages,翻案,Clearing His Name,NOT SHOWN since 16.14 (stages are not announced to the player); D01 stage 1 name
+UI_V2_SEG_D01_2,Debate: stages,指認,Naming the Culprit,NOT SHOWN since 16.14 (stages are not announced to the player); D01 stage 2 name
+UI_V2_SEG_D01_3,Debate: stages,定罪,Proving It,NOT SHOWN since 16.14 (stages are not announced to the player); D01 final stage name
 UI_V2_SEG_TOPIC,Debate: stages,現在談：{topic},Now discussing: {topic},TEMPLATE
 UI_V2_SEG_D01_TOPIC_1,Debate: stages,筒子是怎麼打開的,How the tube was opened,D01 stage 1 topic
 UI_V2_SEG_D01_TOPIC_2,Debate: stages,燈滅的時候，誰有機會下手,Who had the chance when the lights went out,D01 stage 2 topic
 UI_V2_SEG_D01_TOPIC_3,Debate: stages,為什麼是他,Why it was him,D01 final topic
-UI_V2_SEG_ROUND,Debate: stages,這一段　第 {n}／{max} 回合,This part: round {n} of {max},TEMPLATE
+UI_V2_SEG_ROUND,Debate: stages,這一段　第 {n}／{max} 回合,This part: round {n} of {max},NOT SHOWN since 16.14 (stages are not announced to the player); TEMPLATE
 UI_V2_SEG_THESIS,Debate: stages,他的主張,His position,label above the stage thesis
 UI_V2_SEG_THESIS_UNSAID,Debate: stages,還沒正式提出,Not yet put forward,thesis not on his chain yet
 UI_V2_SEG_THESIS_ON,Debate: stages,已經提出,Put forward,thesis on his chain
 UI_V2_SEG_THESIS_DOWN,Debate: stages,已被打掉,Knocked down,thesis broken
-UI_V2_SEG_GOAL,Debate: stages,打掉他的主張，或回合結束時站住兩節,"Knock down his position, or have two links standing when the rounds run out",how to win a stage
-UI_V2_SEG_LINKS,Debate: stages,這一段站住 {n}／2 節,Links standing this part: {n}/2,TEMPLATE
+UI_V2_SEG_GOAL,Debate: stages,把他這句主張打掉，或者讓我們的說法站住兩節，警督就會站到我們這邊。,"Knock down that claim of his, or keep two of our points standing, and the Inspector will come round to us.","16.14: only inside the ask-Arthur panel, never always-on; how the matter under discussion is won"
+UI_V2_SEG_LINKS,Debate: stages,這一段站住 {n}／2 節,Links standing this part: {n}/2,NOT SHOWN since 16.14 (stages are not announced to the player); TEMPLATE
 UI_V2_SEG_TABLE,Debate: stages,桌上,On the table,evidence usable in this stage
 UI_V2_SEG_BAG,Debate: stages,包裡,In the bag,carried evidence not on the table
 UI_V2_SEG_EXHIBIT,Debate: stages,場上的物證,Exhibit,tag on evidence placed by the host
 UI_V2_SEG_NOTEBOOK,Debate: stages,警督的筆記,The Inspector's Notebook,host notes panel (D01 host)
 UI_V2_SEG_NOTE_EMPTY,Debate: stages,（還沒記下什麼）,(Nothing noted yet),empty notes
-UI_V2_SEG_NOTE_ITEM,Debate: stages,待議：「{claim}」（留到{stage}）,"Held over: ""{claim}"" (for {stage})",TEMPLATE
-UI_V2_SEG_WARN_NOTE,Debate: stages,這件不在桌上。警督會先記下來：這回合不會接上，等談到「{stage}」時他會自己提起。,"This is not on the table. The Inspector will note it: it will not link this round, and he will bring it up himself when we reach ""{stage}"".",TEMPLATE; confirm prompt before a noted play
+UI_V2_SEG_NOTE_ITEM,Debate: stages,待議：「{claim}」（談到「{topic}」時再提）,"Held over: ""{claim}"" (for ""{topic}"")","TEMPLATE; 16.14: {topic} is the topic string of the stage it waits for, replaces {stage}"
+UI_V2_SEG_WARN_NOTE,Debate: stages,這件不在桌上。警督會先記下來：這回合不會接上，等談到「{topic}」時他會自己提起。,"This is not on the table. The Inspector will note it: it will not link this round, and he will bring it up himself when the talk turns to ""{topic}"".",TEMPLATE; confirm prompt; 16.14: {topic} replaces {stage}
 UI_V2_SEG_WARN_NOTED,Debate: stages,警督的筆記上已經有一筆待議，再提也不會記下，這回合會空過。,"The Inspector already has one item held over. He will not note another, and this round will be wasted.",confirm prompt
-UI_V2_SEG_WARN_PAST,Debate: stages,這一件已經談過了。現在提不會接上，這回合會空過；到決勝才能再用。,That matter is closed for now. Raising it will not link and the round will be wasted; it can be used again in the final part.,confirm prompt
+UI_V2_SEG_WARN_PAST,Debate: stages,這一件已經談過了。現在提不會接上，這回合會空過；要等警督讓雙方把話全攤開，才能再用。,That matter is closed for now. Raising it will not link and the round is wasted. It can be used again once the Inspector lets both sides lay everything out.,confirm prompt
 SYS_D01_SEG_NOTED,Debate: system lines,警督記下了「{claim}」。這回合沒有接上。,"The Inspector notes ""{claim}"". Nothing links this round.",TEMPLATE
 SYS_D01_SEG_RECALLED,Debate: system lines,警督提起了記下的「{claim}」，直接接上一節。,"The Inspector brings up ""{claim}"" from his notes. It links at once.",TEMPLATE
 SYS_D01_SEG_BLOCKED,Debate: system lines,被警督擋下，這回合空過。,The Inspector cuts it off. The round is wasted.,off-table play that is not noted
-UI_V2_SEG_RESULT_WIN_CUT,Debate: stages,這一段：狐狸小姐有理（打掉了他的主張）,This part goes to Miss Fox (his position is knocked down),stage result
-UI_V2_SEG_RESULT_WIN_LINKS,Debate: stages,這一段：狐狸小姐有理（站住兩節）,This part goes to Miss Fox (two links standing),stage result
-UI_V2_SEG_RESULT_LOSE,Debate: stages,這一段：他守住了,This part: he holds his ground,stage result
-UI_V2_SEG_SCORE,Debate: stages,已贏 {won}／{total} 段,Parts won: {won}/{total},TEMPLATE
-UI_V2_SEG_BREAK_ALL,Debate: stages,論破條件：他破防時接上 1 節,To break him: land 1 link while he is off guard,"final stage, all parts won"
-UI_V2_SEG_BREAK_SOME,Debate: stages,論破條件：他破防時接上一節，且決勝階段站住 3 節（目前 {n}）,"To break him: land a link while he is off guard, with 3 links standing from the final part (now {n})","TEMPLATE; final stage, some parts won"
-UI_V2_SEG_BREAK_NONE,Debate: stages,前面沒有贏下任何一段，無法論破。只能把他的可信度打到歸零。,"No part was won, so he cannot be broken. Wear his credibility down to zero instead.","final stage, no parts won"
+UI_V2_SEG_RESULT_WIN_CUT,Debate: stages,這件事：狐狸小姐有理（打掉了他的主張）,This matter goes to Miss Fox (his claim is knocked down),stage result
+UI_V2_SEG_RESULT_WIN_LINKS,Debate: stages,這件事：狐狸小姐有理（站住兩節）,This matter goes to Miss Fox (two points standing),stage result
+UI_V2_SEG_RESULT_LOSE,Debate: stages,這件事：他守住了,This matter: he holds his ground,stage result
+UI_V2_SEG_SCORE,Debate: stages,已贏 {won}／{total} 段,Parts won: {won}/{total},NOT SHOWN since 16.14 (stages are not announced to the player); TEMPLATE
+UI_V2_SEG_BREAK_ALL,Debate: stages,他一亂了陣腳，再接上一節，就能逼他認了。,"The moment he loses his footing, one more point and he will have to own up.","16.14: only inside the ask-Arthur panel, never always-on; final stage, every matter won"
+UI_V2_SEG_BREAK_SOME,Debate: stages,要逼他認，得趁他亂了陣腳時接上一節，而且從現在起要有三節站得住（目前 {n}）。,"To make him own up, land a point while he has lost his footing, with three points standing from here on (now {n}).","16.14: only inside the ask-Arthur panel, never always-on; TEMPLATE; final stage, some matters won"
+UI_V2_SEG_BREAK_NONE,Debate: stages,前面幾件事都沒談贏，現在逼不了他認。只能讓在場的人不再信他。,"We won none of the earlier matters, so he cannot be made to own up now. All we can do is make the room stop believing him.","16.14: only inside the ask-Arthur panel, never always-on; final stage, no matter won"
 UI_V2_MENU_VERSIONS,Title,選擇版本,Choose a Version,title-screen heading for the version menu
 UI_V2_MENU_STAGED,Title,示範關卡（新：分階段的論戰）,Demo Chapter (new: staged debate),version menu entry
 UI_V2_MENU_STAGED_DEBATE,Title,只玩論戰（新：分階段）,Debate only (new: staged),version menu entry
@@ -197,3 +197,5 @@ UI_V2_SEG_ENTRY_WRONG,Debate: stages,答錯 {n}／{max},Wrong: {n}/{max},"entry 
 UI_V2_SEG_NO_EVIDENCE,Debate: stages,（不憑證物）,(No evidence),picker row for claims made without evidence
 UI_V2_SEG_RES_WIN,Debate: stages,論戰勝利,Debate won,result card title on a win
 UI_V2_SEG_RES_LOSE,Debate: stages,論戰敗北,Debate lost,result card title on a loss
+UI_V2_SEG_NOTE_DONE_WIN,Debate: stages,談過：{topic}（狐狸小姐有理）,Settled: {topic} (Miss Fox has the better of it),"TEMPLATE; 16.14: notebook entry for a concluded matter, replaces the stage score"
+UI_V2_SEG_NOTE_DONE_LOSE,Debate: stages,談過：{topic}（他守住了）,Settled: {topic} (he held his ground),TEMPLATE; 16.14: notebook entry for a concluded matter
