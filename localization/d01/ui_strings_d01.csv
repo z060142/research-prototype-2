@@ -98,7 +98,7 @@ UI_V2_TYPE_PSYCH,Investigation,心理牌,Mind Game,
 UI_V2_TYPE_OBS,Investigation,觀察,Observation,
 UI_V2_TYPE_NOTE,Investigation,人物筆記,Note,
 UI_V2_GOT_NOTE,Investigation,記下了一條人物筆記。,Noted.,
-UI_V2_GRADE_LABEL,Result,勝利等級,Result,
+UI_V2_GRADE_LABEL,Result,結果,Result,
 UI_V2_GRADE_1,Result,乾淨論破,Clean Break,grade 1
 UI_V2_GRADE_2,Result,論破守成,Break Held,grade 2
 UI_V2_GRADE_3,Result,論破後被反擊仍勝,"Broke Him, Took the Counter, Won",grade 3
@@ -158,7 +158,7 @@ UI_V2_SEG_D01_3,Debate: stages,定罪,Proving It,NOT SHOWN since 16.14 (stages a
 UI_V2_SEG_TOPIC,Debate: stages,現在談：{topic},Now discussing: {topic},TEMPLATE
 UI_V2_SEG_D01_TOPIC_1,Debate: stages,筒子是怎麼打開的,How the tube was opened,D01 stage 1 topic
 UI_V2_SEG_D01_TOPIC_2,Debate: stages,燈滅的時候，誰有機會下手,Who had the chance when the lights went out,D01 stage 2 topic
-UI_V2_SEG_D01_TOPIC_3,Debate: stages,為什麼是他,Why it was him,D01 final topic
+UI_V2_SEG_D01_TOPIC_3,Debate: stages,犯人為什麼要拿走附錄,Why the culprit took the codicil,D01 final topic
 UI_V2_SEG_ROUND,Debate: stages,這一段　第 {n}／{max} 回合,This part: round {n} of {max},NOT SHOWN since 16.14 (stages are not announced to the player); TEMPLATE
 UI_V2_SEG_THESIS,Debate: stages,他的主張,His position,label above the stage thesis
 UI_V2_SEG_THESIS_UNSAID,Debate: stages,還沒正式提出,Not yet put forward,thesis not on his chain yet
@@ -183,6 +183,7 @@ UI_V2_SEG_RESULT_WIN_LINKS,Debate: stages,這件事：狐狸小姐有理（站�
 UI_V2_SEG_RESULT_LOSE,Debate: stages,這件事：他守住了,This matter: he holds his ground,stage result
 UI_V2_SEG_SCORE,Debate: stages,已贏 {won}／{total} 段,Parts won: {won}/{total},NOT SHOWN since 16.14 (stages are not announced to the player); TEMPLATE
 UI_V2_SEG_BREAK_ALL,Debate: stages,他一亂了陣腳，再接上一節，就能逼他認了。,"The moment he loses his footing, one more point and he will have to own up.","16.14: only inside the ask-Arthur panel, never always-on; final stage, every matter won"
+UI_V2_SEG_BREAK_READY,Debate: stages,他已經亂了陣腳。現在接上一節，就能逼他認了。,He's lost his footing. Land one point now and he'll have to own up.,"16.14: only inside the ask-Arthur panel; final stage, shown instead of BREAK_ALL/SOME once the Break conditions are all met (same condition as SYS_D01_SEG_CHAIN_READY)"
 UI_V2_SEG_BREAK_SOME,Debate: stages,要逼他認，得趁他亂了陣腳時接上一節，而且從現在起要有三節站得住（目前 {n}）。,"To make him own up, land a point while he has lost his footing, with three points standing from here on (now {n}).","16.14: only inside the ask-Arthur panel, never always-on; TEMPLATE; final stage, some matters won"
 UI_V2_SEG_BREAK_NONE,Debate: stages,前面幾件事都沒談贏，現在逼不了他認。只能讓在場的人不再信他。,"We won none of the earlier matters, so he cannot be made to own up now. All we can do is make the room stop believing him.","16.14: only inside the ask-Arthur panel, never always-on; final stage, no matter won"
 UI_V2_MENU_VERSIONS,Title,選擇版本,Choose a Version,title-screen heading for the version menu
