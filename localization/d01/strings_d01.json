@@ -33,7 +33,7 @@
  },
  "CLM_D01_01A_LINE": {
   "zh-TW": "這把筒鎖完好無損，鎖芯連半點撬痕也沒有！打開它的，正是原本那把真鑰匙。",
-  "en": "The lock is intact, not a single mark of forcing. Whoever opened it used a real key."
+  "en": "The lock is intact. There isn't a single mark of forcing on the works. What opened it was the original key!"
  },
  "CLM_D01_01B": {
   "zh-TW": "筒鎖被動過手腳",
@@ -81,7 +81,7 @@
  },
  "CLM_D01_02A_LINE": {
   "zh-TW": "全屋的鐘都停在九點四十分，書房這座原本也不例外，卻在熄燈那三分鐘裡受震重新走了起來！當時書房裡有人，而且還撞到了壁爐架。",
-  "en": "The study clock had stopped at twenty to ten. It started ticking again during those three dark minutes, because someone in the study bumped the mantelpiece."
+  "en": "Every clock in the house stopped at twenty to ten, the study's included. Yet during those three dark minutes a jolt set it going again! Someone was in the study, and knocked into the mantelpiece."
  },
  "CLM_D01_02B": {
   "zh-TW": "座鐘是自己擺起來的",
@@ -117,7 +117,7 @@
  },
  "CLM_D01_03A_LINE": {
   "zh-TW": "靈堂裡其餘五張椅子旁的蠟燭都還點著，唯獨靠走廊那張椅旁的小燭台是空的！而書房穿衣鏡的黑布上，剛好滴著一滴沒乾透的守靈白蠟——熄燈時，有人從那座位拿了蠟燭進書房！",
-  "en": "On the black cloth from the study mirror there's a drop of white wax, still soft. Wake candle wax. And the candlestick by the chair nearest the corridor is empty. When the lights went out, someone took a candle from that seat into the study."
+  "en": "Candles are still burning beside the other five chairs in the parlour. Only the chair by the corridor has an empty candlestick! And on the black cloth from the study mirror there's a drop of white wake wax, not yet set. When the lights went out, someone took the candle from that seat into the study!"
  },
  "CLM_D01_03B": {
   "zh-TW": "沒人敢把黑布蓋回去",
@@ -153,7 +153,7 @@
  },
  "CLM_D01_04B_LINE": {
   "zh-TW": "閥輪沾的不是煤塵，而是書房壁爐的舊煙灰！關燈的人明明先去了書房，才折返地下室把燈轉亮——這個人從頭到尾都待在這棟屋子裡！",
-  "en": "The soot on that valve wheel came from the study fireplace. Whoever dimmed the lights went to the study first, then back down to turn them up again. He never left the house."
+  "en": "That isn't coal dust on the valve wheel. It's old soot from the study fireplace! Whoever dimmed the lights went to the study first, then came back down to the basement to turn them up. That person never left this house!"
  },
  "CLM_D01_04C": {
   "zh-TW": "廚房裡只有瑪莎",
@@ -201,7 +201,7 @@
  },
  "CLM_D01_06A_LINE": {
   "zh-TW": "工作單寫得很清楚：換新彈簧、校試三次，最後才當主人面試開，確認修妥。鎖修好了，布里格斯根本沒留後門！",
-  "en": "The work order says: new spring fitted, opened three times in the owner's presence, repaired. The lock was mended, with no back door left in it."
+  "en": "The work order is quite clear: new spring fitted, tested three times, then opened in front of the owner and confirmed repaired. The lock was mended, and Briggs left no back door in it!"
  },
  "CLM_D01_06B": {
   "zh-TW": "鎖匠傍晚就走了",
@@ -237,7 +237,7 @@
  },
  "CLM_D01_07A_LINE": {
   "zh-TW": "廚房爐子後面掉著一條帶著機油味的手帕，角落還繡著廚娘瑪莎的縮寫「M」。布里格斯昨晚的確偷溜回來見瑪莎，熄燈時兩人就待在後門邊的廚房裡——所以根本沒人從後門跑出去！",
-  "en": "This handkerchief was behind the kitchen stove. It smells of machine oil and bears Martha the cook's initial. Briggs slipped back at night to see her. When the lights went out, he was in the kitchen by the back door, and nobody ran out the back."
+  "en": "This handkerchief was behind the kitchen stove. It smells of machine oil and bears the initial of Martha, the cook: \"M\". Briggs did slip back last night to see her. When the lights went out, the two of them were in the kitchen, right by the back door. So nobody ran out that way!"
  },
  "CLM_D01_07B": {
   "zh-TW": "鎖匠是為瑪莎回來的",
@@ -249,7 +249,7 @@
  },
  "CLM_D01_07B_LINE": {
   "zh-TW": "這條繡字手帕就是答案：布里格斯冒險溜回來只為了見瑪莎，才不是為了附錄！",
-  "en": "Briggs risked sneaking back for Martha, not for any codicil."
+  "en": "This embroidered handkerchief is the answer. Briggs risked sneaking back for Martha, not for any codicil!"
  },
  "CLM_D01_08A": {
   "zh-TW": "四百鎊的賭債",
@@ -261,7 +261,7 @@
  },
  "CLM_D01_08A_LINE": {
   "zh-TW": "梅費爾俱樂部催著討四百鎊，月底就要到期！真正急著用錢的不是鎖匠，是你才對。",
-  "en": "The Mayfair Club. Four hundred pounds. Due by the end of the month. The one who needs money is you."
+  "en": "The Mayfair Club wants its four hundred pounds, and it wants them by the end of the month! The one in desperate need of money isn't the locksmith. It's you."
  },
  "CLM_D01_08B": {
   "zh-TW": "叔叔過世那晚，你在俱樂部",
@@ -277,15 +277,15 @@
  },
  "CLM_D01_09A": {
   "zh-TW": "艾琳是海德先生的女兒",
-  "en": "Irene is Mr Hyde's daughter"
+  "en": "Eileen is Mr Hyde's daughter"
  },
  "CLM_D01_09A_SHORT": {
   "zh-TW": "艾琳是海德先生的女兒",
-  "en": "Irene is Mr Hyde's daughter"
+  "en": "Eileen is Mr Hyde's daughter"
  },
  "CLM_D01_09A_LINE": {
   "zh-TW": "艾琳房裡收著一枚刻了「給 E.」的小胸針，與海德太太那枚正是一對，編的都是海德先生的頭髮。艾琳是海德先生的女兒，附錄那一半遺產，就是留給她的！",
-  "en": "The brooch in Irene's drawer is the twin of Mrs Hyde's, woven from Mr Hyde's hair. Irene is Mr Hyde's daughter. The codicil was meant for her."
+  "en": "There's a small brooch in Eileen's room, engraved \"For E.\" It's the twin of Mrs Hyde's, and both are woven from Mr Hyde's hair. Eileen is Mr Hyde's daughter. Half the estate in that codicil was meant for her!"
  },
  "CLM_D01_09B": {
   "zh-TW": "胸針只是紀念品",
@@ -297,7 +297,7 @@
  },
  "CLM_D01_09B_LINE": {
   "zh-TW": "這和遺囑無關，海德太太只是送了枚胸針給艾琳當紀念品罷了。",
-  "en": "Mrs Hyde gave Irene that brooch as a keepsake. It has nothing to do with the will."
+  "en": "Mrs Hyde gave Eileen that brooch as a keepsake. It has nothing to do with the will."
  },
  "CLM_D01_10A": {
   "zh-TW": "附錄讓你少了一半",
@@ -321,7 +321,7 @@
  },
  "CLM_D01_10B_LINE": {
   "zh-TW": "這份附錄是海德先生臨終前幾天才寫的。前天艾琳整理書房時，有人一直站在門口不肯進去，偏要等到她整理完才走——最早瞄見附錄的人，是你吧？",
-  "en": "Mr Hyde wrote the codicil in his last days. When the study was tidied the day before yesterday, the first person to see it stood in the doorway, refused to come in, yet stayed until the tidying was done."
+  "en": "Mr Hyde wrote the codicil only days before he died. The day before yesterday, while Eileen tidied the study, someone stood in the doorway, refused to come in, and yet stayed until she had finished. The first person to catch sight of that codicil was you, wasn't it?"
  },
  "CLM_D01_11A": {
   "zh-TW": "燈滅前，你的椅子就空了",
@@ -333,7 +333,7 @@
  },
  "CLM_D01_11A_LINE": {
   "zh-TW": "艾琳親口作證：早在燈滅之前，你坐的那張椅子就已經空了！",
-  "en": "Irene says your chair was already empty before the lights went out."
+  "en": "Eileen has told us herself: your chair was already empty before the lights went out!"
  },
  "CLM_D01_11B": {
   "zh-TW": "你的手套指尖沾著灰",
@@ -345,7 +345,7 @@
  },
  "CLM_D01_11B_LINE": {
   "zh-TW": "艾琳看得清清楚楚——燈一亮，你就站在走廊口，黑手套指尖還沾著灰！",
-  "en": "Irene says when the lights came back you were at the end of the corridor, with dust on the fingertips of your black gloves."
+  "en": "Eileen saw it quite clearly. When the lights came back you were standing at the end of the corridor, with dust on the fingertips of your black gloves!"
  },
  "CLM_D01_12A": {
   "zh-TW": "這家人很重視守靈",
@@ -381,7 +381,7 @@
  },
  "CLM_D01_P1B_LINE": {
   "zh-TW": "（指示板緩緩滑向「YES」）哎呀，海德先生回應囉——他說他知道是誰。",
-  "en": "(The planchette slides slowly to \"YES\") ...Look. He says he knows who did it."
+  "en": "(The planchette slides slowly to \"YES\") Oh my, Mr Hyde has answered. He says he knows who it is."
  },
  "CARD_D01_L1": {
   "zh-TW": "整晚守在靈柩旁",
@@ -573,7 +573,7 @@
  },
  "E_D01_09_DESC": {
   "zh-TW": "收在艾琳房裡抽屜中的哀悼胸針。款式與海德太太胸前佩戴的那枚一模一樣，僅尺寸小了一號，背面刻有「給 E.」。",
-  "en": "A mourning brooch from Irene's drawer, identical to Mrs Hyde's but a size smaller. Engraved on the back: \"For E.\""
+  "en": "A mourning brooch from Eileen's drawer, identical to Mrs Hyde's but a size smaller. Engraved on the back: \"For E.\""
  },
  "E_D01_10_NAME": {
   "zh-TW": "書房的吸墨紙",
@@ -585,7 +585,7 @@
  },
  "E_D01_11_NAME": {
   "zh-TW": "艾琳的證詞",
-  "en": "Irene's statement"
+  "en": "Eileen's statement"
  },
  "E_D01_11_DESC": {
   "zh-TW": "「早在燈滅之前，少爺坐的椅子就空著了。等燈重新亮起時，他正站在走廊口，黑手套指尖亮亮的，看起來像沾了灰。」",
@@ -645,7 +645,7 @@
  },
  "PN_D01_4_TEXT": {
   "zh-TW": "艾琳透露，前天下午她收拾書房時，少爺只站在門口不肯踏進去，吩咐她把鏡子黑布再拉緊些，嫌「看著礙眼」，一直等到她整理完才離開。",
-  "en": "Irene says: when she tidied the study the afternoon before yesterday, Master Cedric stood in the doorway and wouldn't come in. He told her to pull the mirror's black cloth tighter, saying it was \"an eyesore\"."
+  "en": "Eileen says: when she tidied the study the afternoon before yesterday, Master Cedric stood in the doorway and wouldn't come in. He told her to pull the mirror's black cloth tighter, saying it was \"an eyesore\", and he left only when she had finished."
  },
  "APR_D01_01_RESULT": {
   "zh-TW": "筒鎖完好無損、由原本的鑰匙開啟、鎖芯內部沒有油",
@@ -673,7 +673,7 @@
  },
  "HS_D01_02_NAME": {
   "zh-TW": "艾琳",
-  "en": "Irene"
+  "en": "Eileen"
  },
  "HS_D01_02_DESC": {
   "zh-TW": "年輕女僕艾琳緊抱托盤，雙手仍微微發抖。「早在燈滅之前，塞德里克少爺坐的椅子就空著了。等燈重新亮起時，他正站在走廊口……少爺戴著黑手套，手套原本是全黑的，可指尖亮亮的，看起來像沾了灰。」",
@@ -769,7 +769,7 @@
  },
  "HS_D01_13_DESC": {
   "zh-TW": "艾琳跟到書房門口，壓低聲音開口：「前天下午我在收拾書房，少爺只站在門邊不肯進來，吩咐我把鏡子上的黑布再拉緊一點，嫌『看著礙眼』，就這樣一直待到我整理完才走。」",
-  "en": "Irene has followed you and stands in the doorway, speaking softly. \"The afternoon before yesterday, I was tidying the study, and Master Cedric stood right here and wouldn't come in. He told me to pull the mirror's black cloth tighter. He said it was 'an eyesore'.\""
+  "en": "Eileen has followed you to the study door. She lowers her voice. \"The afternoon before yesterday, I was tidying the study, and Master Cedric stood in the doorway and wouldn't come in. He told me to pull the mirror's black cloth tighter, because it was 'an eyesore'. He stayed there until I'd finished, and then he left.\""
  },
  "HS_D01_14_NAME": {
   "zh-TW": "書房書桌抽屜",
@@ -829,7 +829,7 @@
  },
  "HS_D01_20_NAME": {
   "zh-TW": "艾琳的房間・抽屜",
-  "en": "Irene's room: drawer"
+  "en": "Eileen's room: drawer"
  },
  "HS_D01_20_DESC": {
   "zh-TW": "艾琳房裡抽屜收著一枚用手帕包好的小胸針。玻璃框內編著一束灰褐色頭髮，款式與海德太太胸前那枚一模一樣，只是尺寸小一號，背面刻著「給 E.」。",
@@ -889,7 +889,7 @@
  },
  "HS_D01_26_DESC": {
   "zh-TW": "布里格斯坐在門廳長椅上，一旁站著警員看守。「我向老天發誓，我半根手指都沒碰過那份附錄！至於昨晚的事……我是真的不能講，說了會害到人啊！」",
-  "en": "Briggs sits on the bench in the entrance hall, a constable watching him. \"I swear I never touched that codicil. Last night I... last night I come on a private matter. I can't say what. If I did, someone'd get hurt.\""
+  "en": "Briggs sits on the bench in the entrance hall, a constable watching him. \"As heaven's my witness, I never laid a finger on that codicil! But last night... I can't tell you about that, truly I can't. If I did, someone'd get hurt!\""
  },
  "SCR_D01_S01_TITLE": {
   "zh-TW": "開場報紙",
@@ -901,7 +901,7 @@
  },
  "SCR_D01_S01_L002": {
   "zh-TW": "本報訊：肯辛頓富商海德先生守靈夜傳出失竊，蘇格蘭場巴斯克維爾警督連夜逮捕一名昨日下午赴宅修筒鎖的鎖匠，並宣稱：「鎖是他修的，鑰匙也在他身上，本警督的鼻子從不出錯。」據查，昨夜宅內煤氣燈全數一齊熄滅約三分鐘，燈火恢復後，海德太太發現亡夫生前新立的遺囑附錄，已從上鎖的黃銅文件筒中消失。",
-  "en": "Our correspondent reports: during the wake of Mr Hyde, a Kensington merchant, last night, every gas lamp in the house went out at once for some three minutes. When the light returned, Mrs Hyde discovered that the codicil her late husband had recently made had vanished from its locked brass document tube. Inspector Baskerville of Scotland Yard arrested on the spot a locksmith who had called that afternoon to repair the tube's lock. Said the Inspector: \"He fixed the lock, he had the keys on him, and this Inspector's nose is never wrong.\""
+  "en": "Our correspondent reports: a theft took place last night during the wake of Mr Hyde, a Kensington merchant. Before the night was out, Inspector Baskerville of Scotland Yard had arrested a locksmith who called at the house yesterday afternoon to repair the lock of a document tube. Said the Inspector: \"He fixed the lock, he had the keys on him, and this Inspector's nose is never wrong.\" We understand that every gas lamp in the house went out at once for some three minutes. When the light returned, Mrs Hyde discovered that the codicil her late husband had recently made had vanished from its locked brass tube."
  },
  "SCR_D01_S02_TITLE": {
   "zh-TW": "日常：貝克街事務所（前一晚）",
@@ -929,7 +929,7 @@
  },
  "SCR_D01_S02_L006": {
   "zh-TW": "（捧著可可，狐耳一動）哎呀，亞瑟，你否認得比看診還拚命呢。",
-  "en": "(Cradling her cocoa, one ear twitching) You're saying that very firmly, Arthur."
+  "en": "(Cradling her cocoa, one ear twitching) My, Arthur. You put more effort into denying it than into your patients."
  },
  "SCR_D01_S02_L007": {
   "zh-TW": "因為我講的是真的！",
@@ -945,7 +945,7 @@
  },
  "SCR_D01_S02_L010": {
   "zh-TW": "（輕吹杯面）別多心，我在說這杯可可。表面裝得像冷掉了，裡頭其實滾燙。",
-  "en": "I'm talking about the cocoa. It's scalding, and it keeps insisting it's only \"warm\"."
+  "en": "(Blowing gently across her cup) Don't be so sensitive. I'm talking about the cocoa. It acts as if it's gone cold, and underneath it's scalding."
  },
  "SCR_D01_S02_L011": {
   "zh-TW": "慢點喝，小心燙嘴喔。話說回來，今天報上寫肯辛頓的海德先生過世了。聽說他們守靈全照老規矩來，連屋裡的鐘都停了，有錢人家果然講究呢。",
@@ -961,11 +961,11 @@
  },
  "SCR_D01_S03_L001": {
   "zh-TW": "隔天一大早，海德太太的馬車便駛到貝克街。她親自前來委託 Sherefox，沒多寒暄，只道：「請過來一趟，警督抓錯人了。」",
-  "en": "Early the next morning, Mrs Hyde's carriage drew up in Baker Street. She said only one thing: \"Please come. The Inspector has arrested the wrong man.\""
+  "en": "Early the next morning, Mrs Hyde's carriage drew up in Baker Street. She had come in person to engage Sherefox, and she wasted no words: \"Please come. The Inspector has arrested the wrong man.\""
  },
  "SCR_D01_S03_L002": {
   "zh-TW": "抵達海德宅時，大門已繫上黑紗，連門環也仔細纏著黑紗。一踏進屋內，每一面鏡子全都蓋著黑布。",
-  "en": "Black crape hung on the front door of Hyde House, and the knocker was bound in black cloth. The wall clock in the entrance hall had stopped at twenty to ten, and every mirror was covered in black. Every gas lamp in the house was lit, even in daylight."
+  "en": "By the time we reached Hyde House, black crape hung on the front door, and even the knocker was bound in it. Inside, every last mirror was covered with black cloth."
  },
  "SCR_D01_S03_L003": {
   "zh-TW": "（站在門廳晃著一串鑰匙圈）哇哈哈！狐狸小姐，妳來晚一步啦！這案子本警督昨晚就漂亮破案囉！",
@@ -973,19 +973,19 @@
  },
  "SCR_D01_S03_L004": {
   "zh-TW": "早安，警督。您這結案速度可真驚人，連今早的報紙都替您印出來了。",
-  "en": "Good morning, Inspector. Solved so quickly the papers haven't even had time to get it wrong."
+  "en": "Good morning, Inspector. Remarkably quick work. This morning's papers have even printed it up for you."
  },
  "SCR_D01_S03_L005": {
   "zh-TW": "哼，少挖苦本警督！鎖匠布里格斯下午剛修過黃銅文件筒，晚上燈一滅筒子就空了。昨晚本警督親自去他店裡逮人，當場從他身上搜出這串萬用鑰匙圈！今早押回現場指認，等囚車一到立刻移送！",
-  "en": "Spare me your sarcasm! Briggs the locksmith mends that brass tube in the afternoon; the lights go out in the evening, and the tube is empty. When this Inspector caught him in the entrance hall he was about to slip out the back door, and he had this on him: a ring of skeleton keys!"
+  "en": "Hmph, spare this Inspector your sarcasm! Briggs the locksmith mends that brass tube in the afternoon; the lights go out in the evening, and the tube is empty. Last night this Inspector went to his shop in person to collar him, and found this on him: a ring of skeleton keys! We've brought him back this morning to face the household, and the moment the police van comes, off he goes!"
  },
  "SCR_D01_S03_L006": {
   "zh-TW": "（被警員架著，急忙搖頭）我真的沒偷！只是昨晚的事我絕對不能說，說了會害到人！",
-  "en": "(Held by a constable) I didn't steal anything! I, I was only... I can't say..."
+  "en": "(Held by a constable, shaking his head) I didn't steal nothing, honest! Only, I can't tell you about last night. If I did, someone'd get hurt!"
  },
  "SCR_D01_S03_L007": {
   "zh-TW": "（豎起食指）聽見了吧？「不能說」！這跟直接認罪有什麼兩樣！",
-  "en": "Hear that! He can't say!"
+  "en": "(Raising a finger) Hear that? \"Can't tell you\"! That's as good as a confession!"
  },
  "SCR_D01_S03_L008": {
   "zh-TW": "（從靈堂信步走出，優雅地整理了一下黑領巾）警督所言甚是。鎖匠下午修鎖時動了手腳，這點已再清楚不過了。恕我冒昧，請問這位小姐是？",
@@ -1069,11 +1069,11 @@
  },
  "SCR_D01_S04_L012": {
   "zh-TW": "（抱胸撇開臉）唔……鎖匠姑且先看管著，晚點再移送。整棟屋子准妳徹底搜查，至於那傢伙的物品，本警督全放在門廳的箱子裡，愛看就自己去翻吧！",
-  "en": "Ahem! The locksmith stays in custody for now; he won't be sent on. Search the house as you please. This Inspector has put the locksmith's things in the box in the entrance hall. Look for yourself if you must."
+  "en": "(Folds his arms and looks away) Hmph... The locksmith stays under guard for now; he can be sent on later. You may search the whole house. As for his things, this Inspector has put them all in the box in the entrance hall. Go and look for yourself if you must!"
  },
  "SCR_D01_S04_L013": {
   "zh-TW": "哼，狐狸小姐，看妳一題沒錯，本警督就給妳個及格吧。",
-  "en": "...Miss Fox, on today's three questions, this Inspector gives you a pass."
+  "en": "Hmph. Not one wrong answer, Miss Fox. This Inspector supposes he can give you a pass."
  },
  "SCR_D01_S04_L014": {
   "zh-TW": "（大手一揮）夠了，今天就到這！連猜錯三次，別再對本警督的現場胡亂插嘴！潘德爾頓小子，你立刻過來幫忙抄筆錄！",
@@ -1113,7 +1113,7 @@
  },
  "SCR_D01_S06_L006": {
   "zh-TW": "那枚胸針畢竟是艾琳私人的東西，真的要拿到靈堂上嗎？",
-  "en": "This belongs to Irene. Are you sure you want to take it into the parlour?"
+  "en": "This belongs to Eileen. Are you sure you want to take it into the parlour?"
  },
  "SCR_D01_S06_L007": {
   "zh-TW": "（搔搔頭）不太懂一塊黑布能派上什麼用場，不過照妳的判斷吧。",
@@ -1145,7 +1145,7 @@
  },
  "SCR_D01_S07_L001": {
   "zh-TW": "靈柩旁那張靠走廊的椅子上，塞德里克坐得從容，看來就像從未離開過。中午過後，靈堂裡齊聚了海德太太、艾琳、瑪莎與布里格斯，門口則由警督守著。",
-  "en": "Noon, in the parlour. Mrs Hyde, Irene, Martha and Briggs were all present. The Inspector stood at the door, and Mr Cedric sat beside the coffin in the chair nearest the corridor, as if he had never left it."
+  "en": "In the chair nearest the corridor, beside the coffin, Mr Cedric sat at his ease, as if he had never left it. It was just past noon. Mrs Hyde, Eileen, Martha and Briggs had all gathered in the parlour, and the Inspector stood guard at the door."
  },
  "SCR_D01_S07_L002": {
   "zh-TW": "（禮貌地抬手）請便，狐狸小姐。我倒想見識一下，您要如何替隨身帶著萬用鑰匙的鎖匠脫罪呢。",
@@ -1153,7 +1153,7 @@
  },
  "SCR_D01_S07_L003": {
   "zh-TW": "塞德里克先生，我可沒打算替誰脫罪。我只是要把昨晚那三分鐘發生的事說清楚。",
-  "en": "I'm not here to clear anyone, Mr Cedric. I'm here to testify for those three minutes last night."
+  "en": "I haven't come to clear anyone, Mr Cedric. I only mean to set out what happened in those three minutes last night."
  },
  "SCR_D01_S07_L004": {
   "zh-TW": "【論戰開始】對手：塞德里克・海德。本場雙方將同時出招。",
@@ -1173,7 +1173,7 @@
  },
  "SCR_D01_S07_L008": {
   "zh-TW": "（垂下肩膀，聲音低啞）叔叔臨終那晚叫了我好幾次。有人到牌桌來傳話，我明明聽見了，卻只想著再打一把就回去。附錄藏在書房的壁爐裡，我原本打算燒掉的。",
-  "en": "...That night, he called for me, again and again. I heard him. I was at the card table, and I thought, one more hand and I'll go back. ...The codicil is in the study fireplace. I meant to burn it."
+  "en": "(His shoulders drop; his voice is hoarse) The night Uncle was dying, he called for me again and again. Someone came to the card table with the message. I heard it perfectly well, and all I thought was, one more hand and I'll go back. ...The codicil is in the study fireplace. I meant to burn it."
  },
  "SCR_D01_S07_L009": {
   "zh-TW": "【垂死反撲】塞德里克仍不死心，試圖做最後一次辯解。",
@@ -1181,7 +1181,7 @@
  },
  "SCR_D01_S07_L010": {
   "zh-TW": "好、好吧，我的確下過地下室！但全屋突然熄燈，總要有人去檢查閥門吧！",
-  "en": "I, I admit I went down to the basement! The lights were out; someone had to check the valve!"
+  "en": "A-all right, I did go down to the basement! But every light in the house had gone out. Somebody had to check the valve!"
  },
  "SCR_D01_S07_L011": {
   "zh-TW": "【殘局反擊】塞德里克亮出了他的最後一張牌！",
@@ -1209,7 +1209,7 @@
  },
  "SCR_D01_S07_L017": {
   "zh-TW": "就這樣，把鎖匠移送法辦！狐狸小姐，本警督奉勸妳下次先把案子查清楚再來吧。",
-  "en": "Right! The locksmith goes before the magistrate! Miss Fox, next time you investigate, mind you bring everything you need!"
+  "en": "That settles it! The locksmith goes before the magistrate! Miss Fox, this Inspector advises you to look into a case properly before you turn up next time!"
  },
  "SCR_D01_S07_L018": {
   "zh-TW": "（語氣溫和）嬸嬸請別費心，遺產的事我會託律師辦妥。書房那邊，就由我來整理吧。",
@@ -1225,7 +1225,7 @@
  },
  "SCR_D01_S08_L001": {
   "zh-TW": "偵探小姐，這回多謝妳相助。至於艾琳的事，我其實早就有數。老爺那幾年，常獨自上閣樓去。",
-  "en": "Thank you, Miss Detective. ...About Irene, I had guessed long ago, in truth. In those last years my husband often went up to the attic alone."
+  "en": "Thank you for your help, Miss Detective. ...As for Eileen, I had guessed long ago, in truth. In those last years my husband often went up to the attic alone."
  },
  "SCR_D01_S08_L002": {
   "zh-TW": "只是，這件事原該由我親口向她說明，而不是在靈堂上當眾說破。",
@@ -1265,11 +1265,11 @@
  },
  "SCR_D01_S08_L011": {
   "zh-TW": "（垂下頭）對不起……要是我剛才再細心一點，也許就能幫上更多忙了。",
-  "en": "I'm sorry. If only I'd taken that tube apart and looked."
+  "en": "(Hangs his head) I'm sorry... If I'd only been more careful, perhaps I could have been more help."
  },
  "SCR_D01_S08_L012": {
   "zh-TW": "這不怪你，亞瑟。是我在進靈堂前，沒能把案子查徹底。",
-  "en": "It isn't your fault, Arthur. ...I'm the one who left behind what I shouldn't have."
+  "en": "It isn't your fault, Arthur. I'm the one who walked into that parlour before I'd got to the bottom of the case."
  },
  "SCR_D01_S09_TITLE": {
   "zh-TW": "章末報紙（依勝利等級）",
@@ -1329,19 +1329,19 @@
  },
  "SCR_D01_S10_L005": {
   "zh-TW": "附記：論戰落幕後，Sherefox 獨自站在書房裡好一會兒。她向我承認，贏下這場論戰的那套推理，有一半不是真的。",
-  "en": "Addendum: after the debate, Sherefox stood alone in the study for a long time. She said that half the account that won the day was her own invention."
+  "en": "Addendum: after the debate, Sherefox stood alone in the study for a long time. She admitted to me that half the reasoning that won it was not true."
  },
  "SCR_D01_S10_L006": {
   "zh-TW": "案件名稱：守靈夜消失的遺囑。犯人：塞德里克・海德——至少結論如此。但我動筆整理理由，重寫了四回依然說不通。鐘、鎖與燈在論戰裡全被講成和原本完全不同的模樣，我實在不敢說，我們真的了解他做了什麼。",
-  "en": "Case: The Will That Vanished at the Wake. Culprit: Cedric Hyde. ...That is the conclusion. I have tried three times to set down the reasoning, and three times it would not hold together. The clock, the lock, the lamps: in the debate, every one of them was made out to be something it was not. We caught the right man, but I am not sure we know what he did."
+  "en": "Case: The Will That Vanished at the Wake. Culprit: Cedric Hyde. That, at least, is the conclusion. I have rewritten the reasoning four times, and still it will not hold together. The clock, the lock, the lamps: in the debate, every one of them was made out to be something quite different. I cannot honestly say we understand what he did."
  },
  "SCR_D01_S10_L007": {
   "zh-TW": "另外還有個疑問沒解開：布里格斯那晚究竟做了什麼？他只答「說了會害到人」，我們也沒再追問。",
-  "en": "One more thing nobody explained: why was Briggs in the house that night? He said \"telling would get someone hurt\". We never asked."
+  "en": "One question remains unanswered: what was Briggs really doing that night? He would only say that \"someone would get hurt\", and we did not press him."
  },
  "SCR_D01_S10_L008": {
   "zh-TW": "Sherefox 在論戰上說鎖匠傍晚就走了、跟本案毫無關係。他始終不肯說那晚去了哪裡，我們放他回家，卻沒讓他講清楚。",
-  "en": "In the debate, Sherefox said the locksmith had nothing to do with any of this. Yet he was plainly in the house that night. We let him go home without ever letting him explain."
+  "en": "In the debate, Sherefox said the locksmith had left by evening and had nothing to do with the case. He never would say where he went that night. We sent him home without letting him explain."
  },
  "SCR_D01_S10_L009": {
   "zh-TW": "布里格斯今天還是被移送了。附錄那晚必定已經燒掉了，我心裡清楚，我們本來救得了他。",
@@ -1377,7 +1377,7 @@
  },
  "CARD_D01_L1_DOWN": {
   "zh-TW": "我、我一時記錯了！當時只是起身去拿杯酒，並沒有離開靈堂！",
-  "en": "Th-that was... I misremembered. I merely went to fetch a glass."
+  "en": "I, I misremembered! I merely got up to fetch a drink. I never left the parlour!"
  },
  "CARD_D01_L2_STATE": {
   "zh-TW": "鎖匠下午修鎖時就動了手腳，狐狸小姐。那黃銅文件筒，根本不用鑰匙也打得開。",
@@ -1393,7 +1393,7 @@
  },
  "CARD_D01_L2_DOWN": {
   "zh-TW": "怎、怎麼可能……要是鎖沒被動過，能打開它的就只有叔叔——（立刻住口）",
-  "en": "...A real key? B-but only my uncle had that key—(he stops himself)"
+  "en": "H-how can that be... If nobody tampered with that lock, then the only one who could open it is my uncle— (He stops himself)"
  },
  "CARD_D01_L3_STATE": {
   "zh-TW": "鎖匠盯上附錄，擺明是想向嬸嬸勒索。只要文件握在他手裡，開價多少全由他說了算。",
@@ -1425,11 +1425,11 @@
  },
  "CARD_D01_L4_DOWN": {
   "zh-TW": "沒、沒人從後門離開？那我昨晚聽見的聲音，究竟是什麼……",
-  "en": "S-someone was in the kitchen the whole time? ...Then what did I hear?"
+  "en": "N-nobody went out by the back door? Then what was it I heard last night..."
  },
  "CUT_D01_03A_L1": {
   "zh-TW": "離、離座又怎麼樣？我只不過起身去添了次蠟燭而已！",
-  "en": "I-I only... went to replace a candle."
+  "en": "S-so what if I left my seat? I only got up to replace a candle!"
  },
  "CUT_D01_08A_L3": {
   "zh-TW": "區、區區四百鎊，不過是紳士間的私帳！我個人的帳務，和鎖匠想勒索嬸嬸根本是兩碼子事！",
@@ -1489,7 +1489,7 @@
  },
  "CARD_D01_U2_CATCH": {
   "zh-TW": "既然親口承認欠了錢，塞德里克先生，對你不利的附錄，你最有理由讓它消失。",
-  "en": "A gentleman who owes four hundred pounds by the end of the month is the last man who wants his inheritance halved."
+  "en": "You've just admitted that you owe money, Mr Cedric. Then nobody had a better reason than you to make that codicil disappear."
  },
  "CARD_D01_P05_STATE": {
   "zh-TW": "我剛才仔細檢查過您留下的這副萬用鑰匙圈，狐狸小姐。您瞧，其中一把鑰匙齒上沾著筒鎖的黃銅屑——那文件筒就是用它打開的！",
@@ -1521,7 +1521,7 @@
  },
  "CARD_D01_K1_STATE": {
   "zh-TW": "好、好吧，我的確下過地下室！但全屋突然熄燈，總要有人去檢查閥門吧！",
-  "en": "I-I admit I went to the basement—the lights had gone out, someone had to see to the valve!"
+  "en": "A-all right, I did go down to the basement! But every light in the house had gone out. Somebody had to check the valve!"
  },
  "CARD_D01_K1_DOWN": {
   "zh-TW": "（僵住，低頭看著自己的手套）怎會……書、書房的煙灰……",
@@ -1673,11 +1673,11 @@
  },
  "LINK_D01_02A_03A": {
   "zh-TW": "座鐘在熄燈時被撞到才重新走動，鏡子黑布上還滴著未乾的守靈白蠟。也就是說，熄燈時有人拿著守靈的蠟燭進了書房！",
-  "en": "The mantel clock started up when the lights went out, and the mirror's black cloth fell at the same moment. In those three minutes, someone was in the study."
+  "en": "The study clock was knocked and started up again when the lights went out, and there's fresh wake wax on the mirror's black cloth. When it went dark, someone carried a wake candle into the study!"
  },
  "LINK_D01_02A_04B": {
   "zh-TW": "熄燈時有人撞到壁爐架讓座鐘重新走動，總閥輪上又沾著書房壁爐的舊煙灰——關燈的人進過書房再回地下室開燈，一直在屋裡！",
-  "en": "The study clock was jolted awake when the lights went out, and the main valve bears soot from the study. Whoever turned down the lights went by way of the study."
+  "en": "When the lights went out, someone knocked the mantelpiece and set the study clock going, and the main valve bears old soot from the study fireplace. Whoever dimmed the lights went into the study, then back to the basement to turn them up. That person was in the house the whole time!"
  },
  "LINK_D01_02C_08B": {
   "zh-TW": "座鐘停在九點四十分，海德先生嚥氣前一直叫著你。催款信日期正好是他過世那天——他叫你時，你人卻待在梅費爾俱樂部！",
@@ -1685,15 +1685,15 @@
  },
  "LINK_D01_10A_08A": {
   "zh-TW": "吸墨紙證實附錄分走一半遺產，你欠梅費爾俱樂部四百鎊月底到期，它消失對你最有利！",
-  "en": "The codicil cost you half your inheritance. And you owe four hundred pounds, due at the end of the month."
+  "en": "The blotter proves the codicil gave away half the estate, and you owe the Mayfair Club four hundred pounds by the end of the month. Nobody gains more than you if it disappears!"
  },
  "LINK_D01_09A_10A": {
   "zh-TW": "艾琳是海德先生的女兒——那份附錄，正是把一半遺產留給她的！",
-  "en": "Half the inheritance, left to a maid you order about every day."
+  "en": "Eileen is Mr Hyde's daughter. And that codicil left half the estate to her!"
  },
  "LINK_D01_11A_11B": {
   "zh-TW": "艾琳作證，熄燈前你的椅子早已空著，燈亮時你站在走廊口，黑手套指尖還沾著灰！",
-  "en": "Before the lights went out, your chair was empty; when they came back, you were standing at the end of the corridor with soot on your gloves."
+  "en": "Eileen bears witness: your chair was empty before the lights went out, and when they came back you were standing at the end of the corridor with dust on the fingertips of your black gloves!"
  },
  "REACT_D01_ISSUE_OPP": {
   "zh-TW": "熄燈一片漆黑的那三分鐘，您說起來倒像是親眼目睹似的呢。",
@@ -1705,7 +1705,7 @@
  },
  "REACT_D01_ISSUE_MOTIVE": {
   "zh-TW": "狐狸小姐，動機不過是揣測，算不上證據。這屋裡誰沒有一點理由？",
-  "en": "Money? Everyone needs money, Miss Fox."
+  "en": "A motive is conjecture, Miss Fox, not evidence. Is there anyone in this house without some reason or other?"
  },
  "REACT_D01_SOPH": {
   "zh-TW": "這套牽強的論調，恐怕連鄉下人聽了都不會當真吧。",
@@ -1725,7 +1725,7 @@
  },
  "REACT_D01_08B": {
   "zh-TW": "（臉色一白）那晚待在俱樂部又能說明什麼？我只是……沒能送叔叔最後一程而已。",
-  "en": "(He goes pale) I was at the club that day. What of it? Uncle... he would not have waited for me."
+  "en": "(The colour leaves his face) And what does it prove, that I was at the club that night? I only... failed to be there at the end."
  },
  "REACT_D01_03B": {
   "zh-TW": "（別開視線，避開書房方向）不過就是塊黑布從鏡子上滑落而已。狐狸小姐，您拿這點小事大做文章，究竟想說什麼？",
@@ -1733,15 +1733,15 @@
  },
  "REACT_D01_09A_1": {
   "zh-TW": "（瞥了艾琳一眼，輕蔑地笑了）喔，原來叔叔生前還藏著這樁醜聞。狐狸小姐，您在靈堂當眾揭露這件事，就不怕傷了嬸嬸的心嗎？",
-  "en": "(Glances at Irene and sneers) I see. Uncle's little secret. Miss Fox, do you imagine my aunt will thank you for saying such a thing beside his coffin?"
+  "en": "(Glances at Eileen with a contemptuous smile) Oh? So Uncle was hiding a scandal like this. Miss Fox, you announce it to the whole parlour. Are you not afraid of breaking my aunt's heart?"
  },
  "REACT_D01_09A_2": {
   "zh-TW": "（閉上眼睛，語氣微沉）……偵探小姐，夠了。",
-  "en": "...Miss Detective."
+  "en": "(Closes her eyes) ...That is enough, Miss Detective."
  },
  "REACT_D01_09A_3": {
   "zh-TW": "（雙手一鬆，懷裡的托盤哐噹一聲摔落在地）",
-  "en": "(The tray clatters to the floor)"
+  "en": "(Her hands go slack, and the tray crashes to the floor)"
  },
  "REACT_D01_P1A": {
   "zh-TW": "（呼吸停了一拍，指尖用力捏緊懷錶鏈上的護身符）立刻把那無聊玩意收起來！這裡是莊重的靈堂，不是玩沙龍遊戲的地方！",
@@ -1821,7 +1821,7 @@
  },
  "STATE_D01_ART_BREACHED": {
   "zh-TW": "別急，先穩住陣腳！只要讀對一次就能站穩，有我在，一起撐過去。",
-  "en": "Steady yourself first. Use a sound claim next; I'll see you through this."
+  "en": "Don't rush. Find your footing first! Read him right just once and you'll be steady again. I'm here; we'll get through this together."
  },
  "STATE_D01_ART_COVER": {
   "zh-TW": "（急忙插話打圓場）各位請聽我解釋！她想表達的其實是——",
@@ -2105,7 +2105,7 @@
  },
  "BEAT_D01_09A_1": {
   "zh-TW": "等等，Sherefox！這牽涉到艾琳的私事，妳——",
-  "en": "Sherefox, that's Irene's—"
+  "en": "Wait, Sherefox! That's Eileen's private business. You can't—"
  },
  "BEAT_D01_LASTCARD_1": {
   "zh-TW": "糟了！那是我們留在門廳沒帶走的鑰匙圈！",
@@ -2129,7 +2129,7 @@
  },
  "BEAT_D01_LASTCARD_6": {
   "zh-TW": "別被他牽著走，我們把他剩下的論點一條一條拆開來！",
-  "en": "Steady yourself. Take apart the rest of what he says, one line at a time."
+  "en": "Don't let him lead you by the nose. We'll take apart the rest of what he says, one point at a time!"
  },
  "BEAT_D01_REFUTED_1": {
   "zh-TW": "（臉色發白）我、我其實……",
@@ -2189,7 +2189,7 @@
  },
  "FOG_D01_3": {
   "zh-TW": "（低頭瞄了一眼）對了，塞德里克先生，你的鞋跟磨損得滿明顯的呢。",
-  "en": "Scuffs, you say... speaking of scuffs, your boot heels are dreadfully worn down."
+  "en": "(Glances down) By the way, Mr Cedric, your boot heels are dreadfully worn."
  },
  "APR_D01_01_LINE": {
   "zh-TW": "（放下工具）我拆開黃銅文件筒的鎖檢查過了。新換的彈簧裝得很工整，鎖芯完好、沒半點撬痕，裡頭也乾乾淨淨，一滴油都找不到。萬用鑰匙不上油就轉不動，用它開過一定會留油。所以打開筒子的，是原本那把乾淨的真鑰匙。",
@@ -2197,7 +2197,7 @@
  },
  "APR_D01_02_LINE": {
   "zh-TW": "（掏出懷錶對時）我查了書房的座鐘，鐘擺沒綁緞帶，一受震動就會重新擺起來。現在中午十二點十分，鐘面卻是十點四十八分，慢了一小時二十二分。原本停在九點四十分，算起來就是昨晚十一點零二分開始走的，正好是熄燈的時候！",
-  "en": "The pendulum wasn't tied with a ribbon; a jolt set it swinging again. From twenty to ten to the ten forty-eight it shows now, it has run one hour and eight minutes. Counting back, it started at about two minutes past eleven last night. Exactly when the lights went out."
+  "en": "(Checking it against his pocket watch) I've looked at the study clock. Its pendulum was never tied, so one good jolt would set it swinging again. It's ten past twelve now, but the clock says 10:48, an hour and twenty-two minutes slow. It had been stopped at twenty to ten, so it must have started up again at two minutes past eleven last night. Exactly when the lights went out!"
  },
  "APR_D01_04_LINE": {
   "zh-TW": "（放下放大鏡）我本來以為是地下室的煤塵，比對過才發現看錯了！閥輪上沾的其實是壁爐的細煙灰。整棟屋子只有書房壁爐很久沒生火，才會積這種舊灰——回頭轉開總閥的那隻手，才剛伸進過書房壁爐！",
@@ -2301,7 +2301,7 @@
  },
  "HS_D01_25_ART": {
   "zh-TW": "每把萬用鑰匙都上了油。不上油就轉不動，這也是鎖匠保養的習慣。",
-  "en": "Every key oiled. A locksmith's habit."
+  "en": "Every one of the skeleton keys is oiled. They won't turn without it; that's how a locksmith looks after them."
  },
  "HS_D01_26_ART": {
   "zh-TW": "（低聲）聽他那語氣，像是在極力保護某個人。到底是誰？",
@@ -2309,6 +2309,6 @@
  },
  "SCR_D01_S03_L002A": {
   "zh-TW": "（低聲）妳看，門廳的掛鐘停在九點四十分，大白天屋裡也全點著煤氣燈。",
-  "en": "(under his breath) The hall clock has stopped at twenty to ten, and every gas lamp is lit in broad daylight."
+  "en": "(Quietly) Look. The hall clock has stopped at twenty to ten, and every gas lamp is lit in broad daylight."
  }
 }

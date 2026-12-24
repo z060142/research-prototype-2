@@ -7,7 +7,7 @@ ISSUE_D01_MOTIVE,動機,Motive,issue name
 ISSUE_D01_MOTIVE_SHORT,動,Mot.,issue short label (chain colour chip)
 CLM_D01_01A,筒鎖完好，用真鑰匙開,"Lock intact, opened with its key",claim short label; evidence E01 文件筒; issue 法
 CLM_D01_01A_SHORT,筒鎖完好，用真鑰匙開,"Lock intact, true key used","short label for the chain and Public Record, en max 28 characters; full label: CLM_D01_01A"
-CLM_D01_01A_LINE,這把筒鎖完好無損，鎖芯連半點撬痕也沒有！打開它的，正是原本那把真鑰匙。,"The lock is intact, not a single mark of forcing. Whoever opened it used a real key.",claim spoken line (Sherefox); evidence E01 文件筒; issue 法
+CLM_D01_01A_LINE,這把筒鎖完好無損，鎖芯連半點撬痕也沒有！打開它的，正是原本那把真鑰匙。,The lock is intact. There isn't a single mark of forcing on the works. What opened it was the original key!,claim spoken line (Sherefox); evidence E01 文件筒; issue 法
 CLM_D01_01B,筒鎖被動過手腳,The lock was tampered with,claim short label; evidence E01 文件筒; issue 法
 CLM_D01_01B_SHORT,筒鎖被動過手腳,Lock was tampered with,"short label for the chain and Public Record, en max 28 characters; full label: CLM_D01_01B"
 CLM_D01_01B_LINE,這把筒鎖的確被人動過手腳，這點我同意。但動手的，可不是下午來修鎖的布里格斯！,"Someone did tamper with that lock, yes. But not Briggs, who only came to mend it.",claim spoken line (Sherefox); evidence E01 文件筒; issue 法
@@ -19,7 +19,7 @@ CLM_D01_01D_SHORT,鎖匠沒有能開鎖的東西,Locksmith couldn't open it,"sho
 CLM_D01_01D_LINE,布里格斯早把筒鎖修好了，也沒留備用鑰匙。他手上根本沒有能開鎖的工具，更沒東西能打開這筒子！,"There's nothing wrong with that lock, and Briggs kept no spare key after mending it. He had nothing on him that could open it.",claim spoken line (Sherefox); evidence E01 文件筒; issue 法
 CLM_D01_02A,座鐘在熄燈時重新走動,Clock restarted when the lights died,claim short label; evidence E02 座鐘; issue 機
 CLM_D01_02A_SHORT,座鐘在熄燈時重新走動,Clock restarted in the dark,"short label for the chain and Public Record, en max 28 characters; full label: CLM_D01_02A"
-CLM_D01_02A_LINE,全屋的鐘都停在九點四十分，書房這座原本也不例外，卻在熄燈那三分鐘裡受震重新走了起來！當時書房裡有人，而且還撞到了壁爐架。,"The study clock had stopped at twenty to ten. It started ticking again during those three dark minutes, because someone in the study bumped the mantelpiece.",claim spoken line (Sherefox); evidence E02 座鐘; issue 機
+CLM_D01_02A_LINE,全屋的鐘都停在九點四十分，書房這座原本也不例外，卻在熄燈那三分鐘裡受震重新走了起來！當時書房裡有人，而且還撞到了壁爐架。,"Every clock in the house stopped at twenty to ten, the study's included. Yet during those three dark minutes a jolt set it going again! Someone was in the study, and knocked into the mantelpiece.",claim spoken line (Sherefox); evidence E02 座鐘; issue 機
 CLM_D01_02B,座鐘是自己擺起來的,The clock restarted on its own,claim short label; evidence E02 座鐘; issue 機
 CLM_D01_02B_SHORT,座鐘是自己擺起來的,Clock restarted by itself,"short label for the chain and Public Record, en max 28 characters; full label: CLM_D01_02B"
 CLM_D01_02B_LINE,這座老鐘停了這麼久，只要房子稍微一震，鐘擺自然會自己動起來。它慢了一個多小時，與昨晚熄燈一點關係也沒有。,An old clock left stopped will start swinging at the slightest tremor. It's over an hour slow. Nothing to do with the lights.,claim spoken line (Sherefox); evidence E02 座鐘; issue 機
@@ -28,7 +28,7 @@ CLM_D01_02C_SHORT,九點四十分，他在叫你,"Twenty to ten, he called you",
 CLM_D01_02C_LINE,塞德里克先生，海德先生是在九點四十分嚥氣的，這座鐘記下的正是那一刻。他臨終前一直喊著某個人的名字——當時的你，人在哪裡？,"This clock stopped at twenty to ten, the moment Mr Hyde breathed his last. Until then he kept calling one name. Mr Cedric, where were you?",claim spoken line (Sherefox); evidence E02 座鐘; issue 機
 CLM_D01_03A,黑布上的守靈白蠟,Wake candle wax on the cloth,claim short label; evidence E03 黑布; issue 機
 CLM_D01_03A_SHORT,黑布上的守靈白蠟,Wake candle wax on the cloth,"short label for the chain and Public Record, en max 28 characters; full label: CLM_D01_03A"
-CLM_D01_03A_LINE,靈堂裡其餘五張椅子旁的蠟燭都還點著，唯獨靠走廊那張椅旁的小燭台是空的！而書房穿衣鏡的黑布上，剛好滴著一滴沒乾透的守靈白蠟——熄燈時，有人從那座位拿了蠟燭進書房！,"On the black cloth from the study mirror there's a drop of white wax, still soft. Wake candle wax. And the candlestick by the chair nearest the corridor is empty. When the lights went out, someone took a candle from that seat into the study.",claim spoken line (Sherefox); evidence E03 黑布; issue 機
+CLM_D01_03A_LINE,靈堂裡其餘五張椅子旁的蠟燭都還點著，唯獨靠走廊那張椅旁的小燭台是空的！而書房穿衣鏡的黑布上，剛好滴著一滴沒乾透的守靈白蠟——熄燈時，有人從那座位拿了蠟燭進書房！,"Candles are still burning beside the other five chairs in the parlour. Only the chair by the corridor has an empty candlestick! And on the black cloth from the study mirror there's a drop of white wake wax, not yet set. When the lights went out, someone took the candle from that seat into the study!",claim spoken line (Sherefox); evidence E03 黑布; issue 機
 CLM_D01_03B,沒人敢把黑布蓋回去,No one dared cover the mirror,claim short label; evidence E03 黑布; issue 機
 CLM_D01_03B_SHORT,沒人敢把黑布蓋回去,None dared cover the mirror,"short label for the chain and Public Record, en max 28 characters; full label: CLM_D01_03B"
 CLM_D01_03B_LINE,這塊黑布分明是被人碰下來的，卻沒再蓋回原位。守靈夜裡放著整面鏡子露在外頭，那個人該不會連回頭瞄鏡子一眼都不敢吧？,"The cloth was knocked off, and nobody put it back. A mirror left bare on a wake night! Whoever did it didn't dare so much as look back.",claim spoken line (Sherefox); evidence E03 黑布; issue 機
@@ -37,7 +37,7 @@ CLM_D01_04A_SHORT,總閥被人關小,Valve was turned down,"short label for the 
 CLM_D01_04A_LINE,地下室煤氣總閥的閥輪留著剛扳動的新痕！全屋的燈才不是莫名變暗的，分明是有人下樓把總閥關小了。,The main valve has fresh turn marks. The lights didn't dim on their own. Someone in the basement turned it down.,claim spoken line (Sherefox); evidence E04 總閥; issue 機
 CLM_D01_04B,閥輪上是書房的煙灰,Study soot on the valve wheel,claim short label; evidence E04 總閥; issue 機
 CLM_D01_04B_SHORT,閥輪上是書房的煙灰,Study soot on the valve,"short label for the chain and Public Record, en max 28 characters; full label: CLM_D01_04B"
-CLM_D01_04B_LINE,閥輪沾的不是煤塵，而是書房壁爐的舊煙灰！關燈的人明明先去了書房，才折返地下室把燈轉亮——這個人從頭到尾都待在這棟屋子裡！,"The soot on that valve wheel came from the study fireplace. Whoever dimmed the lights went to the study first, then back down to turn them up again. He never left the house.",claim spoken line (Sherefox); evidence E04 總閥; issue 機
+CLM_D01_04B_LINE,閥輪沾的不是煤塵，而是書房壁爐的舊煙灰！關燈的人明明先去了書房，才折返地下室把燈轉亮——這個人從頭到尾都待在這棟屋子裡！,"That isn't coal dust on the valve wheel. It's old soot from the study fireplace! Whoever dimmed the lights went to the study first, then came back down to the basement to turn them up. That person never left this house!",claim spoken line (Sherefox); evidence E04 總閥; issue 機
 CLM_D01_04C,廚房裡只有瑪莎,Only Martha in the kitchen,claim short label; evidence E04 總閥; issue 機
 CLM_D01_04C_SHORT,廚房裡只有瑪莎,Only Martha in the kitchen,"short label for the chain and Public Record, en max 28 characters; full label: CLM_D01_04C"
 CLM_D01_04C_LINE,熄燈當時，地下室廚房裡只有瑪莎一個人，後門一直關得好好的，哪有可能有人從後門跑出去？,"When the lights went out, the back door stayed shut and Martha was alone in the basement kitchen. No one ran out the back.",claim spoken line (Sherefox); evidence E04 總閥; issue 機
@@ -49,7 +49,7 @@ CLM_D01_05B_SHORT,萬用鑰匙打不開筒子,Keys can't open the tube,"short la
 CLM_D01_05B_LINE,就憑這副萬用鑰匙圈，連一般門鎖都未必開得了，根本打不開那個黃銅文件筒嘛！,This ring of skeleton keys struggles with an ordinary door lock. It could never open the brass tube.,claim spoken line (Sherefox); evidence E05 萬用鑰匙; issue 法
 CLM_D01_06A,鎖已修妥，沒留後門,"Lock mended, no back door left",claim short label; evidence E06 工作單; issue 法
 CLM_D01_06A_SHORT,鎖已修妥，沒留後門,"Lock mended, no back door","short label for the chain and Public Record, en max 28 characters; full label: CLM_D01_06A"
-CLM_D01_06A_LINE,工作單寫得很清楚：換新彈簧、校試三次，最後才當主人面試開，確認修妥。鎖修好了，布里格斯根本沒留後門！,"The work order says: new spring fitted, opened three times in the owner's presence, repaired. The lock was mended, with no back door left in it.",claim spoken line (Sherefox); evidence E06 工作單; issue 法
+CLM_D01_06A_LINE,工作單寫得很清楚：換新彈簧、校試三次，最後才當主人面試開，確認修妥。鎖修好了，布里格斯根本沒留後門！,"The work order is quite clear: new spring fitted, tested three times, then opened in front of the owner and confirmed repaired. The lock was mended, and Briggs left no back door in it!",claim spoken line (Sherefox); evidence E06 工作單; issue 法
 CLM_D01_06B,鎖匠傍晚就走了,Locksmith left in the evening,claim short label; evidence E06 工作單; issue 機
 CLM_D01_06B_SHORT,鎖匠傍晚就走了,Locksmith left by evening,"short label for the chain and Public Record, en max 28 characters; full label: CLM_D01_06B"
 CLM_D01_06B_LINE,布里格斯和這樁案子毫無關係！工作單記著五點收工，他傍晚就走了，守靈夜根本不在屋裡。,The work order says he finished at five. Briggs left in the evening and wasn't in the house on wake night at all. He has nothing to do with this.,claim spoken line (Sherefox); evidence E06 工作單; issue 機
@@ -58,34 +58,34 @@ CLM_D01_06C_SHORT,工作單只寫「校試」,"Work order says ""tested""","shor
 CLM_D01_06C_LINE,工作單別看別處，單看這兩個字——「校試」！這叫校試、不叫修理，布里格斯根本沒碰過筒鎖的鎖芯。,"The work order says ""tested"", not ""repaired"". Briggs never touched the inside of that lock.",claim spoken line (Sherefox); evidence E06 工作單; issue 法
 CLM_D01_07A,鎖匠在廚房見瑪莎,Locksmith met Martha in the kitchen,claim short label; evidence E07 手帕; issue 機
 CLM_D01_07A_SHORT,鎖匠在廚房見瑪莎,Locksmith met Martha,"short label for the chain and Public Record, en max 28 characters; full label: CLM_D01_07A"
-CLM_D01_07A_LINE,廚房爐子後面掉著一條帶著機油味的手帕，角落還繡著廚娘瑪莎的縮寫「M」。布里格斯昨晚的確偷溜回來見瑪莎，熄燈時兩人就待在後門邊的廚房裡——所以根本沒人從後門跑出去！,"This handkerchief was behind the kitchen stove. It smells of machine oil and bears Martha the cook's initial. Briggs slipped back at night to see her. When the lights went out, he was in the kitchen by the back door, and nobody ran out the back.",claim spoken line (Sherefox); evidence E07 手帕; issue 機
+CLM_D01_07A_LINE,廚房爐子後面掉著一條帶著機油味的手帕，角落還繡著廚娘瑪莎的縮寫「M」。布里格斯昨晚的確偷溜回來見瑪莎，熄燈時兩人就待在後門邊的廚房裡——所以根本沒人從後門跑出去！,"This handkerchief was behind the kitchen stove. It smells of machine oil and bears the initial of Martha, the cook: ""M"". Briggs did slip back last night to see her. When the lights went out, the two of them were in the kitchen, right by the back door. So nobody ran out that way!",claim spoken line (Sherefox); evidence E07 手帕; issue 機
 CLM_D01_07B,鎖匠是為瑪莎回來的,Locksmith came back for Martha,claim short label; evidence E07 手帕; issue 動
 CLM_D01_07B_SHORT,鎖匠是為瑪莎回來的,He came back for Martha,"short label for the chain and Public Record, en max 28 characters; full label: CLM_D01_07B"
-CLM_D01_07B_LINE,這條繡字手帕就是答案：布里格斯冒險溜回來只為了見瑪莎，才不是為了附錄！,"Briggs risked sneaking back for Martha, not for any codicil.",claim spoken line (Sherefox); evidence E07 手帕; issue 動
+CLM_D01_07B_LINE,這條繡字手帕就是答案：布里格斯冒險溜回來只為了見瑪莎，才不是為了附錄！,"This embroidered handkerchief is the answer. Briggs risked sneaking back for Martha, not for any codicil!",claim spoken line (Sherefox); evidence E07 手帕; issue 動
 CLM_D01_08A,四百鎊的賭債,Four hundred pounds in gaming debts,claim short label; evidence E08 催款信; issue 動
 CLM_D01_08A_SHORT,四百鎊的賭債,£400 in gaming debts,"short label for the chain and Public Record, en max 28 characters; full label: CLM_D01_08A"
-CLM_D01_08A_LINE,梅費爾俱樂部催著討四百鎊，月底就要到期！真正急著用錢的不是鎖匠，是你才對。,The Mayfair Club. Four hundred pounds. Due by the end of the month. The one who needs money is you.,claim spoken line (Sherefox); evidence E08 催款信; issue 動
+CLM_D01_08A_LINE,梅費爾俱樂部催著討四百鎊，月底就要到期！真正急著用錢的不是鎖匠，是你才對。,"The Mayfair Club wants its four hundred pounds, and it wants them by the end of the month! The one in desperate need of money isn't the locksmith. It's you.",claim spoken line (Sherefox); evidence E08 催款信; issue 動
 CLM_D01_08B,叔叔過世那晚，你在俱樂部,At the club the night Uncle died,claim short label; evidence E08 催款信; issue 動
 CLM_D01_08B_SHORT,叔叔過世那晚，你在俱樂部,At the club when Uncle died,"short label for the chain and Public Record, en max 28 characters; full label: CLM_D01_08B"
 CLM_D01_08B_LINE,海德先生過世當晚，你人待在俱樂部。塞德里克先生，這封催款信的落款正好就是那一天。,"The demand letter is dated the day Mr Hyde died. And that night, you were at the club.",claim spoken line (Sherefox); evidence E08 催款信; issue 動
-CLM_D01_09A,艾琳是海德先生的女兒,Irene is Mr Hyde's daughter,claim short label; evidence E09 胸針; issue 動
-CLM_D01_09A_SHORT,艾琳是海德先生的女兒,Irene is Mr Hyde's daughter,"short label for the chain and Public Record, en max 28 characters; full label: CLM_D01_09A"
-CLM_D01_09A_LINE,艾琳房裡收著一枚刻了「給 E.」的小胸針，與海德太太那枚正是一對，編的都是海德先生的頭髮。艾琳是海德先生的女兒，附錄那一半遺產，就是留給她的！,"The brooch in Irene's drawer is the twin of Mrs Hyde's, woven from Mr Hyde's hair. Irene is Mr Hyde's daughter. The codicil was meant for her.",claim spoken line (Sherefox); evidence E09 胸針; issue 動
+CLM_D01_09A,艾琳是海德先生的女兒,Eileen is Mr Hyde's daughter,claim short label; evidence E09 胸針; issue 動
+CLM_D01_09A_SHORT,艾琳是海德先生的女兒,Eileen is Mr Hyde's daughter,"short label for the chain and Public Record, en max 28 characters; full label: CLM_D01_09A"
+CLM_D01_09A_LINE,艾琳房裡收著一枚刻了「給 E.」的小胸針，與海德太太那枚正是一對，編的都是海德先生的頭髮。艾琳是海德先生的女兒，附錄那一半遺產，就是留給她的！,"There's a small brooch in Eileen's room, engraved ""For E."" It's the twin of Mrs Hyde's, and both are woven from Mr Hyde's hair. Eileen is Mr Hyde's daughter. Half the estate in that codicil was meant for her!",claim spoken line (Sherefox); evidence E09 胸針; issue 動
 CLM_D01_09B,胸針只是紀念品,The brooch is just a keepsake,claim short label; evidence E09 胸針; issue 動
 CLM_D01_09B_SHORT,胸針只是紀念品,Brooch is just a keepsake,"short label for the chain and Public Record, en max 28 characters; full label: CLM_D01_09B"
-CLM_D01_09B_LINE,這和遺囑無關，海德太太只是送了枚胸針給艾琳當紀念品罷了。,Mrs Hyde gave Irene that brooch as a keepsake. It has nothing to do with the will.,claim spoken line (Sherefox); evidence E09 胸針; issue 動
+CLM_D01_09B_LINE,這和遺囑無關，海德太太只是送了枚胸針給艾琳當紀念品罷了。,Mrs Hyde gave Eileen that brooch as a keepsake. It has nothing to do with the will.,claim spoken line (Sherefox); evidence E09 胸針; issue 動
 CLM_D01_10A,附錄讓你少了一半,The codicil halved your share,claim short label; evidence E10 吸墨紙; issue 動
 CLM_D01_10A_SHORT,附錄讓你少了一半,Codicil halved your share,"short label for the chain and Public Record, en max 28 characters; full label: CLM_D01_10A"
 CLM_D01_10A_LINE,書桌吸墨紙留下了附錄的反字：「將遺產之半數，贈予……」名字雖然糊掉了，但照舊遺囑遺產原本全歸你，有了這份附錄，你直接少掉一半！,"The blotter holds the codicil in mirror writing: ""half of my estate I bequeath to..."" The old will left you everything. This codicil cut your share in half.",claim spoken line (Sherefox); evidence E10 吸墨紙; issue 動
 CLM_D01_10B,最早看到附錄的人,First to see the codicil,claim short label; evidence E10 吸墨紙; issue 動
 CLM_D01_10B_SHORT,最早看到附錄的人,First to see the codicil,"short label for the chain and Public Record, en max 28 characters; full label: CLM_D01_10B"
-CLM_D01_10B_LINE,這份附錄是海德先生臨終前幾天才寫的。前天艾琳整理書房時，有人一直站在門口不肯進去，偏要等到她整理完才走——最早瞄見附錄的人，是你吧？,"Mr Hyde wrote the codicil in his last days. When the study was tidied the day before yesterday, the first person to see it stood in the doorway, refused to come in, yet stayed until the tidying was done.",claim spoken line (Sherefox); evidence E10 吸墨紙; issue 動
+CLM_D01_10B_LINE,這份附錄是海德先生臨終前幾天才寫的。前天艾琳整理書房時，有人一直站在門口不肯進去，偏要等到她整理完才走——最早瞄見附錄的人，是你吧？,"Mr Hyde wrote the codicil only days before he died. The day before yesterday, while Eileen tidied the study, someone stood in the doorway, refused to come in, and yet stayed until she had finished. The first person to catch sight of that codicil was you, wasn't it?",claim spoken line (Sherefox); evidence E10 吸墨紙; issue 動
 CLM_D01_11A,燈滅前，你的椅子就空了,Your chair was empty before dark,claim short label; evidence E11 艾琳的證詞; issue 機
 CLM_D01_11A_SHORT,燈滅前，你的椅子就空了,Empty chair before the dark,"short label for the chain and Public Record, en max 28 characters; full label: CLM_D01_11A"
-CLM_D01_11A_LINE,艾琳親口作證：早在燈滅之前，你坐的那張椅子就已經空了！,Irene says your chair was already empty before the lights went out.,claim spoken line (Sherefox); evidence E11 艾琳的證詞; issue 機
+CLM_D01_11A_LINE,艾琳親口作證：早在燈滅之前，你坐的那張椅子就已經空了！,Eileen has told us herself: your chair was already empty before the lights went out!,claim spoken line (Sherefox); evidence E11 艾琳的證詞; issue 機
 CLM_D01_11B,你的手套指尖沾著灰,Dust on your glove tips,claim short label; evidence E11 艾琳的證詞; issue 機
 CLM_D01_11B_SHORT,你的手套指尖沾著灰,Dust on your glove tips,"short label for the chain and Public Record, en max 28 characters; full label: CLM_D01_11B"
-CLM_D01_11B_LINE,艾琳看得清清楚楚——燈一亮，你就站在走廊口，黑手套指尖還沾著灰！,"Irene says when the lights came back you were at the end of the corridor, with dust on the fingertips of your black gloves.",claim spoken line (Sherefox); evidence E11 艾琳的證詞; issue 機
+CLM_D01_11B_LINE,艾琳看得清清楚楚——燈一亮，你就站在走廊口，黑手套指尖還沾著灰！,"Eileen saw it quite clearly. When the lights came back you were standing at the end of the corridor, with dust on the fingertips of your black gloves!",claim spoken line (Sherefox); evidence E11 艾琳的證詞; issue 機
 CLM_D01_12A,這家人很重視守靈,This family takes the wake seriously,claim short label; evidence E12 花圈; issue 機
 CLM_D01_12A_SHORT,這家人很重視守靈,They take the wake seriously,"short label for the chain and Public Record, en max 28 characters; full label: CLM_D01_12A"
 CLM_D01_12A_LINE,大門掛著工整的黑紗花圈，連門環都纏著黑紗——海德家樣樣照老規矩辦喪事、這麼重視守靈，熄燈三分鐘怎麼可能只是小事？,"The whole house keeps mourning by the book, down to black crape on the door knocker. This family takes its wake seriously. So three minutes of darkness is no small matter.",claim spoken line (Sherefox); evidence E12 花圈; issue 機
@@ -94,7 +94,7 @@ CLM_D01_P1A_SHORT,他還在這棟屋子裡,He is still in this house,"short labe
 CLM_D01_P1A_LINE,（把通靈板輕放上靈柩旁的小桌）守靈還沒結束，海德先生此刻仍待在這棟屋子裡。塞德里克先生，趁現在，你不想對叔叔說點什麼嗎？,"(Sets the talking board on the little table by the coffin) The wake isn't over. Mr Hyde is still in this house. Mr Cedric, is there anything you'd like to say to him?",claim spoken line (Sherefox); evidence C_D01_P1 通靈板; issue 機
 CLM_D01_P1B,他知道是誰,He knows who did it,claim short label; evidence C_D01_P1 通靈板; issue 動
 CLM_D01_P1B_SHORT,他知道是誰,He knows who did it,"short label for the chain and Public Record, en max 28 characters; full label: CLM_D01_P1B"
-CLM_D01_P1B_LINE,（指示板緩緩滑向「YES」）哎呀，海德先生回應囉——他說他知道是誰。,"(The planchette slides slowly to ""YES"") ...Look. He says he knows who did it.",claim spoken line (Sherefox); evidence C_D01_P1 通靈板; issue 動
+CLM_D01_P1B_LINE,（指示板緩緩滑向「YES」）哎呀，海德先生回應囉——他說他知道是誰。,"(The planchette slides slowly to ""YES"") Oh my, Mr Hyde has answered. He says he knows who it is.",claim spoken line (Sherefox); evidence C_D01_P1 通靈板; issue 動
 CARD_D01_L1,整晚守在靈柩旁,I stayed by the coffin all night,opponent card short label (his chain)
 CARD_D01_L1_SHORT,整晚守在靈柩旁,By the coffin all night,"short label for the chain and Public Record, en max 28 characters; full label: CARD_D01_L1"
 CARD_D01_L2,鎖匠修鎖時動了手腳,The locksmith rigged the lock,opponent card short label (his chain)
@@ -142,10 +142,10 @@ E_D01_07_DESC,在廚房爐子後方拾獲的男用手帕。布料帶著明顯機
 E_D01_08_NAME,賭場的催款信,Gaming club's demand letter,evidence name; grade 關鍵; found at 臥室 HS23
 E_D01_08_DESC,梅費爾俱樂部寄給塞德里克的催款信，要求本月底前清償四百鎊欠款。落款日期正是海德先生過世當天。,"The Mayfair Club to Mr Cedric: four hundred pounds owing, to be settled by the end of this month. Dated the day Mr Hyde died.",evidence description (evidence list)
 E_D01_09_NAME,髮辮胸針（小）,Hair brooch (small),evidence name; grade 一般; found at 閣樓・艾琳的房間 HS20
-E_D01_09_DESC,收在艾琳房裡抽屜中的哀悼胸針。款式與海德太太胸前佩戴的那枚一模一樣，僅尺寸小了一號，背面刻有「給 E.」。,"A mourning brooch from Irene's drawer, identical to Mrs Hyde's but a size smaller. Engraved on the back: ""For E.""",evidence description (evidence list)
+E_D01_09_DESC,收在艾琳房裡抽屜中的哀悼胸針。款式與海德太太胸前佩戴的那枚一模一樣，僅尺寸小了一號，背面刻有「給 E.」。,"A mourning brooch from Eileen's drawer, identical to Mrs Hyde's but a size smaller. Engraved on the back: ""For E.""",evidence description (evidence list)
 E_D01_10_NAME,書房的吸墨紙,Study blotter,evidence name; grade 關鍵; found at 書房 HS11
 E_D01_10_DESC,書房吸墨紙留有附錄反字，可讀出「……將遺產之半數，贈予……」，後頭的名字被墨漬糊得看不清。,"Bears the codicil in mirror writing: ""...half of my estate I bequeath to..."" The name is lost in a smudge of ink.",evidence description (evidence list)
-E_D01_11_NAME,艾琳的證詞,Irene's statement,evidence name; grade 一般; found at 靈堂 HS02
+E_D01_11_NAME,艾琳的證詞,Eileen's statement,evidence name; grade 一般; found at 靈堂 HS02
 E_D01_11_DESC,「早在燈滅之前，少爺坐的椅子就空著了。等燈重新亮起時，他正站在走廊口，黑手套指尖亮亮的，看起來像沾了灰。」,"""Before the lights went out, Master Cedric's chair was already empty. When they came back, he was standing at the end of the corridor. His gloves are black to begin with, but the fingertips were shiny, like they'd got dust on them.""",evidence description (evidence list)
 E_D01_12_NAME,黑紗花圈,Black crape wreath,evidence name; grade 一般; found at 靈堂 HS06
 E_D01_12_DESC,掛在宅邸大門內側的黑紗花圈，緞帶與黑紗綁得十分工整。,"The black crape wreath on the inside of the front door, tied with meticulous care.",evidence description (evidence list); decoy: of no use
@@ -160,14 +160,14 @@ PN_D01_2_TEXT,明明已是大白天，塞德里克臥室的床頭燈卻依然亮
 PN_D01_3_NAME,別過臉的遺體照,Face turned from the photograph,人物 title; found at 靈堂 HS04 遺體照＋HS05 海德太太
 PN_D01_3_TEXT,靈堂遺體照裡，塞德里克站在最邊緣的位置，臉轉向一側。據海德太太所說，老爺過世那晚不斷喊著塞德里克的名字，但他並沒有回來。,"In the memorial photograph, Mr Cedric stands at the very edge, face turned away. Mrs Hyde says: the night her husband died, he kept calling Mr Cedric's name, and he never came.",人物 text (notes page); complete only after both HS_D01_04 and HS_D01_05
 PN_D01_4_NAME,不肯進書房的少爺,He won't enter the study,人物 title; found at 書房 HS13 書房門口（艾琳）
-PN_D01_4_TEXT,艾琳透露，前天下午她收拾書房時，少爺只站在門口不肯踏進去，吩咐她把鏡子黑布再拉緊些，嫌「看著礙眼」，一直等到她整理完才離開。,"Irene says: when she tidied the study the afternoon before yesterday, Master Cedric stood in the doorway and wouldn't come in. He told her to pull the mirror's black cloth tighter, saying it was ""an eyesore"".",人物 text (notes page)
+PN_D01_4_TEXT,艾琳透露，前天下午她收拾書房時，少爺只站在門口不肯踏進去，吩咐她把鏡子黑布再拉緊些，嫌「看著礙眼」，一直等到她整理完才離開。,"Eileen says: when she tidied the study the afternoon before yesterday, Master Cedric stood in the doorway and wouldn't come in. He told her to pull the mirror's black cloth tighter, saying it was ""an eyesore"", and he left only when she had finished.",人物 text (notes page)
 APR_D01_01_RESULT,筒鎖完好無損、由原本的鑰匙開啟、鎖芯內部沒有油,Lock intact; opened with its own key; no oil inside,appraisal result note added to E01 黃銅文件筒
 APR_D01_02_RESULT,座鐘在熄燈當下受到震動，這才重新開始走動,Jolted back into motion when the lights went out,appraisal result note added to E02 書房的座鐘
 APR_D01_04_RESULT,煤氣總閥閥輪沾附的灰，實為書房壁爐的舊煙灰,The valve bears soot from the study fireplace,appraisal result note added to E04 煤氣總閥
 SCENE_D01_PARLOR,靈堂,Parlour,investigation location name
 HS_D01_01_NAME,靈柩與座椅,Coffin and chairs,hotspot name; yields 案件筆記
 HS_D01_01_DESC,靈柩兩側整齊擺著六張守靈椅。其餘五張椅子旁的白蠟燭都仍燃著火光，唯獨最靠走廊那張椅子的椅墊尚留著坐過的微凹，身旁小桌放了杯未喝完的白蘭地，桌角的小燭台卻空著。,"Six chairs line the coffin, three to a side. The one nearest the corridor still has a slight dent in its cushion. On the little table beside it sits an unfinished glass of brandy, but the small candlestick on the table's corner is empty. By the other five chairs, the white candles are still burning.",hotspot description shown when inspected
-HS_D01_02_NAME,艾琳,Irene,hotspot name; yields E_D01_11 艾琳的證詞
+HS_D01_02_NAME,艾琳,Eileen,hotspot name; yields E_D01_11 艾琳的證詞
 HS_D01_02_DESC,年輕女僕艾琳緊抱托盤，雙手仍微微發抖。「早在燈滅之前，塞德里克少爺坐的椅子就空著了。等燈重新亮起時，他正站在走廊口……少爺戴著黑手套，手套原本是全黑的，可指尖亮亮的，看起來像沾了灰。」,"The young maid clutches a tray, her hands still trembling. ""Before the lights went out, Master Cedric's chair was already empty. When they came back, he was standing at the end of the corridor. His gloves are black to begin with, but the fingertips were shiny, like they'd got dust on them.""",hotspot description shown when inspected
 HS_D01_03_NAME,塞德里克,Mr Cedric,hotspot name; yields PN_D01_1 護身符
 HS_D01_03_DESC,塞德里克背對靈柩站在窗邊，客氣卻帶點輕慢地對海德太太開口：「嬸嬸，屋裡這些守靈規矩，都是鄉下人的迷信。」近看之下，他的懷錶鏈上掛著三樣小墜子：一個小馬蹄鐵、一顆藍色玻璃眼珠，還有一枚聖克里斯多福徽章。,"Mr Cedric stands by the window, his back to the coffin. Three little charms hang from his watch chain: a tiny horseshoe, a blue glass eye bead and a St Christopher medal. He says to Mrs Hyde, ""Aunt, these customs are nothing but bumpkin superstition.""",hotspot description shown when inspected
@@ -191,7 +191,7 @@ HS_D01_11_DESC,書桌上的吸墨紙印了幾行反字，得靠鏡子才讀得�
 HS_D01_12_NAME,壁爐的通風閥,Fireplace damper,hotspot name; yields 案件筆記
 HS_D01_12_DESC,書房這座壁爐顯然很久沒生火了，爐膛一片冰冷。通風閥拉桿上印著一道剛沾上去的新煙灰指印，試著一扳，拉桿卻整個卡死拉不動。,No fire has been lit here for a long time; the grate is stone cold. The damper lever bears a fresh sooty fingerprint. The lever is jammed and won't budge.,hotspot description shown when inspected
 HS_D01_13_NAME,書房門口,Study doorway,hotspot name; yields PN_D01_4 書房門口
-HS_D01_13_DESC,艾琳跟到書房門口，壓低聲音開口：「前天下午我在收拾書房，少爺只站在門邊不肯進來，吩咐我把鏡子上的黑布再拉緊一點，嫌『看著礙眼』，就這樣一直待到我整理完才走。」,"Irene has followed you and stands in the doorway, speaking softly. ""The afternoon before yesterday, I was tidying the study, and Master Cedric stood right here and wouldn't come in. He told me to pull the mirror's black cloth tighter. He said it was 'an eyesore'.""",hotspot description shown when inspected
+HS_D01_13_DESC,艾琳跟到書房門口，壓低聲音開口：「前天下午我在收拾書房，少爺只站在門邊不肯進來，吩咐我把鏡子上的黑布再拉緊一點，嫌『看著礙眼』，就這樣一直待到我整理完才走。」,"Eileen has followed you to the study door. She lowers her voice. ""The afternoon before yesterday, I was tidying the study, and Master Cedric stood in the doorway and wouldn't come in. He told me to pull the mirror's black cloth tighter, because it was 'an eyesore'. He stayed there until I'd finished, and then he left.""",hotspot description shown when inspected
 HS_D01_14_NAME,書房書桌抽屜,Study desk drawer,hotspot name; yields 案件筆記
 HS_D01_14_DESC,書桌右側抽屜沒上鎖，裡面放著一只空的小絨布袋，袋口留下的形狀看得出曾放過一把小鑰匙。,"The right-hand drawer is unlocked. Inside is a small empty velvet pouch, its mouth shaped as though it once held a little key.",hotspot description shown when inspected
 SCENE_D01_BASEMENT,地下室（含廚房）,Basement (and kitchen),investigation location name
@@ -206,7 +206,7 @@ HS_D01_18_DESC,廚娘瑪莎低著頭，手裡的抹布反覆擦著同一個盤�
 SCENE_D01_ATTIC,閣樓（含傭人房）,Attic (and servants' rooms),investigation location name
 HS_D01_19_NAME,舊玩具箱,Old toy chest,hotspot name; yields C_D01_P1 通靈板
 HS_D01_19_DESC,打開閣樓的舊玩具箱，裡頭收著陀螺與褪色布偶。翻到最底層，壓著一塊木製靈應盤，盤面字母排成半圓，附有一片心形指示板。外盒蓋上寫著「1859，給親愛的瑪格麗特」——那正是海德太太的名字。,"Inside are spinning tops and faded rag dolls. At the very bottom lies a wooden talking board, its letters set in a half circle, with a heart-shaped planchette. The lid reads ""1859, for dearest Margaret"": Mrs Hyde's name.",hotspot description shown when inspected
-HS_D01_20_NAME,艾琳的房間・抽屜,Irene's room: drawer,hotspot name; yields E_D01_09 髮辮胸針（小）
+HS_D01_20_NAME,艾琳的房間・抽屜,Eileen's room: drawer,hotspot name; yields E_D01_09 髮辮胸針（小）
 HS_D01_20_DESC,艾琳房裡抽屜收著一枚用手帕包好的小胸針。玻璃框內編著一束灰褐色頭髮，款式與海德太太胸前那枚一模一樣，只是尺寸小一號，背面刻著「給 E.」。,"Wrapped in a handkerchief in the drawer is a small brooch, a lock of greyish-brown hair woven under its glass. It is identical to the one Mrs Hyde wears, only a size smaller. Engraved on the back: ""For E.""",hotspot description shown when inspected
 HS_D01_21_NAME,窗台的鹽與迷迭香,Salt and rosemary on the sills,hotspot name; yields 案件筆記
 HS_D01_21_DESC,閣樓每扇窗台上都撒了小撮鹽巴，一旁還擺著幾枝迷迭香。,Every windowsill has a small pinch of salt scattered on it and a sprig of rosemary laid there.,hotspot description shown when inspected
@@ -221,4 +221,4 @@ SCENE_D01_HALL,門廳,Entrance Hall,investigation location name
 HS_D01_25_NAME,警督保管的箱子,The Inspector's box,hotspot name; yields E_D01_05 萬用鑰匙圈、E_D01_06 布里格斯的工作單
 HS_D01_25_DESC,門廳木箱裡收著布里格斯的隨身物品，由警督暫時保管：一圈萬用鑰匙，每一把都明顯上過油，還有一張字跡工整的工作單。,"The Inspector has packed Briggs's belongings into a wooden box: a ring of skeleton keys, every one gleaming with oil, and a work order in a neat hand.",hotspot description shown when inspected
 HS_D01_26_NAME,布里格斯,Briggs,hotspot name; yields 案件筆記
-HS_D01_26_DESC,布里格斯坐在門廳長椅上，一旁站著警員看守。「我向老天發誓，我半根手指都沒碰過那份附錄！至於昨晚的事……我是真的不能講，說了會害到人啊！」,"Briggs sits on the bench in the entrance hall, a constable watching him. ""I swear I never touched that codicil. Last night I... last night I come on a private matter. I can't say what. If I did, someone'd get hurt.""",hotspot description shown when inspected
+HS_D01_26_DESC,布里格斯坐在門廳長椅上，一旁站著警員看守。「我向老天發誓，我半根手指都沒碰過那份附錄！至於昨晚的事……我是真的不能講，說了會害到人啊！」,"Briggs sits on the bench in the entrance hall, a constable watching him. ""As heaven's my witness, I never laid a finger on that codicil! But last night... I can't tell you about that, truly I can't. If I did, someone'd get hurt!""",hotspot description shown when inspected

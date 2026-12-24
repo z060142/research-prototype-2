@@ -17,9 +17,9 @@ All files are UTF-8 (CSV files have a BOM).
 
 | File | Rows | Content |
 | --- | ---: | :--- |
-| script_d01.csv | 354 | ID, speaker_zh, speaker_en, zh-TW, en, note. Spoken lines and system lines |
+| script_d01.csv | 355 | ID, speaker_zh, speaker_en, zh-TW, en, note. Spoken lines and system lines |
 | evidence_d01.csv | 223 | ID, zh-TW, en, note. Labels and texts shown on cards, chains and lists |
-| strings_d01.json | 577 | `{ID: {"zh-TW", "en"}}`, merge of the two CSVs above |
+| strings_d01.json | 578 | `{ID: {"zh-TW", "en"}}`, merge of the two CSVs above |
 | ui_strings_d01.csv | — | written by Sherefox遊戲企劃, not part of this build; not merged into strings_d01.json |
 
 ## ID scheme
@@ -93,8 +93,8 @@ Every CSV row equals its strings_d01.json entry (534 of 534). Every ID appears i
 * SCR_D01_S09_L004 en: "Mr Hyde was arrested" is now "Cedric Hyde was arrested" (Mr Hyde is the deceased). No other en string calls Cedric "Mr Hyde".
 * English consistency pass, from the production review:
   * SYS_D01_LASTCARD_REMOVE no longer depends on singular or plural.
-  * Irene's statement now reads the same in HS_D01_02_DESC and E_D01_11_DESC.
-  * Each speaker calls Cedric the same way throughout: Irene "Master Cedric"; narration, notes, Arthur and Sherefox "Mr Cedric"; Mrs Hyde "Cedric"; newspaper and case notes "Cedric Hyde".
+  * Eileen's statement now reads the same in HS_D01_02_DESC and E_D01_11_DESC.
+  * Each speaker calls Cedric the same way throughout: Eileen "Master Cedric"; narration, notes, Arthur and Sherefox "Mr Cedric"; Mrs Hyde "Cedric"; newspaper and case notes "Cedric Hyde".
   * "kitchen stove" everywhere.
   * 撬痕 is "mark of forcing" in both APR_D01_01_LINE and CLM_D01_01A_LINE.
   * HS_D01_14 and HS_D01_23 are now 書房書桌抽屜 / 臥室書桌抽屜 ("Study desk drawer" / "Bedroom desk drawer"), in the chapter as well.
