@@ -1,5 +1,5 @@
 ﻿scene,condition,line,speaker,zh-TW,existing_id,left,center,right,cedric_face,light,fx,line_condition
-act1_open,第二幕（機會）開始時必演,1,,第二幕　指認,,Sherefox,,塞德里克,鎮定,,card,
+act1_open,第二幕（機會）開始時必演,1,,第 2 段　指認,,Sherefox,,塞德里克,鎮定,,card,
 act1_open,,2,塞德里克,（環視眾人）各位昨晚都在這裡。我就坐在那張椅子上陪著叔叔，燈滅的時候是，燈亮的時候也是。,,Sherefox,,塞德里克,鎮定,spot_r,,
 act1_open,,3,巴斯克維爾,沒錯！本警督趕到的時候，他就好端端坐在那裡！這就叫鐵證！,,Sherefox,巴斯克維爾,塞德里克,鎮定,,,
 act1_open,,4,Sherefox,警督，您趕到的時候，燈早就亮了吧？,,Sherefox,巴斯克維爾,塞德里克,鎮定,,,

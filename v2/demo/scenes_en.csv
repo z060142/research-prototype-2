@@ -24,7 +24,7 @@ entry_lose,2,海德太太,警督，就當作是我的請求。只要一會兒就
 entry_lose,3,巴斯克維爾,……看在夫人的面子上！本警督只給妳一點點時間，說不出名堂就閉嘴！,"...For Madam's sake, then! You get a very little time, and if nothing comes of it, not another word!"
 entry_lose,4,塞德里克,嬸嬸的心意，我當然奉陪。,"If it is my aunt's wish, then of course I am at your disposal."
 entry_lose,5,巴斯克維爾,第一件！那個筒子是怎麼打開的！快說！,First matter! How was that tube opened! Quickly now!
-method_open,1,,第一幕　翻案,Act I: Clearing His Name
+method_open,1,,第 1 段　翻案,Part 1: Clearing the Locksmith
 method_open,2,塞德里克,事情很單純。鎖匠下午單獨碰過那個筒子，到了晚上，筒子就空了。還需要別的解釋嗎？,"It is quite simple. The locksmith was alone with the tube in the afternoon, and by nightfall it was empty. Does that really call for any other explanation?"
 method_open,3,巴斯克維爾,聽見沒有！跟本警督想的一模一樣！,You hear that! Exactly what this Inspector was thinking!
 method_open,4,亞瑟,（低聲）這才是最讓人擔心的地方。,(Quietly) That's the part that worries me most.
@@ -64,7 +64,7 @@ method_lose,2,布里格斯,（低下頭）……果然，沒有人會相信我�
 method_lose,3,海德太太,警督，偵探小姐還沒有說完。,"Inspector, the detective has not finished."
 method_lose,4,塞德里克,嬸嬸，您太累了。這種事交給警督就好。,"You are worn out, Aunt. Leave this sort of thing to the Inspector."
 method_lose,5,巴斯克維爾,本警督說過要一件一件談，就會談完！下一件！燈滅的時候，誰有機會下手！,"This Inspector said one matter at a time, and that's how it'll be done! Next matter! When the lights went out, who had the chance to do it!"
-act1_open,1,,第二幕　指認,Act II: Pointing the Finger
+act1_open,1,,第 2 段　指認,Part 2: Naming the Culprit
 act1_open,2,塞德里克,（環視眾人）各位昨晚都在這裡。我就坐在那張椅子上陪著叔叔，燈滅的時候是，燈亮的時候也是。,"(Looks around the room) You were all here last night. I sat in that very chair at my uncle's side, when the lights went out and when they came back."
 act1_open,3,巴斯克維爾,沒錯！本警督趕到的時候，他就好端端坐在那裡！這就叫鐵證！,"Quite right! When this Inspector arrived, there he was, sitting in it! That's what I call cast-iron proof!"
 act1_open,4,Sherefox,警督，您趕到的時候，燈早就亮了吧？,"Inspector, by the time you arrived, hadn't the lights been back on for ages?"
@@ -138,7 +138,7 @@ act1_cut_12A,2,海德太太,不可以。自己那盞，整夜都要自己顧著�
 act1_cut_12A,3,Sherefox,那就怪了。靠走廊那盞，怎麼會是空的呢？,"That's odd, then. Why is the one by the corridor empty?"
 act1_cut_12A,5,海德太太,添蠟燭？你自己那盞，到現在都還是空的。,Replace a candle? Your own is still empty now.
 act1_cut_12A,6,亞瑟,（低聲）我收回之前的話。那個花圈，跟案子還真有關係。,(Quietly) I take back what I said. That wreath has something to do with the case after all.
-final_open,1,,決勝　定罪,Final Stage: The Verdict
+final_open,1,,決勝　定罪,Final: Proving It
 final_open,2,巴斯克維爾,囚車隨時會到！這是最後一件了，桌上的東西全部都可以用！,"The police van will be here any moment! This is the last matter, so anything on the table is fair game!"
 final_open,3,亞瑟,（把包裡剩下的東西全擺上桌）都在這裡了。接下來就看妳的了。,(Sets out everything left in the bag) That's all of it. The rest is up to you.
 final_open,4,海德太太,塞德里克。你剛才說，打得開那個筒子的，就只有你叔叔。,Cedric. You said just now that only your uncle could have opened that tube.

@@ -1,5 +1,5 @@
 ﻿scene,condition,line,speaker,zh-TW,existing_id,left,center,right,cedric_face,light,fx,line_condition
-method_open,第一幕（手法）開始時必演，接在 entry_win 或 entry_lose 之後,1,,第一幕　翻案,,Sherefox,,塞德里克,鎮定,,card,
+method_open,第一幕（手法）開始時必演，接在 entry_win 或 entry_lose 之後,1,,第 1 段　翻案,,Sherefox,,塞德里克,鎮定,,card,
 method_open,,2,塞德里克,事情很單純。鎖匠下午單獨碰過那個筒子，到了晚上，筒子就空了。還需要別的解釋嗎？,,Sherefox,,塞德里克,鎮定,spot_r,,
 method_open,,3,巴斯克維爾,聽見沒有！跟本警督想的一模一樣！,,Sherefox,巴斯克維爾,塞德里克,鎮定,,,
 method_open,,4,亞瑟,（低聲）這才是最讓人擔心的地方。,,Sherefox,亞瑟,塞德里克,鎮定,,,
