@@ -1618,17 +1618,17 @@
     ],
     "recalled": null,
     "player": {
-     "action": "打迷糊仗",
-     "evidence": null,
-     "claim": null,
+     "action": "議論",
+     "evidence": "E07",
+     "claim": "07A",
      "target": null,
      "cover": false
     },
     "opponent": {
-     "action": "周旋",
+     "action": "反駁",
      "card": null
     },
-    "source": null,
+    "source": "table",
     "noted": null,
     "player_chain": [],
     "opp_chain": [],
@@ -1647,12 +1647,12 @@
     "stage_links": 0,
     "final_links": null,
     "thesis": "unsaid",
-    "player_hp": 137.0,
+    "player_hp": 140,
     "opp_hp": 230,
     "psy": {
-     "P": 0.0,
-     "G": 10.0,
-     "A": 25.0
+     "P": 0,
+     "G": 10,
+     "A": 10
     },
     "opp_off_guard": false,
     "player_off_balance": false,
@@ -1673,9 +1673,9 @@
     ],
     "recalled": null,
     "player": {
-     "action": "打迷糊仗",
-     "evidence": null,
-     "claim": null,
+     "action": "議論",
+     "evidence": "E01",
+     "claim": "01A",
      "target": null,
      "cover": false
     },
@@ -1683,7 +1683,7 @@
      "action": "反駁",
      "card": null
     },
-    "source": null,
+    "source": "table",
     "noted": null,
     "player_chain": [],
     "opp_chain": [],
@@ -1702,12 +1702,12 @@
     "stage_links": 0,
     "final_links": null,
     "thesis": "unsaid",
-    "player_hp": 134.0,
-    "opp_hp": 225.0,
+    "player_hp": 140,
+    "opp_hp": 230,
     "psy": {
-     "P": 8.0,
+     "P": 0.0,
      "G": 9.0,
-     "A": 33.0
+     "A": 6.0
     },
     "opp_off_guard": false,
     "player_off_balance": false,
@@ -1729,8 +1729,8 @@
     "recalled": null,
     "player": {
      "action": "議論",
-     "evidence": null,
-     "claim": "W1A",
+     "evidence": "E06",
+     "claim": "06A",
      "target": null,
      "cover": false
     },
@@ -1741,7 +1741,7 @@
     "source": "table",
     "noted": null,
     "player_chain": [
-     "W1A"
+     "06A"
     ],
     "opp_chain": [
      "L2"
@@ -1760,12 +1760,12 @@
     "stage_links": 1,
     "final_links": null,
     "thesis": "on",
-    "player_hp": 118.0,
-    "opp_hp": 213.0,
+    "player_hp": 124.0,
+    "opp_hp": 218.0,
     "psy": {
      "P": 0.0,
      "G": 8.0,
-     "A": 21.0
+     "A": 0.0
     },
     "opp_off_guard": false,
     "player_off_balance": false,
@@ -1786,8 +1786,8 @@
     "recalled": null,
     "player": {
      "action": "議論",
-     "evidence": "E11",
-     "claim": "11A",
+     "evidence": "E03",
+     "claim": "03A",
      "target": null,
      "cover": false
     },
@@ -1798,8 +1798,8 @@
     "source": "table",
     "noted": null,
     "player_chain": [
-     "W1A",
-     "11A"
+     "06A",
+     "03A"
     ],
     "opp_chain": [
      "L2",
@@ -1818,12 +1818,12 @@
     "stage_links": 1,
     "final_links": null,
     "thesis": "unsaid",
-    "player_hp": 98.0,
-    "opp_hp": 198.0,
+    "player_hp": 104.0,
+    "opp_hp": 203.0,
     "psy": {
      "P": 0.0,
      "G": 7.0,
-     "A": 9.0
+     "A": 0.0
     },
     "opp_off_guard": false,
     "player_off_balance": false,
@@ -1843,21 +1843,21 @@
     ],
     "recalled": null,
     "player": {
-     "action": "打迷糊仗",
-     "evidence": null,
-     "claim": null,
-     "target": null,
+     "action": "拆台",
+     "evidence": "E01",
+     "claim": "01A",
+     "target": "L2",
      "cover": false
     },
     "opponent": {
      "action": "反駁",
      "card": null
     },
-    "source": null,
+    "source": "blocked_past",
     "noted": null,
     "player_chain": [
-     "W1A",
-     "11A"
+     "06A",
+     "03A"
     ],
     "opp_chain": [
      "L2",
@@ -1876,16 +1876,16 @@
     "stage_links": 1,
     "final_links": null,
     "thesis": "unsaid",
-    "player_hp": 98.0,
-    "opp_hp": 193.0,
+    "player_hp": 104.0,
+    "opp_hp": 203.0,
     "psy": {
-     "P": 8.0,
+     "P": 0.0,
      "G": 6.0,
-     "A": 17.0
+     "A": 0.0
     },
-    "opp_off_guard": true,
+    "opp_off_guard": false,
     "player_off_balance": false,
-    "momentum": 1,
+    "momentum": 0,
     "stage_result": null,
     "stages_won": 0,
     "outcome": null
@@ -1901,21 +1901,21 @@
     ],
     "recalled": null,
     "player": {
-     "action": "打迷糊仗",
-     "evidence": null,
-     "claim": null,
-     "target": null,
+     "action": "拆台",
+     "evidence": "E01",
+     "claim": "01A",
+     "target": "L2",
      "cover": false
     },
     "opponent": {
      "action": "立論",
      "card": "L1"
     },
-    "source": null,
+    "source": "blocked_past",
     "noted": null,
     "player_chain": [
-     "W1A",
-     "11A"
+     "06A",
+     "03A"
     ],
     "opp_chain": [
      "L2",
@@ -1934,12 +1934,12 @@
     "stage_links": 1,
     "final_links": null,
     "thesis": "on",
-    "player_hp": 71.0,
-    "opp_hp": 193.0,
+    "player_hp": 80.0,
+    "opp_hp": 203.0,
     "psy": {
      "P": 0.0,
      "G": 5.0,
-     "A": 20.0
+     "A": 0.0
     },
     "opp_off_guard": false,
     "player_off_balance": false,
@@ -1965,22 +1965,21 @@
     ],
     "recalled": null,
     "player": {
-     "action": "議論",
-     "evidence": "E01",
-     "claim": "01A",
-     "target": null,
+     "action": "截斷",
+     "evidence": "E10",
+     "claim": "10B",
+     "target": "L5",
      "cover": false
     },
     "opponent": {
-     "action": "周旋",
-     "card": null
+     "action": "立論",
+     "card": "L5"
     },
     "source": "table",
     "noted": null,
     "player_chain": [
-     "W1A",
-     "11A",
-     "01A"
+     "06A",
+     "03A"
     ],
     "opp_chain": [
      "L2",
@@ -1990,23 +1989,23 @@
     "opp_hand": [
      "L3",
      "L4",
-     "L5",
      "F1",
      "F3",
      "U1",
-     "U2"
+     "U2",
+     "L5'"
     ],
-    "stage_links": 1,
-    "final_links": 1,
-    "thesis": "unsaid",
-    "player_hp": 71.0,
-    "opp_hp": 180.0,
+    "stage_links": 0,
+    "final_links": 0,
+    "thesis": "down",
+    "player_hp": 80.0,
+    "opp_hp": 183.0,
     "psy": {
-     "P": 0.0,
-     "G": 4.0,
-     "A": 16.0
+     "P": 20.0,
+     "G": 14.0,
+     "A": 0.0
     },
-    "opp_off_guard": false,
+    "opp_off_guard": true,
     "player_off_balance": false,
     "momentum": 1,
     "stage_result": null,
@@ -2031,8 +2030,8 @@
     "recalled": null,
     "player": {
      "action": "議論",
-     "evidence": "E04",
-     "claim": "04B",
+     "evidence": "E10",
+     "claim": "10A",
      "target": null,
      "cover": false
     },
@@ -2043,10 +2042,9 @@
     "source": "table",
     "noted": null,
     "player_chain": [
-     "W1A",
-     "11A",
-     "01A",
-     "04B"
+     "06A",
+     "03A",
+     "10A"
     ],
     "opp_chain": [
      "L2",
@@ -2056,21 +2054,21 @@
     "opp_hand": [
      "L3",
      "L4",
-     "L5",
      "F1",
      "F3",
      "U1",
-     "U2"
+     "U2",
+     "L5'"
     ],
-    "stage_links": 2,
-    "final_links": 2,
-    "thesis": "unsaid",
-    "player_hp": 71.0,
-    "opp_hp": 161.9,
+    "stage_links": 1,
+    "final_links": 1,
+    "thesis": "down",
+    "player_hp": 80.0,
+    "opp_hp": 163.25,
     "psy": {
-     "P": 0.0,
-     "G": 3.0,
-     "A": 12.0
+     "P": 17.0,
+     "G": 13.0,
+     "A": 0.0
     },
     "opp_off_guard": false,
     "player_off_balance": false,
@@ -2097,46 +2095,45 @@
     "recalled": null,
     "player": {
      "action": "議論",
-     "evidence": "E05",
-     "claim": "05A",
+     "evidence": "E03",
+     "claim": "03B",
      "target": null,
      "cover": false
     },
     "opponent": {
      "action": "立論",
-     "card": "L3"
+     "card": "F3"
     },
     "source": "table",
     "noted": null,
     "player_chain": [
-     "W1A",
-     "11A",
-     "01A",
-     "04B",
-     "05A"
+     "06A",
+     "03A",
+     "10A",
+     "03B"
     ],
     "opp_chain": [
      "L2",
      "F2",
      "L1",
-     "L3"
+     "F3"
     ],
     "opp_hand": [
+     "L3",
      "L4",
-     "L5",
      "F1",
-     "F3",
      "U1",
-     "U2"
+     "U2",
+     "L5'"
     ],
-    "stage_links": 3,
-    "final_links": 3,
-    "thesis": "unsaid",
-    "player_hp": 43.0,
-    "opp_hp": 133.1,
+    "stage_links": 2,
+    "final_links": 2,
+    "thesis": "down",
+    "player_hp": 64.0,
+    "opp_hp": 138.05,
     "psy": {
-     "P": 0.0,
-     "G": 2.0,
+     "P": 16.0,
+     "G": 12.0,
      "A": 0.0
     },
     "opp_off_guard": false,
@@ -2163,48 +2160,46 @@
     ],
     "recalled": null,
     "player": {
-     "action": "打迷糊仗",
-     "evidence": null,
-     "claim": null,
-     "target": null,
+     "action": "截斷",
+     "evidence": "E08",
+     "claim": "08A",
+     "target": "L3",
      "cover": false
     },
     "opponent": {
-     "action": "反駁",
-     "card": null
+     "action": "強辯",
+     "card": "L3"
     },
-    "source": null,
+    "source": "table",
     "noted": null,
     "player_chain": [
-     "W1A",
-     "11A",
-     "01A",
-     "04B",
-     "05A"
+     "06A",
+     "03A",
+     "10A",
+     "03B"
     ],
     "opp_chain": [
      "L2",
      "F2",
      "L1",
-     "L3"
+     "F3"
     ],
     "opp_hand": [
      "L4",
-     "L5",
      "F1",
-     "F3",
      "U1",
-     "U2"
+     "U2",
+     "L5'"
     ],
-    "stage_links": 3,
-    "final_links": 3,
-    "thesis": "unsaid",
-    "player_hp": 43.0,
-    "opp_hp": 128.1,
+    "stage_links": 2,
+    "final_links": 2,
+    "thesis": "down",
+    "player_hp": 64.0,
+    "opp_hp": 108.05,
     "psy": {
-     "P": 8.0,
-     "G": 1.0,
-     "A": 12.0
+     "P": 33.0,
+     "G": 21.0,
+     "A": 0.0
     },
     "opp_off_guard": true,
     "player_off_balance": false,
@@ -2230,51 +2225,47 @@
     ],
     "recalled": null,
     "player": {
-     "action": "議論",
+     "action": "截斷",
      "evidence": "E04",
-     "claim": "04A",
-     "target": null,
+     "claim": "04B",
+     "target": "L4",
      "cover": false
     },
     "opponent": {
-     "action": "周旋",
-     "card": null
+     "action": "強辯",
+     "card": "L4"
     },
     "source": "table",
     "noted": null,
     "player_chain": [
-     "W1A",
-     "11A",
-     "01A",
-     "04B",
-     "05A",
-     "04A"
+     "06A",
+     "03A",
+     "10A",
+     "03B"
     ],
     "opp_chain": [
      "L2",
      "F2",
      "L1",
-     "L3"
+     "F3"
     ],
     "opp_hand": [
-     "L4",
-     "L5",
      "F1",
-     "F3",
      "U1",
-     "U2"
+     "U2",
+     "L5'"
     ],
-    "stage_links": 4,
-    "final_links": 4,
-    "thesis": "unsaid",
-    "player_hp": 43.0,
-    "opp_hp": 94.1,
+    "stage_links": 2,
+    "final_links": 2,
+    "thesis": "down",
+    "player_hp": 64.0,
+    "opp_hp": 78.05,
     "psy": {
-     "P": 5.0,
-     "G": 0.0,
-     "A": 8.0
+     "P": 40.0,
+     "G": 30.0,
+     "A": 0.0
     },
-    "opp_off_guard": false,
+    "opp_off_guard": true,
     "player_off_balance": false,
     "momentum": 3,
     "stage_result": null,
@@ -2299,48 +2290,45 @@
     "recalled": null,
     "player": {
      "action": "議論",
-     "evidence": "E03",
-     "claim": "03A",
+     "evidence": "E11",
+     "claim": "11A",
      "target": null,
      "cover": false
     },
     "opponent": {
-     "action": "強辯",
-     "card": "F3"
+     "action": "周旋",
+     "card": null
     },
     "source": "table",
     "noted": null,
     "player_chain": [
-     "W1A",
-     "11A",
-     "01A",
-     "04B",
-     "05A",
-     "04A",
-     "03A"
+     "06A",
+     "03A",
+     "10A",
+     "03B",
+     "11A"
     ],
     "opp_chain": [
      "L2",
      "F2",
      "L1",
-     "L3",
      "F3"
     ],
     "opp_hand": [
-     "L4",
-     "L5",
      "F1",
      "U1",
-     "U2"
+     "U2",
+     "L5'",
+     "L4"
     ],
-    "stage_links": 5,
-    "final_links": 5,
-    "thesis": "unsaid",
-    "player_hp": 3.0,
-    "opp_hp": 56.66,
+    "stage_links": 3,
+    "final_links": 3,
+    "thesis": "down",
+    "player_hp": 64.0,
+    "opp_hp": 36.25,
     "psy": {
-     "P": 0.0,
-     "G": 0.0,
+     "P": 37.0,
+     "G": 29.0,
      "A": 0.0
     },
     "opp_off_guard": false,
@@ -2367,10 +2355,10 @@
     ],
     "recalled": null,
     "player": {
-     "action": "截斷",
+     "action": "議論",
      "evidence": "E04",
-     "claim": "04B",
-     "target": "L4",
+     "claim": "04A",
+     "target": null,
      "cover": false
     },
     "opponent": {
@@ -2380,99 +2368,34 @@
     "source": "table",
     "noted": null,
     "player_chain": [
-     "W1A",
+     "06A",
+     "03A",
+     "10A",
+     "03B",
      "11A",
-     "01A",
-     "04B",
-     "05A",
-     "04A",
-     "03A"
+     "04A"
     ],
     "opp_chain": [
      "L2",
      "F2",
      "L1",
-     "L3",
-     "F3"
+     "F3",
+     "L4"
     ],
     "opp_hand": [
-     "L5",
-     "F1",
-     "U1",
-     "U2"
-    ],
-    "stage_links": 5,
-    "final_links": 5,
-    "thesis": "unsaid",
-    "player_hp": 3.0,
-    "opp_hp": 36.66,
-    "psy": {
-     "P": 10.0,
-     "G": 10.0,
-     "A": 0.0
-    },
-    "opp_off_guard": true,
-    "player_off_balance": false,
-    "momentum": 3,
-    "stage_result": null,
-    "stages_won": 0,
-    "outcome": null
-   },
-   {
-    "round": 14,
-    "stage": "動",
-    "stage_round": 8,
-    "table": [
-     "E01",
-     "E03",
-     "E04",
-     "E05",
-     "E06",
-     "E07",
-     "E08",
-     "E10",
-     "E11"
-    ],
-    "recalled": null,
-    "player": {
-     "action": "議論",
-     "evidence": "E11",
-     "claim": "11B",
-     "target": null,
-     "cover": false
-    },
-    "opponent": {
-     "action": "周旋",
-     "card": null
-    },
-    "source": "table",
-    "noted": null,
-    "player_chain": [
-     "W1A",
-     "11A",
-     "01A",
-     "04B",
-     "05A",
-     "04A",
-     "03A",
-     "11B"
-    ],
-    "opp_chain": [],
-    "opp_hand": [
-     "L5",
      "F1",
      "U1",
      "U2",
-     "L4"
+     "L5'"
     ],
-    "stage_links": 6,
-    "final_links": 6,
-    "thesis": "unsaid",
-    "player_hp": 3.0,
+    "stage_links": 4,
+    "final_links": 4,
+    "thesis": "down",
+    "player_hp": 48.0,
     "opp_hp": 1.0,
     "psy": {
-     "P": 7.0,
-     "G": 9.0,
+     "P": 24.0,
+     "G": 28.0,
      "A": 0.0
     },
     "opp_off_guard": false,
@@ -2487,15 +2410,15 @@
    "trigger": "zero",
    "last_card": "K1",
    "player": {
-    "action": "截斷",
-    "claim": "04B"
+    "action": "承受",
+    "claim": null
    }
   },
   "result": {
    "win": true,
    "grade": 4,
    "kind": "grind",
-   "rounds": 15
+   "rounds": 14
   }
  },
  {
@@ -3455,20 +3378,18 @@
     "recalled": null,
     "player": {
      "action": "議論",
-     "evidence": "E06",
-     "claim": "06A",
+     "evidence": "E05",
+     "claim": "05A",
      "target": null,
      "cover": false
     },
     "opponent": {
-     "action": "周旋",
+     "action": "反駁",
      "card": null
     },
     "source": "table",
     "noted": null,
-    "player_chain": [
-     "06A"
-    ],
+    "player_chain": [],
     "opp_chain": [],
     "opp_hand": [
      "L1",
@@ -3482,11 +3403,11 @@
      "U1",
      "U2"
     ],
-    "stage_links": 1,
+    "stage_links": 0,
     "final_links": null,
     "thesis": "unsaid",
     "player_hp": 140,
-    "opp_hp": 223.0,
+    "opp_hp": 230,
     "psy": {
      "P": 0,
      "G": 10,
@@ -3494,7 +3415,7 @@
     },
     "opp_off_guard": false,
     "player_off_balance": false,
-    "momentum": 1,
+    "momentum": 0,
     "stage_result": null,
     "stages_won": 0,
     "outcome": null
@@ -3511,47 +3432,46 @@
     ],
     "recalled": null,
     "player": {
-     "action": "打迷糊仗",
-     "evidence": null,
-     "claim": null,
+     "action": "議論",
+     "evidence": "E10",
+     "claim": "10A",
      "target": null,
      "cover": false
     },
     "opponent": {
-     "action": "周旋",
-     "card": null
+     "action": "立論",
+     "card": "F1"
     },
-    "source": null,
-    "noted": null,
-    "player_chain": [
-     "06A"
+    "source": "noted",
+    "noted": "10A",
+    "player_chain": [],
+    "opp_chain": [
+     "F1"
     ],
-    "opp_chain": [],
     "opp_hand": [
      "L1",
      "L2",
      "L3",
      "L4",
      "L5",
-     "F1",
      "F2",
      "F3",
      "U1",
      "U2"
     ],
-    "stage_links": 1,
+    "stage_links": 0,
     "final_links": null,
     "thesis": "unsaid",
-    "player_hp": 137.0,
-    "opp_hp": 225.0,
+    "player_hp": 124.0,
+    "opp_hp": 230,
     "psy": {
      "P": 0.0,
      "G": 9.0,
-     "A": 21.0
+     "A": 0.0
     },
     "opp_off_guard": false,
     "player_off_balance": false,
-    "momentum": 1,
+    "momentum": 0,
     "stage_result": null,
     "stages_won": 0,
     "outcome": null
@@ -3579,11 +3499,10 @@
      "card": "L2"
     },
     "source": null,
-    "noted": null,
-    "player_chain": [
-     "06A"
-    ],
+    "noted": "10A",
+    "player_chain": [],
     "opp_chain": [
+     "F1",
      "L2"
     ],
     "opp_hand": [
@@ -3591,21 +3510,20 @@
      "L3",
      "L4",
      "L5",
-     "F1",
      "F2",
      "F3",
      "U1",
      "U2"
     ],
-    "stage_links": 1,
+    "stage_links": 0,
     "final_links": null,
     "thesis": "on",
-    "player_hp": 118.0,
-    "opp_hp": 225.0,
+    "player_hp": 114.0,
+    "opp_hp": 230,
     "psy": {
      "P": 0.0,
      "G": 8.0,
-     "A": 24.0
+     "A": 7.0
     },
     "opp_off_guard": false,
     "player_off_balance": false,
@@ -3626,30 +3544,28 @@
     "recalled": null,
     "player": {
      "action": "拆台",
-     "evidence": "E06",
-     "claim": "06A",
+     "evidence": "E01",
+     "claim": "01A",
      "target": "L2",
      "cover": false
     },
     "opponent": {
-     "action": "立論",
-     "card": "F2"
+     "action": "周旋",
+     "card": null
     },
     "source": "blocked_past",
     "noted": null,
-    "player_chain": [
-     "06A"
-    ],
+    "player_chain": [],
     "opp_chain": [
-     "L2",
-     "F2"
+     "F1",
+     "L2"
     ],
     "opp_hand": [
      "L1",
      "L3",
      "L4",
      "L5",
-     "F1",
+     "F2",
      "F3",
      "U1",
      "U2"
@@ -3657,12 +3573,12 @@
     "stage_links": 0,
     "final_links": null,
     "thesis": "unsaid",
-    "player_hp": 98.0,
-    "opp_hp": 225.0,
+    "player_hp": 114.0,
+    "opp_hp": 230,
     "psy": {
      "P": 0.0,
      "G": 7.0,
-     "A": 12.0
+     "A": 3.0
     },
     "opp_off_guard": false,
     "player_off_balance": false,
@@ -3683,39 +3599,37 @@
     "recalled": null,
     "player": {
      "action": "拆台",
-     "evidence": "E06",
-     "claim": "06A",
+     "evidence": "E01",
+     "claim": "01A",
      "target": "L2",
      "cover": false
     },
     "opponent": {
-     "action": "強辯",
-     "card": "L1"
+     "action": "立論",
+     "card": "F2"
     },
     "source": "blocked_past",
     "noted": null,
-    "player_chain": [
-     "06A"
-    ],
+    "player_chain": [],
     "opp_chain": [
+     "F1",
      "L2",
-     "F2",
-     "L1"
+     "F2"
     ],
     "opp_hand": [
+     "L1",
      "L3",
      "L4",
      "L5",
-     "F1",
      "F3",
      "U1",
      "U2"
     ],
     "stage_links": 0,
     "final_links": null,
-    "thesis": "on",
-    "player_hp": 68.0,
-    "opp_hp": 225.0,
+    "thesis": "unsaid",
+    "player_hp": 90.0,
+    "opp_hp": 230,
     "psy": {
      "P": 0.0,
      "G": 6.0,
@@ -3747,32 +3661,30 @@
     },
     "opponent": {
      "action": "立論",
-     "card": "U1"
+     "card": "L1"
     },
     "source": "blocked_past",
     "noted": null,
-    "player_chain": [
-     "06A"
-    ],
+    "player_chain": [],
     "opp_chain": [
+     "F1",
      "L2",
      "F2",
-     "L1",
-     "U1"
+     "L1"
     ],
     "opp_hand": [
      "L3",
      "L4",
      "L5",
-     "F1",
      "F3",
+     "U1",
      "U2"
     ],
     "stage_links": 0,
     "final_links": null,
     "thesis": "on",
-    "player_hp": 68.0,
-    "opp_hp": 225.0,
+    "player_hp": 62.0,
+    "opp_hp": 230,
     "psy": {
      "P": 0.0,
      "G": 5.0,
@@ -3800,47 +3712,49 @@
      "E10",
      "E11"
     ],
-    "recalled": null,
+    "recalled": "10A",
     "player": {
-     "action": "拆台",
-     "evidence": "E03",
-     "claim": "03A",
-     "target": "L1",
+     "action": "議論",
+     "evidence": "E11",
+     "claim": "11A",
+     "target": null,
      "cover": false
     },
     "opponent": {
-     "action": "反駁",
+     "action": "周旋",
      "card": null
     },
     "source": "table",
     "noted": null,
     "player_chain": [
-     "06A"
+     "10A",
+     "11A"
     ],
     "opp_chain": [
+     "F1",
      "L2",
      "F2",
-     "U1"
+     "L1"
     ],
     "opp_hand": [
      "L3",
      "L4",
      "L5",
-     "F1",
      "F3",
+     "U1",
      "U2"
     ],
-    "stage_links": 0,
-    "final_links": 0,
+    "stage_links": 2,
+    "final_links": 2,
     "thesis": "unsaid",
-    "player_hp": 68.0,
-    "opp_hp": 210.0,
+    "player_hp": 62.0,
+    "opp_hp": 223.0,
     "psy": {
-     "P": 28.0,
-     "G": 14.0,
-     "A": 12.0
+     "P": 0.0,
+     "G": 4.0,
+     "A": 0.0
     },
-    "opp_off_guard": true,
+    "opp_off_guard": false,
     "player_off_balance": false,
     "momentum": 1,
     "stage_result": null,
@@ -3851,6 +3765,132 @@
     "round": 8,
     "stage": "動",
     "stage_round": 2,
+    "table": [
+     "E01",
+     "E03",
+     "E04",
+     "E05",
+     "E06",
+     "E07",
+     "E08",
+     "E10",
+     "E11"
+    ],
+    "recalled": null,
+    "player": {
+     "action": "拆台",
+     "evidence": "E11",
+     "claim": "11A",
+     "target": "L1",
+     "cover": false
+    },
+    "opponent": {
+     "action": "立論",
+     "card": "L5"
+    },
+    "source": "table",
+    "noted": null,
+    "player_chain": [
+     "10A",
+     "11A"
+    ],
+    "opp_chain": [
+     "F1",
+     "L2",
+     "F2",
+     "L5"
+    ],
+    "opp_hand": [
+     "L3",
+     "L4",
+     "F3",
+     "U1",
+     "U2"
+    ],
+    "stage_links": 2,
+    "final_links": 2,
+    "thesis": "on",
+    "player_hp": 46.0,
+    "opp_hp": 213.0,
+    "psy": {
+     "P": 10.0,
+     "G": 13.0,
+     "A": 0.0
+    },
+    "opp_off_guard": false,
+    "player_off_balance": false,
+    "momentum": 1,
+    "stage_result": null,
+    "stages_won": 0,
+    "outcome": null
+   },
+   {
+    "round": 9,
+    "stage": "動",
+    "stage_round": 3,
+    "table": [
+     "E01",
+     "E03",
+     "E04",
+     "E05",
+     "E06",
+     "E07",
+     "E08",
+     "E10",
+     "E11"
+    ],
+    "recalled": null,
+    "player": {
+     "action": "拆台",
+     "evidence": "E10",
+     "claim": "10B",
+     "target": "L5",
+     "cover": false
+    },
+    "opponent": {
+     "action": "立論",
+     "card": "F3"
+    },
+    "source": "table",
+    "noted": null,
+    "player_chain": [
+     "10A",
+     "11A"
+    ],
+    "opp_chain": [
+     "F1",
+     "L2",
+     "F2",
+     "F3"
+    ],
+    "opp_hand": [
+     "L3",
+     "L4",
+     "U1",
+     "U2",
+     "L5'"
+    ],
+    "stage_links": 2,
+    "final_links": 2,
+    "thesis": "down",
+    "player_hp": 30.0,
+    "opp_hp": 203.0,
+    "psy": {
+     "P": 7.0,
+     "G": 22.0,
+     "A": 0.0
+    },
+    "opp_off_guard": false,
+    "player_off_balance": false,
+    "momentum": 1,
+    "stage_result": null,
+    "stages_won": 0,
+    "outcome": null
+   },
+   {
+    "round": 10,
+    "stage": "動",
+    "stage_round": 4,
     "table": [
      "E01",
      "E03",
@@ -3877,30 +3917,31 @@
     "source": "table",
     "noted": null,
     "player_chain": [
-     "06A"
+     "10A",
+     "11A"
     ],
     "opp_chain": [
+     "F1",
      "F2",
-     "U1"
+     "F3"
     ],
     "opp_hand": [
      "L3",
      "L4",
-     "L5",
-     "F1",
-     "F3",
+     "U1",
      "U2",
-     "L2"
+     "L5'",
+     "L1"
     ],
-    "stage_links": 0,
-    "final_links": 0,
-    "thesis": "unsaid",
-    "player_hp": 68.0,
-    "opp_hp": 205.0,
+    "stage_links": 2,
+    "final_links": 2,
+    "thesis": "down",
+    "player_hp": 30.0,
+    "opp_hp": 198.0,
     "psy": {
-     "P": 45.0,
-     "G": 23.0,
-     "A": 8.0
+     "P": 24.0,
+     "G": 31.0,
+     "A": 0.0
     },
     "opp_off_guard": false,
     "player_off_balance": false,
@@ -3910,71 +3951,9 @@
     "outcome": null
    },
    {
-    "round": 9,
+    "round": 11,
     "stage": "動",
-    "stage_round": 3,
-    "table": [
-     "E01",
-     "E03",
-     "E04",
-     "E05",
-     "E06",
-     "E07",
-     "E08",
-     "E10",
-     "E11"
-    ],
-    "recalled": null,
-    "player": {
-     "action": "打迷糊仗",
-     "evidence": null,
-     "claim": null,
-     "target": null,
-     "cover": false
-    },
-    "opponent": {
-     "action": "立論",
-     "card": "F3"
-    },
-    "source": null,
-    "noted": null,
-    "player_chain": [
-     "06A"
-    ],
-    "opp_chain": [
-     "F2",
-     "U1",
-     "F3"
-    ],
-    "opp_hand": [
-     "L3",
-     "L4",
-     "L5",
-     "F1",
-     "U2",
-     "L2"
-    ],
-    "stage_links": 0,
-    "final_links": 0,
-    "thesis": "unsaid",
-    "player_hp": 60.0,
-    "opp_hp": 205.0,
-    "psy": {
-     "P": 32.0,
-     "G": 22.0,
-     "A": 11.0
-    },
-    "opp_off_guard": false,
-    "player_off_balance": false,
-    "momentum": 0,
-    "stage_result": null,
-    "stages_won": 0,
-    "outcome": null
-   },
-   {
-    "round": 10,
-    "stage": "動",
-    "stage_round": 4,
+    "stage_round": 5,
     "table": [
      "E01",
      "E03",
@@ -3989,55 +3968,56 @@
     "recalled": null,
     "player": {
      "action": "議論",
-     "evidence": "E11",
-     "claim": "11A",
+     "evidence": "E08",
+     "claim": "08B",
      "target": null,
      "cover": false
     },
     "opponent": {
-     "action": "強辯",
+     "action": "立論",
      "card": "L3"
     },
     "source": "table",
     "noted": null,
     "player_chain": [
-     "06A",
-     "11A"
+     "10A",
+     "11A",
+     "08B"
     ],
     "opp_chain": [
+     "F1",
      "F2",
-     "U1",
      "F3",
      "L3"
     ],
     "opp_hand": [
      "L4",
-     "L5",
-     "F1",
+     "U1",
      "U2",
-     "L2"
+     "L5'",
+     "L1"
     ],
-    "stage_links": 1,
-    "final_links": 1,
-    "thesis": "unsaid",
-    "player_hp": 35.0,
-    "opp_hp": 190.0,
+    "stage_links": 3,
+    "final_links": 3,
+    "thesis": "down",
+    "player_hp": 14.0,
+    "opp_hp": 180.0,
     "psy": {
-     "P": 19.0,
-     "G": 21.0,
+     "P": 16.0,
+     "G": 45.0,
      "A": 0.0
     },
     "opp_off_guard": false,
     "player_off_balance": false,
-    "momentum": 0,
+    "momentum": 2,
     "stage_result": null,
     "stages_won": 0,
     "outcome": null
    },
    {
-    "round": 11,
+    "round": 12,
     "stage": "動",
-    "stage_round": 5,
+    "stage_round": 6,
     "table": [
      "E01",
      "E03",
@@ -4064,98 +4044,36 @@
     "source": "table",
     "noted": null,
     "player_chain": [
-     "06A",
-     "11A"
+     "10A",
+     "11A",
+     "08B"
     ],
     "opp_chain": [
+     "F1",
      "F2",
-     "U1",
      "F3"
     ],
     "opp_hand": [
      "L4",
-     "L5",
-     "F1",
+     "U1",
      "U2",
-     "L2",
-     "L3"
+     "L5'",
+     "L1",
+     "L2"
     ],
-    "stage_links": 1,
-    "final_links": 1,
-    "thesis": "unsaid",
-    "player_hp": 35.0,
-    "opp_hp": 185.0,
+    "stage_links": 3,
+    "final_links": 3,
+    "thesis": "down",
+    "player_hp": 14.0,
+    "opp_hp": 175.0,
     "psy": {
-     "P": 36.0,
-     "G": 30.0,
+     "P": 33.0,
+     "G": 54.0,
      "A": 0.0
     },
     "opp_off_guard": false,
     "player_off_balance": false,
-    "momentum": 1,
-    "stage_result": null,
-    "stages_won": 0,
-    "outcome": null
-   },
-   {
-    "round": 12,
-    "stage": "動",
-    "stage_round": 6,
-    "table": [
-     "E01",
-     "E03",
-     "E04",
-     "E05",
-     "E06",
-     "E07",
-     "E08",
-     "E10",
-     "E11"
-    ],
-    "recalled": null,
-    "player": {
-     "action": "打迷糊仗",
-     "evidence": null,
-     "claim": null,
-     "target": null,
-     "cover": false
-    },
-    "opponent": {
-     "action": "反駁",
-     "card": null
-    },
-    "source": null,
-    "noted": null,
-    "player_chain": [
-     "06A",
-     "11A"
-    ],
-    "opp_chain": [
-     "F2",
-     "U1",
-     "F3"
-    ],
-    "opp_hand": [
-     "L4",
-     "L5",
-     "F1",
-     "U2",
-     "L2",
-     "L3"
-    ],
-    "stage_links": 1,
-    "final_links": 1,
-    "thesis": "unsaid",
-    "player_hp": 35.0,
-    "opp_hp": 180.0,
-    "psy": {
-     "P": 41.0,
-     "G": 29.0,
-     "A": 12.0
-    },
-    "opp_off_guard": true,
-    "player_off_balance": false,
-    "momentum": 2,
+    "momentum": 3,
     "stage_result": null,
     "stages_won": 0,
     "outcome": null
@@ -4190,36 +4108,37 @@
     "source": null,
     "noted": null,
     "player_chain": [
-     "06A",
-     "11A"
+     "10A",
+     "11A",
+     "08B"
     ],
     "opp_chain": [
+     "F1",
      "F2",
-     "U1",
      "F3"
     ],
     "opp_hand": [
      "L4",
-     "L5",
-     "F1",
+     "U1",
      "U2",
+     "L5'",
+     "L1",
      "L2",
-     "L3",
-     "L1"
+     "L3"
     ],
-    "stage_links": 1,
-    "final_links": 1,
-    "thesis": "unsaid",
-    "player_hp": 29.0,
-    "opp_hp": 182.0,
+    "stage_links": 3,
+    "final_links": 3,
+    "thesis": "down",
+    "player_hp": 11.0,
+    "opp_hp": 177.0,
     "psy": {
-     "P": 38.0,
-     "G": 28.0,
-     "A": 23.0
+     "P": 30.0,
+     "G": 53.0,
+     "A": 15.0
     },
     "opp_off_guard": false,
     "player_off_balance": false,
-    "momentum": 2,
+    "momentum": 3,
     "stage_result": null,
     "stages_won": 0,
     "outcome": null
@@ -4241,9 +4160,9 @@
     ],
     "recalled": null,
     "player": {
-     "action": "議論",
+     "action": "打迷糊仗",
      "evidence": null,
-     "claim": "W1A",
+     "claim": null,
      "target": null,
      "cover": false
     },
@@ -4251,39 +4170,40 @@
      "action": "反駁",
      "card": null
     },
-    "source": "table",
+    "source": null,
     "noted": null,
     "player_chain": [
-     "06A",
-     "11A"
+     "10A",
+     "11A",
+     "08B"
     ],
     "opp_chain": [
+     "F1",
      "F2",
-     "U1",
      "F3"
     ],
     "opp_hand": [
      "L4",
-     "L5",
-     "F1",
+     "U1",
      "U2",
+     "L5'",
+     "L1",
      "L2",
-     "L3",
-     "L1"
+     "L3"
     ],
-    "stage_links": 1,
-    "final_links": 1,
-    "thesis": "unsaid",
-    "player_hp": 29.0,
-    "opp_hp": 182.0,
+    "stage_links": 3,
+    "final_links": 3,
+    "thesis": "down",
+    "player_hp": 8.0,
+    "opp_hp": 172.0,
     "psy": {
      "P": 35.0,
-     "G": 27.0,
-     "A": 19.0
+     "G": 52.0,
+     "A": 23.0
     },
     "opp_off_guard": false,
     "player_off_balance": false,
-    "momentum": 0,
+    "momentum": 3,
     "stage_result": null,
     "stages_won": 0,
     "outcome": null
@@ -4305,9 +4225,9 @@
     ],
     "recalled": null,
     "player": {
-     "action": "議論",
-     "evidence": "E05",
-     "claim": "05A",
+     "action": "打迷糊仗",
+     "evidence": null,
+     "claim": null,
      "target": null,
      "cover": false
     },
@@ -4315,39 +4235,40 @@
      "action": "反駁",
      "card": null
     },
-    "source": "table",
+    "source": null,
     "noted": null,
     "player_chain": [
-     "06A",
-     "11A"
+     "10A",
+     "11A",
+     "08B"
     ],
     "opp_chain": [
+     "F1",
      "F2",
-     "U1",
      "F3"
     ],
     "opp_hand": [
      "L4",
-     "L5",
-     "F1",
+     "U1",
      "U2",
+     "L5'",
+     "L1",
      "L2",
-     "L3",
-     "L1"
+     "L3"
     ],
-    "stage_links": 1,
-    "final_links": 1,
-    "thesis": "unsaid",
-    "player_hp": 29.0,
-    "opp_hp": 182.0,
+    "stage_links": 3,
+    "final_links": 3,
+    "thesis": "down",
+    "player_hp": 5.0,
+    "opp_hp": 167.0,
     "psy": {
-     "P": 32.0,
-     "G": 26.0,
-     "A": 15.0
+     "P": 40.0,
+     "G": 51.0,
+     "A": 31.0
     },
     "opp_off_guard": false,
     "player_off_balance": false,
-    "momentum": 0,
+    "momentum": 3,
     "stage_result": null,
     "stages_won": 0,
     "outcome": null
@@ -4370,49 +4291,50 @@
     "recalled": null,
     "player": {
      "action": "議論",
-     "evidence": "E03",
-     "claim": "03B",
+     "evidence": "E04",
+     "claim": "04A",
      "target": null,
      "cover": false
     },
     "opponent": {
-     "action": "周旋",
-     "card": null
+     "action": "立論",
+     "card": "U1"
     },
     "source": "table",
     "noted": null,
     "player_chain": [
-     "06A",
+     "10A",
      "11A",
-     "03B"
+     "08B",
+     "04A"
     ],
     "opp_chain": [
+     "F1",
      "F2",
-     "U1",
-     "F3"
+     "F3",
+     "U1"
     ],
     "opp_hand": [
      "L4",
-     "L5",
-     "F1",
      "U2",
+     "L5'",
+     "L1",
      "L2",
-     "L3",
-     "L1"
+     "L3"
     ],
-    "stage_links": 2,
-    "final_links": 2,
-    "thesis": "unsaid",
-    "player_hp": 29.0,
-    "opp_hp": 165.4,
+    "stage_links": 4,
+    "final_links": 4,
+    "thesis": "down",
+    "player_hp": 5.0,
+    "opp_hp": 143.6,
     "psy": {
-     "P": 41.0,
-     "G": 25.0,
-     "A": 11.0
+     "P": 37.0,
+     "G": 50.0,
+     "A": 27.0
     },
     "opp_off_guard": false,
     "player_off_balance": false,
-    "momentum": 1,
+    "momentum": 3,
     "stage_result": null,
     "stages_won": 0,
     "outcome": "timeout_lose"

@@ -27,7 +27,11 @@ from policies import POLICIES
 from sim_data import NOTICE, base_overrides, loadout_overrides, score
 
 ACT_ROUNDS = 3
-R071 = ("issues", "key", "cap")       # 規則 0.7.1 採用的：論破不看爭點數、截斷要害也要贏一段、回合上限不打斷殘局
+# 規則 0.7.1 採用的讀法。前三項：論破不看爭點數、截斷要害也要贏一段、回合上限不打斷殘局。
+# 後四項是和遊戲的參考模型對齊：zero 歸零進殘局不清他的鏈；reraise 周旋先收回「上一回合」被打掉的牌，否則最早的；
+# slip 困獸與說溜嘴優先於這一段的出牌順序；order 決勝照 play_order_by_act 出牌
+R071A = ("issues", "key", "cap")
+R071 = R071A + ("zero", "reraise", "slip", "order")
 
 
 class PhasePolicy:
@@ -109,6 +113,8 @@ class Acts(Debate):
         self.ronpa_issues = 1 if "issues" in r16 else 2
         self.gone = o.get("_gone") or {}      # 牌 ID → 這些說法站住之後他就不再打
         self.l5_down = False
+        self.rr, self.prev_down = [], None     # 改口重提過的牌；上一回合被打掉的牌
+        self.final = o.get("_final") or {}     # 決勝的出牌順序：{"won": [...], "lost": [...]}
         self.note_as = note_as            # 記下的那一節怎麼上場：node 算一節／kill 能破幕主張就直接打掉／free 接上但不算兩節
         self.sid = dict(zip(map(id, self.stmts), o.get("_sid") or []))
         self.kills = o.get("_kill") or {}
@@ -117,6 +123,7 @@ class Acts(Debate):
         self.tabbed, self.chosen = [], None
         self.breakers = o.get("_brk") or {}                                 # 牌 ID → 能打掉它的證物
         self.by_id = dict(zip(o.get("_all") or [], self.hand))
+        self.frames = [c for k, c in self.by_id.items() if k in (o.get("_frames") or ())]
         self.carry = o.get("_carry") or []
         self.turns3 = self.dry3 = 0
         self.limits = list(limits)                     # 前兩幕各自的回合上限
@@ -213,6 +220,35 @@ class Acts(Debate):
             for c in self.keys:
                 c.key = "key" not in self.r16 or self.wins > 0
 
+    def enter_endgame(self, trigger):
+        chain = list(self.opp.chain)
+        r = super().enter_endgame(trigger)
+        if trigger == "zero" and "zero" in self.r16:
+            self.opp.chain[:] = chain
+        return r
+
+    def parry_reraise(self):
+        if "reraise" not in self.r16:
+            return super().parry_reraise()
+        if self.refuted:
+            c = self.prev_down if self.prev_down in self.refuted else self.refuted[0]
+            self.refuted.remove(c)
+            self.hand.append(c)
+            self.rr.append(c)
+
+    def final_card(self):
+        """決勝開口時打的牌：資料的順序，沒列到的排最後（照手牌順序）。"""
+        hand = [c for c in self.playable() if not (self.over[1] and c in self.frames)] or self.playable()
+        out = []
+        for x in self.final["lost" if self.how[0] == "lost" else "won"]:
+            if x.startswith("pickups"):
+                out += [c for c in hand if c.kind.startswith("picked") and c not in self.rr]
+            elif x.startswith("re-raised"):
+                out += [c for c in self.rr if c in hand]
+            else:
+                out += [c for c in hand if c is self.by_id[x] and c not in self.rr]
+        return (out + [c for c in hand if c not in out])[0]
+
     def drop_gone(self):
         """not_after_claims：清單裡的說法站上過玩家的鏈，這張牌就從他手上移除。"""
         up = {self.sid.get(id(s)) for s in self.stmts if s.standing}
@@ -223,7 +259,10 @@ class Acts(Debate):
     def opp_choose(self):
         self.drop_gone()
         if self.act == 2:
-            return super().opp_choose()
+            act, card = super().opp_choose()
+            if "order" in self.r16 and self.final and card is not None and card.kind != "unfav":
+                card = self.final_card()
+            return act, card
         full, cl = self.hand, self.claims[self.act]
         others = [c for c in self.claims if c is not cl] + [c for c in full if c.kind == "lie" and c is not cl]
         self.hand = [c for c in full if c.issue == self.act and c not in others]
@@ -235,7 +274,9 @@ class Acts(Debate):
             self.hand = full
         if not self.claim_rounds and act in (ATTACK, FORCE):     # play_order_by_act：先事實，再幕主張
             fav = [c for c in full if c.kind == "fav" and c.issue == self.act]
-            if self.spoke == 0 and fav:
+            if "slip" in self.r16 and card.kind == "unfav":
+                pass
+            elif self.spoke == 0 and fav:
                 card = fav[0]
             elif cl in full and not self.said_claim:
                 card = cl
@@ -294,6 +335,7 @@ class Acts(Debate):
         return r
 
     def round(self):
+        self.prev_down = self.last_refuted if self.lost_card_last else None
         if self.act == 2:
             self.turns3 += 1
             self.dry3 += not any(not s.standing and not s.voided and self.usable(s) for s in self.stmts)
@@ -369,6 +411,9 @@ def setup(path, tendency):
         ix = {x["id"]: n for n, x in enumerate(d["issues"])}
         o["_retract"] = {ix[c["issue"]]: bool(set(c["retract"]["breakable_by"]) & set(row["safe_ids"]))
                          for c in d["opponent"]["cards"] if c.get("retract")}
+        fin = d["opponent"]["behavior"].get("play_order_by_act", {}).get(order[-1]) if order else None
+        o["_final"] = {k.rsplit("_", 1)[1]: v for k, v in fin.items()} if isinstance(fin, dict) else None
+        o["_frames"] = {c["id"] for c in d["opponent"]["cards"] if c.get("frames")}
         o["_gone"] = {c["id"]: c["not_after_claims"] for c in d["opponent"]["cards"] if c.get("not_after_claims")}
         held = list(row["held"])[1 if o["picked_last"] else 0:]
         o["_all"] = o["_ids"] + held
@@ -460,7 +505,7 @@ def main():
               for w, b_ in ((" 每幕先記最強的", dict(invest="best")), (" 亂丟", dict(wander=True)))],
             *[(f"第16節 {n}：{w}", dict(block=True, off_rule="note", r16=r_, **b_)) for n, r_ in (
                 ("原型", ()), ("反駁落空", ("whiff",)), ("不看爭點數", ("issues",)), ("截斷要害要贏一段", ("key",)),
-                ("沒牌就周旋", ("parry",)), ("四處都照字面", ("whiff", "issues", "key", "parry")), ("0.7.1", R071))
+                ("沒牌就周旋", ("parry",)), ("四處都照字面", ("whiff", "issues", "key", "parry")), ("0.7.1 對齊前", R071A), ("0.7.1", R071), *[(f"0.7.1 只加 {k}", R071A + (k,)) for k in R071[3:]])
               for w, b_ in (("切題", {}), ("先記最強的", dict(invest="best")), ("看到反駁預兆才記", dict(invest="rebut")))],
             *[(f"丁戊 {n}{w}", dict(block=True, off_rule="note", **a_, **b_)) for n, a_ in (
                 ("系統發 4 件保證有解，決勝幕全開", dict(pick=4, deal="fair", pick3=99)),

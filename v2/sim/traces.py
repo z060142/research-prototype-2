@@ -294,19 +294,32 @@ def search(j):
     return best
 
 
+def replays(path, entry, t):
+    try:
+        return all(t[k] == v for k, v in play(path, "replay", entry, script=t).items())
+    except (AssertionError, KeyError, IndexError, StopIteration):
+        return False
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("path")
     ap.add_argument("--commit", required=True, help="資料檔的 commit，寫進紀錄")
     ap.add_argument("--n", type=int, default=30000, help="搜尋場數")
     ap.add_argument("--out", default="traces/acts_0_7_1.json")
+    ap.add_argument("--fresh", action="store_true", help="全部重找；預設保留舊檔裡照現在的規則重播仍相同的場次")
     a = ap.parse_args()
     J = 6
     with ProcessPoolExecutor(J) as ex:
         found = list(ex.map(search, [(a.path, k, a.n // J) for k in range(J)]))
+    old = {} if a.fresh or not os.path.exists(a.out) else {t["id"]: t for t in json.load(open(a.out, encoding="utf-8"))}
     out = []
     for w, entry, text, _ in WANT:
         c = [f[w] for f in found if w in f]
+        if w in old and replays(a.path, entry, old[w]):
+            out.append(old[w])
+            print(f"{w} 保留")
+            continue
         if not c:
             print(f"{w} 找不到：{text}")
             continue
