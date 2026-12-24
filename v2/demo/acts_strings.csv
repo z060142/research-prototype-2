@@ -35,5 +35,5 @@ EXCL_D01_01B_W1A_SELL,說不定，是個動了手腳又很愛整齊的人呀。,
 REACT_D01_12A,又是蠟燭。狐狸小姐，您打算把整間靈堂都數一遍嗎？,"Candles again. Do you mean to count every last one in the parlour, Miss Fox?"
 SYS_D01_SEG_KEY_STAGE,打掉了他的要害論點！不過，他還沒有要認輸的意思。,"You knocked out his keystone point! He isn't ready to give in yet, though."
 SYS_D01_SEG_KEY_FINAL,打掉了他的要害論點！不過，光靠這個還逼不了他認。,"You knocked out his keystone point! That alone won't make him own up, though."
-SYS_D01_SEG_CHAIN_READY,{name}破防了，論破就趁現在！,"{name}'s guard is down. Now is the time to Break him!"
+SYS_D01_SEG_CHAIN_READY,{name}再也圓不回來了——論破！,"{name} can't talk his way out of it any more—Break!"
 SYS_D01_SEG_KEY_TOPPLE,拆掉了他的要害論點，時機正好——論破！,You knocked down his keystone point at just the right moment—Break!
