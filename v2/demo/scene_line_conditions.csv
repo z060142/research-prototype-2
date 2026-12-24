@@ -7,7 +7,8 @@ final_open,4,flag:excuse_only_uncle
 final_open,5,flag:excuse_only_uncle
 final_open,6,flag:excuse_only_uncle
 final_open,7,flag:excuse_only_uncle
-final_open,9,stages_won>=2
-final_open,10,stages_won>=1&!stages_won>=2
-final_open,11,!stages_won>=1
+final_open,10,stages_won>=2
+final_open,11,stages_won>=1&!stages_won>=2
 final_open,12,!stages_won>=1
+final_open,13,!stages_won>=1
+final_open,8,!flag:excuse_only_uncle

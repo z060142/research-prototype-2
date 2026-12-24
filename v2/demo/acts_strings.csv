@@ -18,3 +18,22 @@ CARD_D01_F3_PUSH,問他昨晚在做什麼，他就低著頭不吭聲。這還不
 ENT_D01_1,附錄還沒找到，搜身也沒有,The codicil is still missing
 ENT_D01_2,是海德太太親自請她來的,Mrs Hyde invited her herself
 ENT_D01_3,囚車還沒到,The police van isn't here yet
+CARD_D01_L1R,只是添過一次蠟燭,I only replaced a candle
+CARD_D01_L1R_SHORT,只是添過一次蠟燭,Only replaced a candle
+CARD_D01_L1R_PUSH,添個蠟燭也算離開嗎？我一直都在靈柩旁邊！,Does replacing a candle count as leaving? I was beside the coffin the whole time!
+CARD_D01_L1R_DOWN,那、那是……守了一整夜，誰會記得那麼清楚！,"Th-that was... After a whole night's vigil, who could remember every little thing!"
+CARD_D01_L2R,鎖匠「或許」動過手腳,"The locksmith ""may"" have rigged it"
+CARD_D01_L2R_SHORT,鎖匠「或許」動過手腳,"Lock ""may"" have been rigged"
+CARD_D01_L2R_PUSH,我可沒有一口咬定！我說的是，鎖匠「或許」動過手腳！,"I never said it was certain! I said the locksmith ""may"" have tampered with it!"
+CARD_D01_L2R_DOWN,……好吧。鎖的事，就當我沒有說過。,"...Very well. As to the lock, consider it unsaid."
+CARD_D01_L5R,只是瞄到過附錄,I only glimpsed the codicil
+CARD_D01_L5R_SHORT,只是瞄到過附錄,Only glimpsed the codicil
+CARD_D01_L5R_PUSH,不過是看到一張紙，也能算是罪名嗎！,I saw a sheet of paper! Is that a crime now!
+CARD_D01_L5R_DOWN,看、看過又怎麼樣！那些全都只是巧合！,"S-so I saw it, what of it! All the rest is mere coincidence!"
+EXCL_D01_01B_W1A_CATCH,狐狸小姐，您一下說鎖動過手腳，一下又說動過手腳就不必鎖回去，到底是哪一種？,"A moment ago you said the lock had been tampered with, and now you say a rigged lock would never have been locked again?"
+EXCL_D01_01B_W1A_SELL,說不定，是個動了手腳又很愛整齊的人呀。,Perhaps it was somebody who rigs locks and is also very tidy.
+REACT_D01_12A,又是蠟燭。狐狸小姐，您打算把整間靈堂都數一遍嗎？,"Candles again. Do you mean to count every last one in the parlour, Miss Fox?"
+SYS_D01_SEG_KEY_STAGE,打掉了他的要害論點！不過，論破要等到決勝。,"You knocked out his keystone point! A Break has to wait for the final stage, though."
+SYS_D01_SEG_KEY_FINAL,打掉了他的要害論點，但還沒湊齊論破的條件。,"You knocked out his keystone point, but the conditions for a Break aren't met yet."
+SYS_D01_SEG_CHAIN_READY,{name}處於破防，論破的條件湊齊了！,"{name}'s guard is down, and every condition for a Break is met!"
+SYS_D01_SEG_KEY_TOPPLE,拆掉了他的要害論點，時機正好——論破！,You knocked down his keystone point at just the right moment—Break!

@@ -80,12 +80,16 @@
 | --- | --- |
 | `stage` | `entry`、`法`、`機`、`final`、`any` |
 | `event` | `entry_start`、`entry_reason`、`entry_correct`、`entry_wrong`、`entry_end`、`stage_open`、`stage_end`、`claim_land`（切題接上）、`claim_cut`（截斷成功）、`claim_dismantle`（拆台成功）、`claim_noted`（警督記下）、`claim_refused`（警督擋下、沒記）、`round_limit` |
-| `requires` | `entry_won`、`stage_won`、`stage_claim_broken`、`noted_claim`、`stages_won`、`opp_hp`、`opp_off_guard`、`player_pct`、`opp_pct`、`flag:<藉口旗標>`、`flag_set_this_round`、`played:<戲段>`、`note_pending`（已有一筆待議）、`topic_closed`（那一段已談過）。`&` 且、`|` 或、`!` 非 |
+| `requires` | `entry_won`、`stage_won`、`stage_claim_broken`、`noted_claim`、`stages_won`、`opp_hp`、`opp_off_guard`、`player_pct`、`opp_pct`、`flag:<藉口旗標>`、`flag_set_this_round`、`played:<戲段>`、`note_pending`（已有一筆待議）、`topic_closed`（那一段已談過）、`reason=<n>`（警督正在問第 n 個理由）。`&` 且、`|` 或、`!` 非 |
 | `kind` | `scene` 是獨立一段；`prefix` 是開頭句，接在同說法那段戲前面，不佔「一回合最多一段」 |
 | `next` | `scene:` 接戲段、`line:` 接字串、`do:` 接動作（`do:break` 論破、`do:land_noted_claim` 演記下的說法）。條件不符的 `next`（例如沒有記下的說法時的 `recall`）直接跳過 |
 | `once` | 1 表示一場只播一次 |
 
 * 同一回合有多段符合時，以索引由上而下的第一段為準，只播那一段。
+* 被別人的 `next` 指到的場景不參加上一條的比較，順序固定是：開場戲 → `recall` → 該說法的接上版。
+* 說法的戲（接上、截斷）在翻案、指認沒演到的，決勝第一次打出來時照樣演（`stage` 是 `any`）。例外是 `method_cut_*`：裡面還叫布里格斯「犯人」，只在翻案演。
+* 一段的結果由警督先說出來（`*_win`、`*_lose`），系統說明排在戲的後面。
+* `do:break` 的戲演完直接論破，他同一回合的周旋、改口台詞不播。
 * 依說法換台詞寫在 `scene_line_swaps.csv`，一列一個替換；沒列到的說法用稿裡原本的那句。
 * `do:land_noted_claim`：該說法有「接上」版的戲，就播那段並跳過第一行（說法台詞先前已經說過）；沒有的話，播 `recall` 那一句，再播說法本身的台詞。
 
@@ -398,6 +402,7 @@ L2 被 01A 截斷
 | 塞德里克 | ……我的意思是，那是叔叔的筒子，嬸嬸。 |
 | 海德太太 | 老爺還有一把備用鑰匙，收在書房的書桌抽屜裡。這件事，只有家裡人知道。 |
 | 巴斯克維爾 | 只有家裡人……？（慢慢轉頭看向塞德里克） |
+| 巴斯克維爾 | 塞德里克先生！本警督照規矩問一句，您有理由拿走那份附錄嗎？ |
 | 塞德里克 | 我是海德家的人。海德家的東西，我何必用偷的？ |
 | Sherefox | 那就請你好好說明，為什麼這次非偷不可囉，塞德里克先生。 |
 | Sherefox | 問得好！我接下來要說的，正好就是這個。 |

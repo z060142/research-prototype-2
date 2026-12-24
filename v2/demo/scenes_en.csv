@@ -145,11 +145,12 @@ final_open,4,海德太太,塞德里克。你剛才說，打得開那個筒子的
 final_open,5,塞德里克,……我的意思是，那是叔叔的筒子，嬸嬸。,"...I meant that it was Uncle's tube, Aunt."
 final_open,6,海德太太,老爺還有一把備用鑰匙，收在書房的書桌抽屜裡。這件事，只有家裡人知道。,"My husband kept a spare key as well, in the desk drawer in the study. Only the family knows of it."
 final_open,7,巴斯克維爾,只有家裡人……？（慢慢轉頭看向塞德里克）,Only the family...? (Slowly turns to look at Cedric)
-final_open,8,塞德里克,我是海德家的人。海德家的東西，我何必用偷的？,I am a Hyde. Why should I need to steal what belongs to the Hydes?
-final_open,9,Sherefox,那就請你好好說明，為什麼這次非偷不可囉，塞德里克先生。,"Then please explain to us why this time you had to, Mr Cedric."
-final_open,10,Sherefox,問得好！我接下來要說的，正好就是這個。,Good question! That happens to be exactly what I was coming to.
-final_open,11,亞瑟,（低聲）到現在為止，警督都站在他那邊。,"(Quietly) So far, the Inspector has been on his side all the way."
-final_open,12,Sherefox,（低聲）那就從現在開始，把他拉過來！,"(Quietly) Then from now on, we'll just have to pull him over to ours!"
+final_open,8,巴斯克維爾,塞德里克先生！本警督照規矩問一句，您有理由拿走那份附錄嗎？,Mr Cedric! This Inspector is obliged to ask: would you have any reason to take that codicil?
+final_open,9,塞德里克,我是海德家的人。海德家的東西，我何必用偷的？,I am a Hyde. Why should I need to steal what belongs to the Hydes?
+final_open,10,Sherefox,那就請你好好說明，為什麼這次非偷不可囉，塞德里克先生。,"Then please explain to us why this time you had to, Mr Cedric."
+final_open,11,Sherefox,問得好！我接下來要說的，正好就是這個。,Good question! That happens to be exactly what I was coming to.
+final_open,12,亞瑟,（低聲）到現在為止，警督都站在他那邊。,"(Quietly) So far, the Inspector has been on his side all the way."
+final_open,13,Sherefox,（低聲）那就從現在開始，把他拉過來！,"(Quietly) Then from now on, we'll just have to pull him over to ours!"
 final_cut_08A_L5,2,海德太太,四百鎊……塞德里克，你上個月才跟我說，手頭寬裕得很。,"Four hundred pounds... Cedric, only last month you told me you were very comfortable."
 final_cut_08A_L5,3,塞德里克,那、那和附錄有什麼關係！我說過，我不知道上面寫了什麼！,"Wh-what has that to do with the codicil! I told you, I don't know what it says!"
 final_cut_08A_L5,4,Sherefox,月底就得還錢的人，聽說遺囑多了一份附錄，真的會連看都不看一眼嗎？,"You owe all that by the end of the month, you hear there's a codicil to the will, and you don't take even one little look?"

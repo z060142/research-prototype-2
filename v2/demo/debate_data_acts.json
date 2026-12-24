@@ -759,7 +759,13 @@
       "11B",
       "12A"
      ],
-     "note": "11A no longer works: he already admits leaving the seat"
+     "note": "11A no longer works: he already admits leaving the seat",
+     "loc": {
+      "label": "CARD_D01_L1R",
+      "state": "CARD_D01_L1_RETRACT",
+      "push": "CARD_D01_L1R_PUSH",
+      "down": "CARD_D01_L1R_DOWN"
+     }
     }
    },
    {
@@ -787,7 +793,13 @@
       "06A",
       "W1A"
      ],
-     "note": "W1A is always in hand; it breaks only the retracted card, never L2"
+     "note": "W1A is always in hand; it breaks only the retracted card, never L2",
+     "loc": {
+      "label": "CARD_D01_L2R",
+      "state": "CARD_D01_L2_RETRACT",
+      "push": "CARD_D01_L2R_PUSH",
+      "down": "CARD_D01_L2R_DOWN"
+     }
     }
    },
    {
@@ -859,7 +871,13 @@
       "08A",
       "10A"
      ],
-     "note": "10B no longer works: he already admits he saw it"
+     "note": "10B no longer works: he already admits he saw it",
+     "loc": {
+      "label": "CARD_D01_L5R",
+      "state": "CARD_D01_L5_RETRACT",
+      "push": "CARD_D01_L5R_PUSH",
+      "down": "CARD_D01_L5R_DOWN"
+     }
     }
    },
    {
