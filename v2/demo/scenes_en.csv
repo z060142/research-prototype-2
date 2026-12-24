@@ -24,14 +24,13 @@ entry_lose,2,海德太太,警督，就當作是我的請求。只要一會兒就
 entry_lose,3,巴斯克維爾,……看在夫人的面子上！本警督只給妳一點點時間，說不出名堂就閉嘴！,"...For Madam's sake, then! You get a very little time, and if nothing comes of it, not another word!"
 entry_lose,4,塞德里克,嬸嬸的心意，我當然奉陪。,"If it is my aunt's wish, then of course I am at your disposal."
 entry_lose,5,巴斯克維爾,第一件！那個筒子是怎麼打開的！快說！,First matter! How was that tube opened! Quickly now!
-method_open,1,,第 1 段　翻案,Part 1: Clearing His Name
 method_open,2,塞德里克,事情很單純。鎖匠下午單獨碰過那個筒子，到了晚上，筒子就空了。還需要別的解釋嗎？,"It is quite simple. The locksmith was alone with the tube in the afternoon, and by nightfall it was empty. Does that really call for any other explanation?"
 method_open,3,巴斯克維爾,聽見沒有！跟本警督想的一模一樣！,You hear that! Exactly what this Inspector was thinking!
 method_open,4,亞瑟,（低聲）這才是最讓人擔心的地方。,(Quietly) That's the part that worries me most.
 method_open,5,布里格斯,我沒有！鎖我明明修得好好的！,I never! I mended that lock good and proper!
 method_open,6,巴斯克維爾,犯人不要插嘴！,The culprit will not interrupt!
 method_open,7,巴斯克維爾,物證就擺在這裡！被掏空的黃銅筒！,"And here's the evidence! One brass tube, cleaned out!"
-method_open,8,亞瑟,（把東西放上桌）這一件用得到的，我也先擺在這裡了。,"(Sets things on the table) I've put out everything of ours that bears on this, too."
+method_open,8,亞瑟,（把東西放上桌）跟那個筒子有關的，我也先擺在這裡了。,"(Sets things on the table) I've put out everything of ours that has to do with the tube, too."
 method_land_W1A,1,Sherefox,筒子被打開以後，還好好地鎖了回去呢。要是鎖早就動過手腳，何必多費這道工夫？,"Whoever opened the tube took the trouble to lock it again afterwards. If the lock had been rigged all along, why bother?"
 method_land_W1A,2,巴斯克維爾,（湊近筒子左看右看）……還真的鎖著。本警督怎麼沒注意到？,"(Peers at the tube from both sides) ...Well, I'll be. It is locked. How did this Inspector miss that?"
 method_land_W1A,3,塞德里克,小偷心裡在想什麼，誰說得準呢。,Who can say what goes on in a thief's mind?
@@ -53,18 +52,17 @@ method_cut_01A,3,布里格斯,（愣了一下）……謝、謝謝您。,"(Taken
 method_cut_01A,5,Sherefox,只有叔叔的什麼？請說完嘛，塞德里克先生。,"Only your uncle what? Do finish your sentence, Mr Cedric."
 method_win,1,塞德里克,……我的意思只是，鎖匠「可能」動了手腳。,"...All I meant was that the locksmith ""might"" have tampered with it."
 method_win,2,巴斯克維爾,（搔頭）鑰匙、鎖、工作單……本警督越聽，越覺得不像鎖匠做的。,"(Scratches his head) Keys, locks, work orders... The more this Inspector hears, the less it sounds like the locksmith."
-method_win,3,巴斯克維爾,這一件，狐狸小姐有理！來人，把鎖匠的手銬鬆開！……只是先鬆開而已！,"On this matter, Miss Fox has it! You there, loosen the locksmith's handcuffs! ...Loosen them, mind! That's all!"
+method_win,3,巴斯克維爾,狐狸小姐說得有理！來人，把鎖匠的手銬鬆開！……只是先鬆開而已！,"Miss Fox has a point! You there, loosen the locksmith's handcuffs! ...Loosen them, mind! That's all!"
 method_win,4,布里格斯,（揉著手腕）謝謝妳……真的謝謝妳！,"(Rubbing his wrists) Thank you, miss... Thank you, truly!"
 method_win,5,旁白,站在最後面的瑪莎，悄悄鬆了一口氣。,"At the very back of the room, Martha quietly lets out her breath."
 method_win,6,塞德里克,真是感人。那麼附錄是自己長了腳走掉的嗎？,How touching. And did the codicil grow legs and walk away?
 method_win,7,Sherefox,當然不是。拿走它的人，昨晚就在這棟屋子裡喔。,Of course not. Whoever took it was in this house last night.
-method_win,8,巴斯克維爾,下一件！燈滅的時候，誰有機會下手！,"Next matter! When the lights went out, who had the chance to do it!"
-method_lose,1,巴斯克維爾,這一件，塞德里克先生有理！手銬不准鬆！,"On this matter, Mr Cedric has it! Those handcuffs stay on!"
+method_win,8,巴斯克維爾,昨晚就在這棟屋子裡……？那燈滅的時候，誰有機會下手！,"In this house last night...? Then when the lights went out, who had the chance to do it!"
+method_lose,1,巴斯克維爾,還是塞德里克先生說得有理！手銬不准鬆！,Mr Cedric is the one making sense! Those handcuffs stay on!
 method_lose,2,布里格斯,（低下頭）……果然，沒有人會相信我。,(Hangs his head) ...I knew it. Nobody was ever going to believe me.
 method_lose,3,海德太太,警督，偵探小姐還沒有說完。,"Inspector, the detective has not finished."
 method_lose,4,塞德里克,嬸嬸，您太累了。這種事交給警督就好。,"You are worn out, Aunt. Leave this sort of thing to the Inspector."
-method_lose,5,巴斯克維爾,本警督說過要一件一件談，就會談完！下一件！燈滅的時候，誰有機會下手！,"This Inspector said one matter at a time, and that's how it'll be done! Next matter! When the lights went out, who had the chance to do it!"
-act1_open,1,,第 2 段　指認,Part 2: Naming the Culprit
+method_lose,5,巴斯克維爾,本警督說過要聽她說，就會聽到底！那妳說，燈滅的時候，誰有機會下手！,"This Inspector said he'd hear her out, and hear her out he will! Go on, then! When the lights went out, who had the chance to do it!"
 act1_open,2,塞德里克,（環視眾人）各位昨晚都在這裡。我就坐在那張椅子上陪著叔叔，燈滅的時候是，燈亮的時候也是。,"(Looks around the room) You were all here last night. I sat in that very chair at my uncle's side, when the lights went out and when they came back."
 act1_open,3,巴斯克維爾,沒錯！本警督趕到的時候，他就好端端坐在那裡！這就叫鐵證！,"Quite right! When this Inspector arrived, there he was, sitting in it! That's what I call cast-iron proof!"
 act1_open,4,Sherefox,警督，您趕到的時候，燈早就亮了吧？,"Inspector, by the time you arrived, hadn't the lights been back on for ages?"
@@ -94,21 +92,21 @@ act1_win_cut,1,塞德里克,好吧，是蠟燭。我起身添過一次蠟燭，�
 act1_win_cut,2,Sherefox,剛才是酒，現在是蠟燭。等一下會不會變成我記錯了？,"First it was a drink, now it's a candle. You won't tell me next that I remembered it wrong, will you?"
 act1_win_cut,3,巴斯克維爾,慢著慢著。你剛才不是說，一步都沒離開過？,Now wait just a minute. Didn't you say you never took one step away?
 act1_win_cut,4,塞德里克,警督，離座添蠟燭不犯法。再說，我拿走附錄又有什麼好處？,"Inspector, there is no law against leaving one's seat to replace a candle. And besides, what would I gain by taking the codicil?"
-act1_win_cut,5,巴斯克維爾,等等，塞德里克先生。本警督還沒說可以談下一件。,"Hold on, Mr Cedric. This Inspector hasn't said we're moving on yet."
-act1_win_cut,6,巴斯克維爾,（在筆記本上用力畫了一筆）這一件，狐狸小姐有理！下一件，也是最後一件！犯人為什麼要拿走附錄！,"(Scores a thick line in his notebook) On this matter, Miss Fox has it! Next matter, and the last! Why did the culprit take the codicil!"
+act1_win_cut,5,巴斯克維爾,等等，塞德里克先生。本警督還沒寫完。,"Hold on, Mr Cedric. This Inspector hasn't finished writing."
+act1_win_cut,6,巴斯克維爾,（在筆記本上用力畫了一筆）離開過座位！……好，現在換本警督問！犯人為什麼要拿走附錄！,"(Scores a thick line in his notebook) Left his seat! ...Right, now this Inspector will do the asking! Why did the culprit take the codicil!"
 act1_win_cut,7,塞德里克,附錄寫了什麼，我連看都沒看過。那種東西，和我一點關係也沒有。,I never so much as looked at what that codicil says. A thing like that has nothing whatever to do with me.
 act1_win_links,1,Sherefox,我說的這些，你一件都還沒回答呢。,You haven't answered a single thing I've said yet.
 act1_win_links,2,塞德里克,我沒有義務替整棟屋子的怪事負責。,I am under no obligation to account for every oddity in this house.
 act1_win_links,3,海德太太,塞德里克。你昨晚真的一直坐在那裡嗎？,Cedric. Were you truly sitting there all last night?
 act1_win_links,4,塞德里克,（避開她的視線）……當然，嬸嬸。我一直都在。,"(Avoids her eyes) ...Of course, Aunt. I was here the whole time."
 act1_win_links,5,塞德里克,我拿走附錄，又有什麼好處？,And what would I gain by taking the codicil?
-act1_win_links,6,巴斯克維爾,那就是下一件要談的！……這一件，聽起來是狐狸小姐有理。下一件，也是最後一件！犯人為什麼要拿走附錄！,"That's the next matter! ...On this one, it sounds to me like Miss Fox has it. Next matter, and the last! Why did the culprit take the codicil!"
+act1_win_links,6,巴斯克維爾,（搔頭）說得也是……不對，狐狸小姐說的也有理！那妳說，犯人為什麼要拿走附錄！,"(Scratches his head) That's true... No, wait, Miss Fox has a point too! Go on, then! Why did the culprit take the codicil!"
 act1_win_links,7,塞德里克,附錄寫了什麼，我連看都沒看過。那種東西，和我一點關係也沒有。,I never so much as looked at what that codicil says. A thing like that has nothing whatever to do with me.
 act1_lose,1,塞德里克,說完了嗎？那麼，我確實整晚都在這裡。各位沒有異議吧。,"Have you finished? Then it stands that I was here all night. No objections, I trust."
-act1_lose,2,巴斯克維爾,本警督早就說過了嘛！這一件，塞德里克先生有理！,"This Inspector said so from the start! On this matter, Mr Cedric has it!"
+act1_lose,2,巴斯克維爾,本警督早就說過了嘛！塞德里克先生一直都在！,This Inspector said so from the start! Mr Cedric was there the whole time!
 act1_lose,3,旁白,艾琳看了看 Sherefox，又把頭低了下去。,"Eileen looks at Sherefox, then lowers her head again."
 act1_lose,4,亞瑟,（低聲）她有話想說。我們得給她一個開口的機會。,(Quietly) She has something to say. We need to give her a chance to say it.
-act1_lose,5,巴斯克維爾,下一件，也是最後一件！犯人為什麼要拿走附錄！,"Next matter, and the last! Why did the culprit take the codicil!"
+act1_lose,5,巴斯克維爾,狐狸小姐，那妳倒是說說看！犯人為什麼要拿走附錄！,"Then you tell me, Miss Fox! Why did the culprit take the codicil!"
 act1_lose,6,塞德里克,附錄寫了什麼，我連看都沒看過。那種東西，和我一點關係也沒有。,I never so much as looked at what that codicil says. A thing like that has nothing whatever to do with me.
 act1_03A_callback,1,Sherefox,塞德里克先生，你說你起身添過蠟燭。我找到那支蠟燭去過的地方了，在書房。,"Mr Cedric, you said you got up to replace a candle. I've found out where that candle went. It was in the study."
 act1_land_11,2,塞德里克,艾琳？她昨晚忙著端茶送酒，大概是看錯了吧。,Eileen? She was run off her feet serving tea and drinks last night. I expect she was mistaken.
@@ -138,8 +136,7 @@ act1_cut_12A,2,海德太太,不可以。自己那盞，整夜都要自己顧著�
 act1_cut_12A,3,Sherefox,那就怪了。靠走廊那盞，怎麼會是空的呢？,"That's odd, then. Why is the one by the corridor empty?"
 act1_cut_12A,5,海德太太,添蠟燭？你自己那盞，到現在都還是空的。,Replace a candle? Your own is still empty now.
 act1_cut_12A,6,亞瑟,（低聲）我收回之前的話。那個花圈，跟案子還真有關係。,(Quietly) I take back what I said. That wreath has something to do with the case after all.
-final_open,1,,決勝　定罪,Final: Proving It
-final_open,2,巴斯克維爾,囚車隨時會到！這是最後一件了，桌上的東西全部都可以用！,"The police van will be here any moment! This is the last matter, so anything on the table is fair game!"
+final_open,2,巴斯克維爾,囚車隨時會到！剛才談過的也算，有什麼話全部說出來！,"The police van will be here any moment! Say everything you've got, and yes, what we've been over counts too!"
 final_open,3,亞瑟,（把包裡剩下的東西全擺上桌）都在這裡了。接下來就看妳的了。,(Sets out everything left in the bag) That's all of it. The rest is up to you.
 final_open,4,海德太太,塞德里克。你剛才說，打得開那個筒子的，就只有你叔叔。,Cedric. You said just now that only your uncle could have opened that tube.
 final_open,5,塞德里克,……我的意思是，那是叔叔的筒子，嬸嬸。,"...I meant that it was Uncle's tube, Aunt."
@@ -223,5 +220,5 @@ search_permit,5,塞德里克,請便。這屋子裡，沒有什麼好隱瞞的。
 search_permit,6,亞瑟,（低聲）到中午啊。那我最多只來得及仔細鑑定兩樣東西。,"(Quietly) Noon, is it? Then I'll only have time to examine two things properly."
 deflect_full,1,巴斯克維爾,慢著！本警督已經幫妳記了一件，那件都還沒談到呢！一次只記一件！,"Hold on! This Inspector is already holding one note for you, and we haven't even got to that one! One at a time!"
 deflect_full,2,Sherefox,（低聲）筆記本明明還有好多空白頁。,(Quietly) His notebook has plenty of blank pages left.
-deflect_past,1,巴斯克維爾,那一件已經談完了！現在談的是這一件！,We've finished with that one! This is the matter we're on now!
+deflect_past,1,巴斯克維爾,那件事剛才就談過了！不要再繞回去！,We've been over that already! Don't go round in circles!
 deflect_past,2,塞德里克,狐狸小姐，請不要走回頭路。,"Do let us not go backwards, Miss Fox."

@@ -33,7 +33,7 @@ CARD_D01_L5R_DOWN,看、看過又怎麼樣！那些全都只是巧合！,"S-so I
 EXCL_D01_01B_W1A_CATCH,狐狸小姐，您一下說鎖動過手腳，一下又說動過手腳就不必鎖回去，到底是哪一種？,"A moment ago you said the lock had been tampered with, and now you say a rigged lock would never have been locked again?"
 EXCL_D01_01B_W1A_SELL,說不定，是個動了手腳又很愛整齊的人呀。,Perhaps it was somebody who rigs locks and is also very tidy.
 REACT_D01_12A,又是蠟燭。狐狸小姐，您打算把整間靈堂都數一遍嗎？,"Candles again. Do you mean to count every last one in the parlour, Miss Fox?"
-SYS_D01_SEG_KEY_STAGE,打掉了他的要害論點！不過，論破要等到決勝。,"You knocked out his keystone point! A Break has to wait for the final stage, though."
+SYS_D01_SEG_KEY_STAGE,打掉了他的要害論點！不過，他還沒有要認輸的意思。,"You knocked out his keystone point! He isn't ready to give in yet, though."
 SYS_D01_SEG_KEY_FINAL,打掉了他的要害論點，但還沒湊齊論破的條件。,"You knocked out his keystone point, but the conditions for a Break aren't met yet."
 SYS_D01_SEG_CHAIN_READY,{name}處於破防，論破的條件湊齊了！,"{name}'s guard is down, and every condition for a Break is met!"
 SYS_D01_SEG_KEY_TOPPLE,拆掉了他的要害論點，時機正好——論破！,You knocked down his keystone point at just the right moment—Break!

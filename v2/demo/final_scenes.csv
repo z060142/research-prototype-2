@@ -1,6 +1,5 @@
 ﻿scene,condition,line,speaker,zh-TW,existing_id,left,center,right,cedric_face,light,fx,line_condition
-final_open,決勝段開場，必演,1,,決勝　定罪,,Sherefox,,塞德里克,鎮定,,card,
-final_open,,2,巴斯克維爾,囚車隨時會到！這是最後一件了，桌上的東西全部都可以用！,,Sherefox,巴斯克維爾,塞德里克,鎮定,,,
+final_open,決勝段開場，必演,2,巴斯克維爾,囚車隨時會到！剛才談過的也算，有什麼話全部說出來！,,Sherefox,巴斯克維爾,塞德里克,鎮定,,,
 final_open,,3,亞瑟,（把包裡剩下的東西全擺上桌）都在這裡了。接下來就看妳的了。,,Sherefox,亞瑟,塞德里克,鎮定,,,
 final_open,,4,海德太太,塞德里克。你剛才說，打得開那個筒子的，就只有你叔叔。,,Sherefox,海德太太,塞德里克,不安,spot_c,,
 final_open,,5,塞德里克,……我的意思是，那是叔叔的筒子，嬸嬸。,,Sherefox,海德太太,塞德里克,不安,,,
