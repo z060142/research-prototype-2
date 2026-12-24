@@ -24,7 +24,7 @@ entry_lose,2,海德太太,警督，就當作是我的請求。只要一會兒就
 entry_lose,3,巴斯克維爾,……看在夫人的面子上！本警督只給妳一點點時間，說不出名堂就閉嘴！,"...For Madam's sake, then! You get a very little time, and if nothing comes of it, not another word!"
 entry_lose,4,塞德里克,嬸嬸的心意，我當然奉陪。,"If it is my aunt's wish, then of course I am at your disposal."
 entry_lose,5,巴斯克維爾,第一件！那個筒子是怎麼打開的！快說！,First matter! How was that tube opened! Quickly now!
-method_open,1,,第 1 段　翻案,Part 1: Clearing the Locksmith
+method_open,1,,第 1 段　翻案,Part 1: Clearing His Name
 method_open,2,塞德里克,事情很單純。鎖匠下午單獨碰過那個筒子，到了晚上，筒子就空了。還需要別的解釋嗎？,"It is quite simple. The locksmith was alone with the tube in the afternoon, and by nightfall it was empty. Does that really call for any other explanation?"
 method_open,3,巴斯克維爾,聽見沒有！跟本警督想的一模一樣！,You hear that! Exactly what this Inspector was thinking!
 method_open,4,亞瑟,（低聲）這才是最讓人擔心的地方。,(Quietly) That's the part that worries me most.
