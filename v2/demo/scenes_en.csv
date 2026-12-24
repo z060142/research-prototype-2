@@ -31,6 +31,7 @@ method_open,5,布里格斯,我沒有！鎖我明明修得好好的！,I never! I
 method_open,6,巴斯克維爾,犯人不要插嘴！,The culprit will not interrupt!
 method_open,7,巴斯克維爾,物證就擺在這裡！被掏空的黃銅筒！,"And here's the evidence! One brass tube, cleaned out!"
 method_open,8,亞瑟,（把東西放上桌）跟那個筒子有關的，我也先擺在這裡了。,"(Sets things on the table) I've put out everything of ours that has to do with the tube, too."
+method_press,1,巴斯克維爾,（筆尖停在筆記本上）所以呢？到底是不是鎖匠做的？本警督該寫什麼才好！,(His pencil stops over the notebook) So? Was it the locksmith or wasn't it? What is this Inspector supposed to write!
 method_land_W1A,1,Sherefox,筒子被打開以後，還好好地鎖了回去呢。要是鎖早就動過手腳，何必多費這道工夫？,"Whoever opened the tube took the trouble to lock it again afterwards. If the lock had been rigged all along, why bother?"
 method_land_W1A,2,巴斯克維爾,（湊近筒子左看右看）……還真的鎖著。本警督怎麼沒注意到？,"(Peers at the tube from both sides) ...Well, I'll be. It is locked. How did this Inspector miss that?"
 method_land_W1A,3,塞德里克,小偷心裡在想什麼，誰說得準呢。,Who can say what goes on in a thief's mind?
@@ -71,6 +72,7 @@ act1_open,6,塞德里克,嬸嬸當時也在。您願意替我說句話吧？,"My
 act1_open,7,海德太太,我一直看著老爺。旁邊坐著誰……我沒有留意。,I was watching my husband. Who was sitting beside me... I did not notice.
 act1_open,8,塞德里克,（笑容停了一下）……當然。在那種時候，誰會留意這些呢。,"(His smile stops for a moment) ...Naturally. At a time like that, who would?"
 act1_open,9,亞瑟,（換上另外幾樣東西）跟座位和燈有關的，都在桌上了。,(Swaps in some other items) That's everything to do with the seats and the lights.
+act1_press,1,巴斯克維爾,（看看塞德里克，又看看那張椅子）所以呢？他到底有沒有一直坐在那裡！,"(Looks at Cedric, then at the chair) So? Was he sitting there the whole time or wasn't he!"
 act1_04A,2,巴斯克維爾,等等，那就不是有人在屋外剪管子？,"Hold on, so it wasn't somebody outside cutting the pipe?"
 act1_04A,3,亞瑟,警督，管子要是剪斷了，燈可不會自己亮回來。,"Inspector, if the pipe had been cut, the lights wouldn't have come back by themselves."
 act1_04A,4,塞德里克,地下室是傭人進出的地方。要問，也該去問他們吧？,"The basement is where the servants come and go. If you have questions, shouldn't you be asking them?"

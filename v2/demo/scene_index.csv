@@ -10,6 +10,7 @@ entry_wrong,scene,entry_scenes.csv,entry,entry_wrong,,,,,0
 entry_win,scene,entry_scenes.csv,entry,entry_end,,,entry_won,scene:method_open,1
 entry_lose,scene,entry_scenes.csv,entry,entry_end,,,!entry_won,scene:method_open,1
 method_open,scene,method_scenes.csv,法,stage_open,,,,scene:recall,1
+method_press,scene,method_scenes.csv,法,stage_last_round,,,,,1
 method_land_W1A,scene,method_scenes.csv,any,claim_land,W1A,,,,1
 method_land_05A,scene,method_scenes.csv,any,claim_land,05A,,,,1
 method_land_06A,scene,method_scenes.csv,any,claim_land,06A,,,,1
@@ -19,6 +20,7 @@ method_cut_01A,scene,method_scenes.csv,法,claim_cut,01A,L2,,,1
 method_win,scene,method_scenes.csv,法,stage_end,,,stage_won,scene:act1_open,1
 method_lose,scene,method_scenes.csv,法,stage_end,,,!stage_won,scene:act1_open,1
 act1_open,scene,act1_scenes.csv,機,stage_open,,,,scene:recall,1
+act1_press,scene,act1_scenes.csv,機,stage_last_round,,,,,1
 act1_04A,scene,act1_scenes.csv,any,claim_land,04A,,,,1
 act1_cut_11,scene,act1_scenes.csv,any,claim_cut,11A|11B,L1,,,1
 act1_cut_03A,scene,act1_scenes.csv,any,claim_cut,03A,L1,,,1
